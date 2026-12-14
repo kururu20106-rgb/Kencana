@@ -529,6 +529,75 @@ button.fx-calm{animation:clickFxCalm .42s cubic-bezier(.2,.9,.25,1)}
 .g-title{font-size:20px;font-weight:950}
 .g-text{color:var(--muted);font-weight:700;line-height:1.5}
 #accountTools>:nth-child(n+2):nth-child(-n+5){display:none}
+
+/* ===== Perbaikan orbit: efek klik tidak boleh menggeser gelembung ===== */
+button.fx-clip{overflow:hidden}
+.orbit-bubble.fx-clip,.orbit-center.fx-clip{overflow:visible}
+/* ===== Orbit baru: cahaya, cincin berputar, gelembung bersinar ===== */
+.orbit-overlay{background:radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--blue) 18%,transparent),color-mix(in srgb,var(--bg) 72%,transparent) 64%)}
+.orbit-stage::before{content:"";position:absolute;inset:14%;border-radius:50%;z-index:0;pointer-events:none;
+  background:radial-gradient(circle,color-mix(in srgb,var(--sky) 34%,transparent),transparent 68%);animation:orbitGlow 3.4s ease-in-out infinite}
+.orbit-stage::after{content:"";position:absolute;inset:9%;border-radius:50%;z-index:0;pointer-events:none;
+  background:conic-gradient(from 0deg,transparent 0 52%,color-mix(in srgb,var(--sky) 90%,transparent) 100%);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px));animation:orbitSweep 6s linear infinite}
+.orbit-ring{z-index:1}
+.orbit-bubble{border:1.5px solid color-mix(in srgb,var(--glass-line) 85%,transparent);
+  background:linear-gradient(150deg,var(--surface2),var(--surface));
+  box-shadow:8px 10px 22px color-mix(in srgb,var(--blue) 24%,transparent),-4px -4px 12px var(--glass),inset 0 1.5px 0 var(--glass-line);
+  transition:scale .3s cubic-bezier(.22,1.4,.36,1),opacity .3s ease,box-shadow .3s ease}
+.orbit-bubble:active{scale:.94}
+.orbit-bubble.active{box-shadow:0 0 0 3px color-mix(in srgb,var(--sky) 55%,transparent),0 12px 28px color-mix(in srgb,var(--blue) 52%,transparent),inset 0 2px 0 rgba(255,255,255,.55)}
+.orbit-bubble.active::after,.orbit-center::after{content:"";position:absolute;inset:-5px;border-radius:50%;pointer-events:none;
+  border:2px solid color-mix(in srgb,var(--sky) 75%,transparent);animation:orbitPing 2s ease-out infinite}
+.orbit-center{transition:scale .3s ease,opacity .3s ease}
+.orbit-overlay.open .orbit-bubble:not(.fx-jelly){animation:orbitIn .55s cubic-bezier(.22,1.4,.36,1) backwards;animation-delay:calc(var(--i,0)*55ms)}
+.orbit-overlay.picking .orbit-bubble{opacity:.3;scale:.82}
+.orbit-overlay.picking .orbit-bubble.picked{opacity:1;scale:1.22;
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--sky) 75%,transparent),0 16px 36px color-mix(in srgb,var(--blue) 62%,transparent)}
+.orbit-overlay.picking .orbit-center{scale:.88;opacity:.75}
+.orbit-overlay.picking .orbit-stage::after{animation-duration:1.2s}
+/* ===== Navigasi bawah: kaca bercahaya, tombol menu berdenyut ===== */
+.bottom-nav-inner{border:1.5px solid color-mix(in srgb,var(--glass-line) 90%,transparent);
+  box-shadow:0 14px 34px color-mix(in srgb,var(--blue) 24%,transparent),inset 0 1px 0 rgba(255,255,255,.55)}
+.nav-side{background:linear-gradient(150deg,var(--surface2),var(--surface));
+  transition:transform .2s cubic-bezier(.22,1.4,.36,1),box-shadow .25s ease}
+#navCurrentBtn{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--blue) 40%,transparent),var(--inset)}
+.orbit-open-btn{animation:openPulse 3s ease-in-out infinite}
+.orbit-open-btn[aria-expanded="true"] .dots-icon{display:inline-block;transform:rotate(90deg);transition:transform .3s ease}
+@keyframes orbitSweep{to{transform:rotate(360deg)}}
+@keyframes orbitGlow{0%,100%{opacity:.55;scale:.94}50%{opacity:1;scale:1.04}}
+@keyframes orbitPing{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.34);opacity:0}}
+@keyframes orbitIn{from{scale:.2;opacity:0;translate:0 26px}to{scale:1;opacity:1;translate:0 0}}
+@keyframes openPulse{0%,100%{box-shadow:8px 10px 22px color-mix(in srgb,var(--blue) 44%,transparent),0 0 0 0 color-mix(in srgb,var(--sky) 45%,transparent),inset 0 2px 0 rgba(255,255,255,.6)}
+  50%{box-shadow:8px 10px 22px color-mix(in srgb,var(--blue) 44%,transparent),0 0 0 9px color-mix(in srgb,var(--sky) 0%,transparent),inset 0 2px 0 rgba(255,255,255,.6)}}
+@media(prefers-reduced-motion:reduce){
+  .orbit-stage::before,.orbit-stage::after,.orbit-bubble.active::after,.orbit-center::after,.orbit-open-btn{animation:none}
+  .orbit-overlay.open .orbit-bubble:not(.fx-jelly){animation:none}
+}
+
+/* ===== Pemberitahuan terbaru: kartu berbentuk busur, geser kiri-kanan tanpa ujung ===== */
+.arc-wrap{position:relative;height:262px;margin:2px -4px 0;overflow:hidden;touch-action:pan-y;
+  user-select:none;-webkit-user-select:none;cursor:grab}
+.arc-wrap.dragging{cursor:grabbing}
+.arc-card{position:absolute;top:16px;left:50%;box-sizing:border-box;min-height:176px;max-height:204px;padding:14px 15px;
+  border-radius:24px;border:1.5px solid color-mix(in srgb,var(--glass-line) 85%,transparent);
+  background:linear-gradient(155deg,var(--surface2),var(--surface));
+  box-shadow:10px 14px 28px color-mix(in srgb,var(--blue) 22%,transparent),-5px -5px 14px var(--glass),inset 0 1.5px 0 var(--glass-line);
+  transform-origin:50% 470px;will-change:transform,opacity;overflow:hidden}
+.arc-card.is-active{border-color:color-mix(in srgb,var(--blue) 55%,transparent);
+  box-shadow:12px 18px 34px color-mix(in srgb,var(--blue) 34%,transparent),-5px -5px 14px var(--glass),inset 0 1.5px 0 var(--glass-line)}
+.arc-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.arc-ico{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:16px;
+  background:linear-gradient(145deg,var(--sky),var(--blue));box-shadow:var(--inset)}
+.arc-title{font-size:15.5px;font-weight:950;line-height:1.25;color:var(--ink);overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.arc-body{margin-top:6px;font-size:13px;font-weight:650;line-height:1.45;color:var(--muted);overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.arc-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:8px}
+.arc-nav .btn{min-width:44px;padding:8px 14px;font-weight:950}
+.arc-count{font-size:12.5px;font-weight:900;color:var(--muted);min-width:54px;text-align:center}
+.arc-hint{text-align:center;font-size:11.5px;font-weight:800;color:var(--muted);margin-top:6px}
 </style>
 </head>
 <body>
@@ -625,7 +694,7 @@ button.fx-calm{animation:clickFxCalm .42s cubic-bezier(.2,.9,.25,1)}
       <div class="section-head"><h2 class="split-title">Hari Ini</h2><p>Jadwal pakaian dan pelajaran hari ini. Sabtu dan Minggu libur.</p></div>
       <div class="card today-card" id="todayCard"></div>
       <div class="section-head"><h2 class="split-title">Pemberitahuan Terbaru</h2><p>Info kelas paling baru dari admin.</p></div>
-      <div class="list" id="homeAnnouncementList"></div>
+      <div class="arc-wrap" id="homeAnnouncementList" role="region" aria-label="Pemberitahuan terbaru, geser kiri atau kanan"></div>
       <div class="row" style="margin-top:14px"><button type="button" class="btn" data-open-page="pemberitahuan">Lihat semua pemberitahuan</button></div>
       <div class="section-head"><h2 class="split-title">Ringkasan Kelas</h2><p id="dashDate">—</p></div>
       <div class="grid stats" id="dashStats"></div>
@@ -1440,7 +1509,7 @@ function buildOrbit(){
     const btn=document.createElement("button");
     btn.type="button";btn.className="orbit-bubble";btn.dataset.page=menu.page;
     btn.setAttribute("aria-label","Buka "+menu.label);
-    btn.style.width=menu.size+"px";btn.style.height=menu.size+"px";
+    btn.style.width=menu.size+"px";btn.style.height=menu.size+"px";btn.style.setProperty("--i",i);
     btn.style.left=(50+38.5*Math.cos(rad))+"%";
     btn.style.top=(50+38.5*Math.sin(rad))+"%";
     btn.innerHTML='<span class="bubble-inner"><span class="bubble-icon" aria-hidden="true">'
@@ -1468,6 +1537,7 @@ function orbitLoop(now){
 function openOrbit(){
   if(orbitOpen)return;
   orbitOpen=true;orbitVel=5;orbitLast=0;
+  $("#orbitOverlay").classList.remove("picking");$$(".orbit-bubble.picked").forEach(b=>b.classList.remove("picked"));
   $("#orbitOverlay").classList.add("open");
   $("#orbitOpenBtn").setAttribute("aria-expanded","true");
   markOrbitActive();
@@ -1518,6 +1588,8 @@ function selectOrbitMenu(menu){
   let delta=((target-orbitRot)%360+540)%360-180;
   if(reducedMotion.matches){closeOrbit();showPage(menu.page);return;}
   orbitSelecting=true;
+  $("#orbitOverlay").classList.add("picking");
+  $$(".orbit-bubble").forEach(b=>b.classList.toggle("picked",b.dataset.page===menu.page));
   const from=orbitRot,to=orbitRot+delta,start=performance.now(),dur=560;
   (function step(now){
     const t=Math.min(1,(now-start)/dur);
@@ -1734,6 +1806,104 @@ function announcementHTML(a,compact){
       :'')
     +'</div></article>';
 }
+/* ---------- Pemberitahuan terbaru: busur tanpa ujung ---------- */
+const arc={items:[],n:0,M:0,pos:0,target:0,raf:0,drag:null,cards:[],W:0,cardW:0};
+const arcWrapDist=x=>x-arc.M*Math.round(x/arc.M);
+function arcLayout(){
+  const wrap=$("#homeAnnouncementList");if(!wrap||!arc.M)return;
+  arc.W=wrap.clientWidth||320;arc.cardW=Math.min(260,Math.round(arc.W*0.68));
+  const single=arc.M<2;
+  arc.cards.forEach((card,k)=>{
+    card.style.width=arc.cardW+"px";card.style.marginLeft=(-arc.cardW/2)+"px";
+    const d=single?0:arcWrapDist(k-arc.pos),ad=Math.abs(d);
+    if(ad>3.3){card.style.visibility="hidden";return;}
+    card.style.visibility="visible";
+    card.style.transform="rotate("+(d*17).toFixed(2)+"deg) scale("+(1-Math.min(ad,3)*0.07).toFixed(3)+")";
+    card.style.opacity=Math.max(0,1-ad*0.27).toFixed(2);
+    card.style.zIndex=String(Math.round(100-ad*10));
+    card.classList.toggle("is-active",ad<0.5);
+  });
+  const cnt=$("#arcCount");
+  if(cnt)cnt.textContent=(((Math.round(arc.pos)%arc.M)+arc.M)%arc.M%arc.n+1)+" / "+arc.n;
+}
+function arcAnimate(){
+  cancelAnimationFrame(arc.raf);
+  if(reducedMotion.matches){arc.pos=arc.target;arcSettle();return;}
+  (function step(){
+    const diff=arc.target-arc.pos;
+    if(Math.abs(diff)<0.003){arc.pos=arc.target;arcSettle();return;}
+    arc.pos+=diff*0.16;arcLayout();arc.raf=requestAnimationFrame(step);
+  })();
+}
+function arcSettle(){
+  arc.pos=((arc.pos%arc.M)+arc.M)%arc.M;arc.target=arc.pos;arcLayout();
+}
+function arcGo(delta){arc.target=Math.round(arc.pos)+delta;arcAnimate();}
+function renderHomeArc(){
+  const wrap=$("#homeAnnouncementList");if(!wrap)return;
+  cancelAnimationFrame(arc.raf);
+  const items=announcements.slice(0,8);
+  if(!items.length){
+    wrap.className="";wrap.style.cssText="";wrap.innerHTML='<div class="empty">Belum ada pemberitahuan.</div>';
+    arc.M=0;arc.cards=[];const old=$("#arcNav");if(old)old.remove();return;
+  }
+  wrap.className="arc-wrap";
+  arc.items=items;arc.n=items.length;
+  arc.M=arc.n<2?1:(arc.n>=6?arc.n:arc.n*Math.ceil(6/arc.n));
+  if(arc.pos>=arc.M)arc.pos=0;
+  wrap.innerHTML=Array.from({length:arc.M},(_,k)=>{
+    const a=items[k%arc.n];
+    return '<article class="arc-card" data-k="'+k+'"><div class="arc-top"><span class="arc-ico" aria-hidden="true">📣</span>'
+      +'<span class="chip">'+esc(fmtShort(a.date))+'</span></div><div class="arc-title">'+esc(a.title)
+      +'</div><div class="arc-body">'+esc(a.body)+'</div></article>';
+  }).join("");
+  arc.cards=$$("#homeAnnouncementList .arc-card");
+  let nav=$("#arcNav");
+  if(arc.M<2){if(nav)nav.remove();}
+  else{
+    if(!nav){nav=document.createElement("div");nav.id="arcNav";wrap.after(nav);}
+    nav.className="arc-nav";
+    nav.innerHTML='<button type="button" class="btn small" id="arcPrev" aria-label="Sebelumnya">‹</button>'
+      +'<span class="arc-count" id="arcCount"></span>'
+      +'<button type="button" class="btn small" id="arcNext" aria-label="Berikutnya">›</button>';
+    $("#arcPrev").addEventListener("click",()=>arcGo(-1));
+    $("#arcNext").addEventListener("click",()=>arcGo(1));
+  }
+  arc.target=arc.pos;arcLayout();
+}
+(function initArc(){
+  const wrap=$("#homeAnnouncementList");if(!wrap)return;
+  const step=()=>Math.max(60,arc.cardW*0.62);
+  wrap.addEventListener("pointerdown",e=>{
+    if(arc.M<2)return;
+    cancelAnimationFrame(arc.raf);
+    arc.drag={id:e.pointerId,last:e.clientX,lastT:performance.now(),moved:0,v:0,card:e.target.closest(".arc-card")};
+    try{wrap.setPointerCapture(e.pointerId);}catch(_){}
+    wrap.classList.add("dragging");
+  });
+  wrap.addEventListener("pointermove",e=>{
+    const d=arc.drag;if(!d||e.pointerId!==d.id)return;
+    const dx=e.clientX-d.last,now=performance.now(),dt=Math.max(1,now-d.lastT);
+    d.moved+=Math.abs(dx);d.v=d.v*0.6+(dx/dt)*0.4;d.last=e.clientX;d.lastT=now;
+    arc.pos-=dx/step();arcLayout();
+  });
+  const end=e=>{
+    const d=arc.drag;if(!d||e.pointerId!==d.id)return;
+    arc.drag=null;wrap.classList.remove("dragging");
+    if(d.moved<7){
+      const k=d.card?Number(d.card.dataset.k):null;
+      if(k!==null){
+        const dist=arcWrapDist(k-arc.pos);
+        if(Math.abs(dist)<0.5){showPage("pemberitahuan");return;}
+        arc.target=arc.pos+Math.round(dist);arcAnimate();return;
+      }
+    }
+    arc.target=Math.round(arc.pos-(d.v*220)/step());arcAnimate();
+  };
+  wrap.addEventListener("pointerup",end);wrap.addEventListener("pointercancel",end);
+  if("ResizeObserver" in window)new ResizeObserver(()=>arcLayout()).observe(wrap);
+  else window.addEventListener("resize",arcLayout);
+})();
 function renderAnnouncements(){
   announcements=normalizeAnnouncements(announcements);
   $("#announcementAdminTools").classList.toggle("hidden",!isAdmin());
@@ -1743,9 +1913,7 @@ function renderAnnouncements(){
   $("#announcementList").innerHTML=announcements.length
     ?announcements.map(a=>announcementHTML(a,false)).join("")
     :'<div class="empty">Belum ada pemberitahuan.</div>';
-  $("#homeAnnouncementList").innerHTML=announcements.length
-    ?announcements.slice(0,3).map(a=>announcementHTML(a,true)).join("")
-    :'<div class="empty">Belum ada pemberitahuan.</div>';
+  renderHomeArc();
 }
 let editingAnnouncementId=null;
 function resetAnnouncementForm(){
@@ -2401,7 +2569,7 @@ function setupClickFx(){
        tombol berubah teks atau dirender ulang oleh aksinya. */
     const inlineFx=!(isPrimary||isAttendance||isTheme||isDanger);
     box.className="click-fx-box"+(inlineFx?" inline":"");
-    if(inlineFx)btn.classList.add("fx-host");
+    if(inlineFx)btn.classList.add(getComputedStyle(btn).position==="static"?"fx-host":"fx-clip");
     else{
       box.style.left=rect.left+"px";box.style.top=rect.top+"px";
       box.style.width=rect.width+"px";box.style.height=rect.height+"px";
@@ -2431,7 +2599,7 @@ function setupClickFx(){
         host.appendChild(ring);created.push(ring);
       });
     }
-    if(!calmFx&&(isPrimary||isNav||isAttendance))
+    if(!calmFx&&!isOrbit&&(isPrimary||isNav||isAttendance))
       addSparks(host,x,y,isPrimary?"var(--sky)":color,isNav?7:6,Math.max(34,Math.min(58,rect.width*.55)),created);
 
     if(calmFx)restartClass(btn,"fx-calm");

@@ -824,6 +824,181 @@ html[data-theme="dark"] .mem-number{color:#0c1420}
 }
 @media(prefers-reduced-motion:reduce){.mem-card{transform:none}}
 
+/* ===== Beranda lebih lega: satu fokus, jarak napas, tidak jejel ===== */
+#page-beranda{padding-top:4px}
+#page-beranda .section-head{margin:40px 2px 16px}
+#page-beranda .section-head h2{font-size:clamp(25px,6vw,34px)}
+#page-beranda .section-head p{margin-top:4px;font-size:14px;line-height:1.45}
+#page-beranda .stu-greet{margin-top:24px;gap:15px}
+#page-beranda .stu-greet .avatar{width:58px;height:58px;font-size:22px}
+#page-beranda .stu-greet h2{font-size:clamp(27px,7vw,36px)}
+#page-beranda .stu-today{margin-top:18px;padding:15px 18px;border-radius:22px;line-height:1.45}
+#page-beranda .stu-me,#page-beranda .stu-week,#page-beranda .stu-kas{margin-top:18px;padding:20px}
+#page-beranda .ring{width:96px;height:96px}
+#page-beranda .ring b{width:72px;height:72px}
+#page-beranda .stu-chips{gap:7px;margin-top:12px}
+#page-beranda .week-dots{gap:9px;margin:16px 0 12px}
+#page-beranda .adm-tasks{gap:0;margin-top:0;padding:6px 16px;border-radius:26px;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--surface2) 88%,transparent),var(--surface));
+  border:1px solid var(--line);box-shadow:var(--shadow)}
+#page-beranda .task{padding:16px 2px;border:0;border-bottom:1px solid var(--line);
+  border-radius:0;background:transparent;box-shadow:none}
+#page-beranda .task:last-child{border-bottom:0}
+#page-beranda .task .btn{min-height:52px}
+#page-beranda .quick{display:flex;gap:12px;margin-top:0;padding:4px 2px 12px;overflow-x:auto;
+  scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#page-beranda .quick::-webkit-scrollbar{display:none}
+#page-beranda .quick button{flex:0 0 104px;min-height:88px;scroll-snap-align:start}
+#page-beranda .today-card{gap:16px;padding:20px}
+#page-beranda .today-grid{gap:14px}
+#page-beranda .today-box{padding:16px;background:color-mix(in srgb,var(--surface) 72%,transparent);box-shadow:none}
+#page-beranda .arc-wrap{height:240px;margin-top:0}
+#page-beranda .arc-card{top:14px;min-height:160px;max-height:188px;padding:15px 16px}
+#page-beranda .arc-nav{margin-top:12px}
+#page-beranda .arc-nav .btn{min-width:52px;min-height:52px}
+#page-beranda .home-wide-btn{width:100%;min-height:56px;margin-top:18px}
+#page-beranda .grid.stats{gap:14px}
+#page-beranda .grid.stats .card{padding:18px}
+#page-beranda .stat-num{margin-top:5px}
+#page-beranda .kas-summary-card{padding:20px}
+#page-beranda #kasDetails{margin-top:16px}
+#page-beranda #kasDetails>summary{display:flex!important;width:100%;min-height:56px;align-items:center;
+  justify-content:center;margin:0;list-style:none;cursor:pointer}
+#page-beranda #kasDetails>summary::-webkit-details-marker{display:none}
+#page-beranda #kasDetails .list{margin-top:16px!important;gap:12px}
+#page-beranda #kasDetails .list-item{padding:14px 16px}
+@media(max-width:430px){
+  #page-beranda .section-head{margin-top:36px}
+  #page-beranda .stu-me{grid-template-columns:auto 1fr;gap:16px}
+  #page-beranda .ring{width:88px;height:88px}
+  #page-beranda .ring b{width:66px;height:66px;font-size:19px}
+  #page-beranda .quick button{flex-basis:98px}
+}
+
+
+/* Card Memori Kelas di Beranda */
+.home-mem-card{position:relative;overflow:visible;padding:12px 12px 0;border-radius:30px 36px 28px 34px;
+  background:linear-gradient(160deg,var(--surface2),var(--surface));border:1.5px solid var(--line);
+  box-shadow:11px 15px 30px color-mix(in srgb,var(--blue) 18%,transparent),-6px -6px 16px var(--glass),inset 0 1px 0 var(--glass-line)}
+html[data-theme="dark"] .home-mem-card{box-shadow:11px 15px 30px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.14)}
+.home-mem-card::before{content:"";position:absolute;z-index:3;top:-12px;left:50%;width:96px;height:25px;
+  transform:translateX(-50%) rotate(-2deg);border-radius:5px;pointer-events:none;
+  background:color-mix(in srgb,var(--sky) 38%,transparent);border:1px dashed color-mix(in srgb,var(--blue) 34%,transparent)}
+.home-mem-card .mem-photo,.home-mem-card .mem-ph{aspect-ratio:16/10}
+.home-mem-body{padding:17px 7px 18px;display:grid;gap:8px}
+.home-mem-eyebrow{color:var(--blue-deep);font-size:12px;font-weight:950;letter-spacing:.08em;text-transform:uppercase}
+.home-mem-body h3{font-size:23px;line-height:1.22;font-weight:950;overflow-wrap:anywhere}
+.home-mem-body p{color:var(--muted);font-size:14.5px;font-weight:680;line-height:1.52;overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.home-mem-btn{width:100%;min-height:56px;margin-top:6px}
+.home-mem-empty{text-align:center;padding:30px 22px 24px}
+.home-mem-empty .mem-empty-ico{margin-bottom:13px}
+.home-mem-empty h3{font-size:22px;font-weight:950}
+.home-mem-empty p{max-width:34ch;margin:7px auto 0;color:var(--muted);font-weight:680;line-height:1.52}
+.home-mem-empty .home-mem-btn{max-width:360px;margin-left:auto;margin-right:auto}
+@media(max-width:430px){.home-mem-card{padding:10px 10px 0}.home-mem-body{padding:15px 5px 16px}}
+
+
+/* Card Memori Beranda: busur infinite scroll tanpa kloningan */
+.home-mem-arc{position:relative;height:362px;margin:2px -14px 0;overflow:hidden;
+  touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.home-mem-arc.dragging{cursor:grabbing}
+.home-mem-arc .home-mem-card{position:absolute;top:14px;left:50%;width:min(78vw,340px);
+  will-change:transform,opacity;transform-origin:50% 50%}
+.home-mem-arc .home-mem-body{padding-bottom:16px}
+.home-mem-arc .home-mem-body p{-webkit-line-clamp:2}
+.home-mem-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px}
+.home-mem-nav .btn{min-width:52px;min-height:52px;padding:8px 16px;font-size:22px;font-weight:950}
+.home-mem-count{min-width:58px;text-align:center;color:var(--muted);font-size:13px;font-weight:950}
+.home-mem-dots{display:flex;justify-content:center;gap:6px;margin-top:10px}
+.home-mem-dots i{width:7px;height:7px;border-radius:999px;background:color-mix(in srgb,var(--blue) 28%,transparent);
+  transition:width .28s ease,background .28s ease}
+.home-mem-dots i.on{width:22px;background:var(--blue)}
+.home-mem-hint{margin-top:8px;text-align:center;color:var(--muted);font-size:12px;font-weight:850}
+#homeMemoryCard>.home-mem-btn{margin-top:16px}
+@media(max-width:430px){
+  .home-mem-arc{height:354px;margin-left:-12px;margin-right:-12px}
+  .home-mem-arc .home-mem-card{width:min(79vw,330px)}
+}
+@media(prefers-reduced-motion:reduce){.home-mem-dots i{transition:none}}
+
+/* ===== Memori Kelas: foto diklik, tampil penuh melayang ===== */
+.mem-photo-btn{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.mem-photo-btn .mem-photo{transition:transform .38s cubic-bezier(.22,1,.36,1)}
+.mem-photo-btn:active .mem-photo{transform:scale(1.018)}
+.mem-photo-btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:23px}
+@media(hover:hover) and (pointer:fine){.mem-photo-btn:hover .mem-photo{transform:scale(1.025)}}
+.mem-date,.mem-number{pointer-events:none}
+#memoryList .mem-zoom{top:58px}
+.mem-zoom{position:absolute;right:12px;top:12px;display:inline-flex;align-items:center;gap:5px;
+  padding:7px 11px;border-radius:999px;color:#10233f;background:rgba(255,255,255,.88);
+  border:1px solid rgba(255,255,255,.92);-webkit-backdrop-filter:blur(10px) saturate(150%);
+  backdrop-filter:blur(10px) saturate(150%);font-size:12px;font-weight:950;pointer-events:none}
+.mem-lightbox{position:fixed;inset:0;z-index:165;display:grid;place-items:center;
+  padding:calc(env(safe-area-inset-top,0px) + 12px) 10px calc(env(safe-area-inset-bottom,0px) + 14px);
+  background:rgba(5,13,28,.72);-webkit-backdrop-filter:blur(14px) saturate(135%);
+  backdrop-filter:blur(14px) saturate(135%);opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity .32s ease,visibility 0s linear .32s}
+html[data-theme="dark"] .mem-lightbox{background:rgba(0,0,0,.82)}
+.mem-lightbox.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .32s ease}
+.mem-light-card{position:relative;width:fit-content;max-width:min(96vw,760px);
+  max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 26px);
+  margin:0;padding:10px 10px 12px;display:flex;flex-direction:column;align-items:center;
+  border-radius:30px 36px 28px 34px;background:linear-gradient(160deg,var(--surface2),var(--surface));
+  border:1.5px solid var(--line);box-shadow:0 28px 70px rgba(0,0,0,.42),inset 0 1px 0 var(--glass-line);
+  transform:translateY(18px) scale(.94);opacity:.72;
+  transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .32s ease;will-change:transform,opacity}
+.mem-lightbox.open .mem-light-card{transform:none;opacity:1}
+.mem-light-card::before{content:"";position:absolute;z-index:4;top:-12px;left:50%;width:96px;height:25px;
+  transform:translateX(-50%) rotate(-2deg);border-radius:5px;pointer-events:none;
+  background:color-mix(in srgb,var(--sky) 42%,transparent);border:1px dashed color-mix(in srgb,var(--blue) 36%,transparent)}
+.mem-light-top{position:absolute;z-index:6;top:18px;left:18px;right:18px;display:flex;
+  align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
+.mem-light-count{min-height:40px;display:inline-flex;align-items:center;padding:7px 13px;border-radius:999px;
+  color:#10233f;background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.92);
+  -webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%);
+  font-size:13px;font-weight:950}
+.mem-light-close{pointer-events:auto;flex:none;width:56px;height:56px;border:1px solid rgba(255,255,255,.92);
+  border-radius:50%;display:grid;place-items:center;color:#10233f;background:rgba(255,255,255,.92);
+  box-shadow:0 10px 24px rgba(0,0,0,.24);font-size:27px;font-weight:800;line-height:1;cursor:pointer;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mem-light-close:active,.mem-light-nav:active{transform:scale(.94)}
+.mem-light-stage{position:relative;display:grid;place-items:center;min-height:0;touch-action:none;
+  user-select:none;-webkit-user-select:none}
+.mem-light-img{display:block;width:auto;height:auto;max-width:calc(96vw - 20px);
+  max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 160px);
+  object-fit:contain;border-radius:22px 27px 21px 28px;background:var(--ice);
+  box-shadow:inset 0 0 0 1px var(--line);-webkit-user-drag:none}
+html[data-theme="dark"] .mem-light-img{background:#101318}
+.mem-light-nav{position:absolute;z-index:5;top:50%;width:56px;height:56px;transform:translateY(-50%);
+  border:1px solid rgba(255,255,255,.92);border-radius:50%;display:grid;place-items:center;
+  color:#10233f;background:rgba(255,255,255,.9);box-shadow:0 10px 24px rgba(0,0,0,.24);
+  font-size:31px;font-weight:800;line-height:1;cursor:pointer;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent}
+.mem-light-prev{left:10px}.mem-light-next{right:10px}
+.mem-lightbox.is-single .mem-light-nav,.mem-lightbox.is-single .mem-light-count{display:none}
+.mem-light-caption{width:100%;max-width:680px;max-height:114px;overflow-y:auto;padding:10px 8px 1px;
+  text-align:center;overscroll-behavior:contain}
+.mem-light-date{color:var(--blue-deep);font-size:12px;font-weight:950;letter-spacing:.02em}
+.mem-light-caption h3{margin-top:2px;font-size:19px;line-height:1.22;font-weight:950;overflow-wrap:anywhere}
+.mem-light-caption p{margin-top:3px;color:var(--muted);font-size:13.5px;font-weight:680;line-height:1.42;
+  overflow-wrap:anywhere;white-space:pre-wrap}
+.mem-light-hint{margin-top:5px;color:var(--muted);font-size:11.5px;font-weight:850}
+@media(max-width:430px){
+  .mem-light-card{padding:8px 8px 10px;border-radius:26px 32px 24px 30px}
+  .mem-light-img{max-width:calc(96vw - 16px);
+    max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 150px)}
+  .mem-light-top{top:15px;left:15px;right:15px}
+  .mem-light-caption{max-height:108px;padding-top:8px}
+  .mem-light-caption h3{font-size:17.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  .mem-photo-btn .mem-photo,.mem-lightbox,.mem-light-card{transition:none}
+  .mem-light-card{transform:none;opacity:1}
+}
+
+
 /* Tombol Simpan Pemberitahuan: besar, di lapisan depan, tidak tertutup navigasi. */
 #announcementForm{position:relative;z-index:2;scroll-margin-bottom:calc(var(--nav-h) + 36px)}
 #announcementSaveBtn{position:relative;z-index:6;flex:1 1 100%;width:100%;min-height:60px;
@@ -959,24 +1134,26 @@ html[data-theme="dark"] .mem-number{color:#0c1420}
           <span class="chip" id="heroRoleChip">Admin</span>
         </div>
       </div>
-      <div class="section-head"><h2 class="split-title">Hari Ini</h2><p>Jadwal pakaian dan pelajaran hari ini. Sabtu dan Minggu libur.</p></div>
+      <div class="section-head"><h2 class="split-title">Hari Ini</h2></div>
       <div class="card today-card" id="todayCard"></div>
-      <div class="section-head"><h2 class="split-title">Pemberitahuan Terbaru</h2><p>Info kelas paling baru dari admin.</p></div>
+      <div class="section-head"><h2 class="split-title">Pemberitahuan Terbaru</h2></div>
       <div class="arc-wrap" id="homeAnnouncementList" role="region" aria-label="Pemberitahuan terbaru, geser kiri atau kanan"></div>
-      <div class="row" style="margin-top:14px"><button type="button" class="btn" data-open-page="pemberitahuan">Lihat semua pemberitahuan</button></div>
+      <button type="button" class="btn home-wide-btn" data-open-page="pemberitahuan">Lihat semua pemberitahuan</button>
+      <div class="section-head"><h2 class="split-title">Memori Kelas</h2></div>
+      <div id="homeMemoryCard"></div>
       <div class="section-head"><h2 class="split-title">Ringkasan Kelas</h2><p id="dashDate">—</p></div>
       <div class="grid stats" id="dashStats"></div>
       <div id="studentOwnCard" class="hidden" style="margin-top:16px"></div>
-      <details id="kasDetails" open><summary class="btn">Lihat kas semua siswa</summary>
       <div class="section-head"><h2 class="split-title">Kas Minggu Ini</h2><p id="dashWeekLabel">—</p></div>
-      <div class="card">
-        <div class="row between" style="margin-bottom:10px">
+      <div class="card kas-summary-card">
+        <div class="row between" style="margin-bottom:12px;flex-wrap:wrap;gap:10px">
           <b id="dashWeekSummary">—</b><span class="chip" id="dashWeekTotal">Rp0</span>
         </div>
         <div class="progress" aria-hidden="true"><i id="dashWeekProgress" style="width:0%"></i></div>
-        <div class="list" id="dashWeekList" style="margin-top:14px"></div>
+        <details id="kasDetails"><summary class="btn">Lihat kas semua siswa</summary>
+          <div class="list" id="dashWeekList"></div>
+        </details>
       </div>
-      </details>
     </section>
 
     <!-- JADWAL -->
@@ -1230,6 +1407,27 @@ html[data-theme="dark"] .mem-number{color:#0c1420}
     </button>
     <div class="orbit-hint glass">Seret untuk memutar · ketuk gelembung untuk membuka</div>
   </div>
+</div>
+
+
+<div class="mem-lightbox" id="memLightbox" role="dialog" aria-modal="true" aria-labelledby="memLightTitle" aria-hidden="true" hidden>
+  <figure class="mem-light-card" id="memLightCard">
+    <div class="mem-light-top">
+      <span class="mem-light-count" id="memLightCount">1 / 1</span>
+      <button type="button" class="mem-light-close" id="memLightClose" aria-label="Tutup foto">×</button>
+    </div>
+    <div class="mem-light-stage" id="memLightStage">
+      <img class="mem-light-img" id="memLightImg" alt="" draggable="false">
+      <button type="button" class="mem-light-nav mem-light-prev" id="memLightPrev" aria-label="Foto kenangan sebelumnya">‹</button>
+      <button type="button" class="mem-light-nav mem-light-next" id="memLightNext" aria-label="Foto kenangan berikutnya">›</button>
+    </div>
+    <figcaption class="mem-light-caption">
+      <div class="mem-light-date" id="memLightDate"></div>
+      <h3 id="memLightTitle"></h3>
+      <p id="memLightNote"></p>
+      <div class="mem-light-hint" id="memLightHint">Geser untuk ganti foto · geser ke bawah untuk menutup</div>
+    </figcaption>
+  </figure>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -2377,7 +2575,7 @@ function weekDotsHTML(me){
 let kasInit=false;
 function renderStudentHome(){
   const box=$("#stuHome"),det=$("#kasDetails");
-  if(isAdmin()||!currentAccount){box.innerHTML="";det.open=true;kasInit=false;return;}
+  if(isAdmin()||!currentAccount){box.innerHTML="";if(!kasInit){det.open=false;kasInit=true;}return;}
   if(!kasInit){det.open=false;kasInit=true;}
   const h=new Date().getHours(),sapa=h<11?"Selamat pagi":h<15?"Selamat siang":h<18?"Selamat sore":"Selamat malam";
   const me=ownMember();
@@ -2889,6 +3087,85 @@ function loadMemoriesRemote(){
     renderMemories();
   }).catch(()=>{});
 }
+
+let homeMemPos=0,homeMemTarget=0,homeMemRAF=0,homeMemDrag=null,homeMemSuppressClick=false;
+const homeMemWrapDist=(x,n)=>n<2?0:x-n*Math.round(x/n);
+function homeMemCenterIndex(n){
+  return n?((Math.round(homeMemPos)%n)+n)%n:0;
+}
+function layoutHomeMemory(){
+  const wrap=$("#homeMemArc");if(!wrap)return;
+  const cards=$$("#homeMemArc .home-mem-card"),n=cards.length;if(!n)return;
+  const cardW=cards[0].offsetWidth||300,step=cardW*.84;
+  cards.forEach((card,k)=>{
+    const d=n<2?0:homeMemWrapDist(k-homeMemPos,n),ad=Math.abs(d);
+    const x=d*step,y=Math.min(64,27*d*d),rot=Math.max(-7,Math.min(7,5.2*d));
+    const sc=1-Math.min(.13,.062*ad);
+    card.style.width=cardW+"px";card.style.marginLeft=(-cardW/2)+"px";
+    card.style.transform="translateX("+x+"px) translateY("+y+"px) rotate("+rot+"deg) scale("+sc+")";
+    card.style.opacity=String(ad>2.45?0:1-Math.min(.34,.16*ad));
+    card.style.zIndex=String(30-Math.round(ad*5));
+    card.style.pointerEvents=ad>2.45?"none":"auto";
+    card.classList.toggle("is-center",Math.abs(d)<.5);
+    card.setAttribute("aria-hidden",ad>2.45?"true":"false");
+  });
+  const center=homeMemCenterIndex(n);
+  const count=$("#homeMemCount");if(count)count.textContent=(center+1)+" / "+n;
+  $$("#homeMemDots i").forEach((dot,i)=>dot.classList.toggle("on",i===center));
+}
+function settleHomeMemory(){
+  const n=$$("#homeMemArc .home-mem-card").length;if(!n)return;
+  homeMemPos=((homeMemPos%n)+n)%n;homeMemTarget=homeMemPos;layoutHomeMemory();
+}
+function animateHomeMemory(){
+  cancelAnimationFrame(homeMemRAF);
+  if(reducedMotion.matches){homeMemPos=homeMemTarget;settleHomeMemory();return;}
+  const step=()=>{
+    const diff=homeMemTarget-homeMemPos;
+    if(Math.abs(diff)<.003){homeMemPos=homeMemTarget;settleHomeMemory();return;}
+    homeMemPos+=diff*.16;layoutHomeMemory();
+    homeMemRAF=requestAnimationFrame(step);
+  };
+  homeMemRAF=requestAnimationFrame(step);
+}
+function goHomeMemory(delta){
+  const n=$$("#homeMemArc .home-mem-card").length;if(n<2)return;
+  homeMemTarget=Math.round(homeMemPos)+delta;animateHomeMemory();
+}
+function renderHomeMemory(){
+  const box=$("#homeMemoryCard");if(!box)return;
+  const list=[...memories].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  if(!list.length){
+    box.innerHTML='<article class="home-mem-card home-mem-empty"><div class="mem-empty-ico" aria-hidden="true">📸</div>'
+      +'<h3>Belum ada kenangan</h3><p>'+(isAdmin()?"Tambahkan foto kenangan pertama untuk album kelas.":"Admin akan menambahkan kenangan kelas di sini.")+'</p>'
+      +'<button type="button" class="btn primary home-mem-btn" data-open-page="memori">'+(isAdmin()?"Tambah kenangan":"Lihat Memori Kelas")+'</button></article>';
+    return;
+  }
+  if(homeMemPos>=list.length){homeMemPos=0;homeMemTarget=0;}
+  const cards=list.map((m,i)=>'<article class="home-mem-card" data-home-mem-index="'+i+'"><div class="mem-photo-wrap">'
+    +(m.photo
+      ?'<button type="button" class="mem-photo-btn" data-open-mem="'+esc(m.id)+'" aria-label="Lihat foto penuh: '+esc(m.title)+'"><img class="mem-photo" loading="lazy" alt="'+esc(m.title)+'" src="'+m.photo+'"><span class="mem-zoom" aria-hidden="true">⛶ Melayang</span></button>'
+      :'<div class="mem-ph" aria-hidden="true"><div><span>📸</span><small>Kenangan tanpa foto</small></div></div>')
+    +'<span class="mem-date">🗓️ '+(m.date?fmtDate(m.date):"Tanpa tanggal")+'</span></div>'
+    +'<div class="home-mem-body"><div class="home-mem-eyebrow">📸 Memori Kelas'+(i===0?" · Terbaru":"")+'</div>'
+    +'<h3>'+esc(m.title)+'</h3>'+(m.note?'<p>'+esc(m.note)+'</p>':"")
+    +'</div></article>').join("");
+  box.innerHTML='<div class="home-mem-arc" id="homeMemArc" role="region" aria-label="Memori Kelas, geser kiri atau kanan tanpa ujung">'
+    +cards+'</div>'
+    +(list.length>1
+      ?'<div class="home-mem-nav"><button type="button" class="btn" id="homeMemPrev" aria-label="Kenangan sebelumnya">‹</button>'
+       +'<span class="home-mem-count" id="homeMemCount">1 / '+list.length+'</span>'
+       +'<button type="button" class="btn" id="homeMemNext" aria-label="Kenangan berikutnya">›</button></div>'
+       +(list.length<=8?'<div class="home-mem-dots" id="homeMemDots" aria-hidden="true">'+list.map(()=>"<i></i>").join("")+"</div>":"")
+       +'<div class="home-mem-hint">Geser card-nya, bisa muter terus</div>'
+      :"")
+    +'<button type="button" class="btn home-mem-btn" data-open-page="memori">Lihat semua kenangan</button>';
+  const prev=$("#homeMemPrev"),next=$("#homeMemNext");
+  if(prev)prev.addEventListener("click",()=>goHomeMemory(-1));
+  if(next)next.addEventListener("click",()=>goHomeMemory(1));
+  layoutHomeMemory();
+  requestAnimationFrame(layoutHomeMemory);
+}
 function renderMemories(){
   $("#memoryAdminTools").classList.toggle("hidden",!isAdmin());
   const list=[...memories].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
@@ -2898,7 +3175,7 @@ function renderMemories(){
     const ago=m.date&&m.date.slice(5)===today.slice(5)&&m.date<today;
     return '<article class="mem-card'+(i===0?" featured":"")+'">'
       +'<div class="mem-photo-wrap">'
-      +(m.photo?'<img class="mem-photo" loading="lazy" alt="'+esc(m.title)+'" src="'+m.photo+'">':'<div class="mem-ph" aria-hidden="true"><div><span>📸</span><small>Kenangan tanpa foto</small></div></div>')
+      +(m.photo?'<button type="button" class="mem-photo-btn" data-open-mem="'+esc(m.id)+'" aria-label="Lihat foto penuh: '+esc(m.title)+'"><img class="mem-photo" loading="lazy" alt="'+esc(m.title)+'" src="'+m.photo+'"><span class="mem-zoom" aria-hidden="true">⛶ Melayang</span></button>':'<div class="mem-ph" aria-hidden="true"><div><span>📸</span><small>Kenangan tanpa foto</small></div></div>')
       +'<span class="mem-date">🗓️ '+(m.date?fmtDate(m.date):"Tanpa tanggal")+"</span>"
       +'<span class="mem-number" aria-hidden="true">'+String(i+1).padStart(2,"0")+"</span></div>"
       +'<div class="mem-body">'
@@ -2907,6 +3184,8 @@ function renderMemories(){
       +(isAdmin()?'<button type="button" class="btn danger mem-delete" data-del-mem="'+esc(m.id)+'">🗑️ Hapus kenangan</button>':"")
       +"</div></article>";
   }).join(""):'<div class="mem-empty"><div class="mem-empty-ico" aria-hidden="true">📸</div><h3>Albumnya masih kosong</h3><p>'+(isAdmin()?"Tambahkan kenangan pertama lewat form di atas, biar album kelas mulai terisi.":"Admin akan menambahkan kenangan kelas di sini.")+"</p></div>";
+  renderHomeMemory();
+  if(typeof syncMemLightbox==="function")syncMemLightbox();
 }
 $("#memPhoto").addEventListener("change",e=>{
   const file=e.target.files&&e.target.files[0];memPhotoData=null;
@@ -2952,6 +3231,8 @@ $("#memSaveBtn").addEventListener("click",()=>{
   }
 });
 $("#memoryList").addEventListener("click",e=>{
+  const openBtn=e.target.closest("[data-open-mem]");
+  if(openBtn){openMemLightbox(openBtn.dataset.openMem,openBtn);return;}
   const b=e.target.closest("[data-del-mem]");if(!b||!isAdmin())return;
   if(b.dataset.sure!=="1"){
     b.dataset.sure="1";b.textContent="Yakin hapus? Ketuk lagi";
@@ -2961,6 +3242,182 @@ $("#memoryList").addEventListener("click",e=>{
   if(memRemote())window.kbApi("memori/"+id,"DELETE").then(after).catch(()=>toast("Belum bisa menghapus."));
   else{memories=memories.filter(m=>m.id!==id);store.set(KEYS.memories,memories);after();}
 });
+
+
+/* ---------- Memori Kelas: foto penuh melayang ---------- */
+let memLightList=[],memLightIndex=0,memLightOpen=false,memLightOpener=null;
+let memLightPrevOverflow="",memLightDrag=null,memLightCloseTimer=null;
+const memLightSorted=()=>[...memories].filter(m=>m.photo).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+function renderMemLightbox(){
+  const m=memLightList[memLightIndex];if(!m)return;
+  const img=$("#memLightImg");img.src=m.photo;img.alt=m.title;
+  $("#memLightDate").textContent="🗓️ "+(m.date?fmtDate(m.date):"Tanpa tanggal");
+  $("#memLightTitle").textContent=m.title;
+  $("#memLightNote").textContent=m.note||"";
+  $("#memLightNote").style.display=m.note?"":"none";
+  $("#memLightCount").textContent=(memLightIndex+1)+" / "+memLightList.length;
+  $("#memLightHint").textContent=memLightList.length>1
+    ?"Geser untuk ganti foto · geser ke bawah untuk menutup"
+    :"Geser ke bawah atau ketuk latar untuk menutup";
+  $("#memLightbox").classList.toggle("is-single",memLightList.length<2);
+}
+function openMemLightbox(id,opener){
+  memLightList=memLightSorted();
+  memLightIndex=memLightList.findIndex(m=>m.id===id);
+  if(memLightIndex<0)return;
+  clearTimeout(memLightCloseTimer);
+  memLightOpener=opener||document.activeElement;
+  renderMemLightbox();
+  const box=$("#memLightbox"),card=$("#memLightCard");
+  if(!memLightOpen)memLightPrevOverflow=document.body.style.overflow;
+  memLightOpen=true;
+  document.body.style.overflow="hidden";
+  box.hidden=false;box.setAttribute("aria-hidden","false");
+  if(opener&&!reducedMotion.matches){
+    const r=opener.getBoundingClientRect(),cr=card.getBoundingClientRect();
+    const dx=(r.left+r.width/2)-(cr.left+cr.width/2);
+    const dy=(r.top+r.height/2)-(cr.top+cr.height/2);
+    const sc=Math.max(.32,Math.min(.92,r.width/Math.max(1,cr.width)));
+    card.style.transition="none";
+    card.style.transform="translate("+dx+"px,"+dy+"px) scale("+sc+")";
+    card.style.opacity=".65";
+    void card.offsetWidth;
+    card.style.transition="";
+    requestAnimationFrame(()=>{box.classList.add("open");card.style.transform="";card.style.opacity="";});
+  }else{
+    requestAnimationFrame(()=>box.classList.add("open"));
+  }
+  setTimeout(()=>$("#memLightClose").focus({preventScroll:true}),reducedMotion.matches?0:60);
+}
+function closeMemLightbox(){
+  if(!memLightOpen)return;
+  const box=$("#memLightbox"),card=$("#memLightCard");
+  memLightOpen=false;memLightDrag=null;
+  box.classList.remove("open");box.setAttribute("aria-hidden","true");
+  document.body.style.overflow=memLightPrevOverflow;
+  const finish=()=>{if(!memLightOpen){box.hidden=true;card.style.transform="";card.style.opacity="";}};
+  if(reducedMotion.matches)finish();
+  else memLightCloseTimer=setTimeout(finish,340);
+  if(memLightOpener&&memLightOpener.isConnected)memLightOpener.focus({preventScroll:true});
+}
+function stepMemLightbox(dir){
+  if(!memLightOpen||memLightList.length<2)return;
+  memLightIndex=(memLightIndex+dir+memLightList.length)%memLightList.length;
+  const card=$("#memLightCard");
+  if(!reducedMotion.matches){
+    card.style.transition="none";
+    card.style.transform="translateX("+(dir>0?26:-26)+"px) scale(.985)";
+    card.style.opacity=".72";void card.offsetWidth;card.style.transition="";
+  }
+  renderMemLightbox();
+  requestAnimationFrame(()=>{card.style.transform="";card.style.opacity="";});
+}
+function syncMemLightbox(){
+  if(!memLightOpen)return;
+  const current=memLightList[memLightIndex];
+  memLightList=memLightSorted();
+  if(!current||!memLightList.length){closeMemLightbox();return;}
+  const next=memLightList.findIndex(m=>m.id===current.id);
+  if(next<0){closeMemLightbox();return;}
+  memLightIndex=next;renderMemLightbox();
+}
+$("#memLightClose").addEventListener("click",closeMemLightbox);
+$("#memLightPrev").addEventListener("click",()=>stepMemLightbox(-1));
+$("#memLightNext").addEventListener("click",()=>stepMemLightbox(1));
+$("#memLightbox").addEventListener("click",e=>{if(e.target===e.currentTarget)closeMemLightbox();});
+document.addEventListener("keydown",e=>{
+  if(!memLightOpen)return;
+  if(e.key==="Escape")closeMemLightbox();
+  else if(e.key==="ArrowLeft")stepMemLightbox(-1);
+  else if(e.key==="ArrowRight")stepMemLightbox(1);
+});
+const memLightStage=$("#memLightStage");
+memLightStage.addEventListener("pointerdown",e=>{
+  if(!memLightOpen||e.target.closest("button"))return;
+  memLightDrag={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};
+  try{memLightStage.setPointerCapture(e.pointerId);}catch(err){}
+});
+memLightStage.addEventListener("pointermove",e=>{
+  if(!memLightDrag||e.pointerId!==memLightDrag.id)return;
+  memLightDrag.dx=e.clientX-memLightDrag.x;
+  memLightDrag.dy=e.clientY-memLightDrag.y;
+  const card=$("#memLightCard");
+  if(Math.abs(memLightDrag.dy)>Math.abs(memLightDrag.dx)&&memLightDrag.dy>0){
+    card.style.transform="translateY("+Math.min(150,memLightDrag.dy*.45)+"px) scale("+(1-Math.min(.08,memLightDrag.dy/1800))+")";
+    card.style.opacity=String(1-Math.min(.35,memLightDrag.dy/520));
+  }else if(memLightList.length>1){
+    card.style.transform="translateX("+(memLightDrag.dx*.28)+"px)";
+    card.style.opacity=".96";
+  }
+});
+function endMemLightDrag(e){
+  if(!memLightDrag||e.pointerId!==memLightDrag.id)return;
+  const dx=memLightDrag.dx,dy=memLightDrag.dy;memLightDrag=null;
+  const card=$("#memLightCard");card.style.transform="";card.style.opacity="";
+  if(dy>82&&dy>Math.abs(dx))closeMemLightbox();
+  else if(Math.abs(dx)>52&&Math.abs(dx)>Math.abs(dy))stepMemLightbox(dx<0?1:-1);
+}
+memLightStage.addEventListener("pointerup",endMemLightDrag);
+memLightStage.addEventListener("pointercancel",endMemLightDrag);
+
+
+$("#homeMemoryCard").addEventListener("click",e=>{
+  if(homeMemSuppressClick){e.preventDefault();e.stopPropagation();return;}
+  const card=e.target.closest("[data-home-mem-index]");
+  const cards=$$("#homeMemArc .home-mem-card"),n=cards.length;
+  if(card&&n>1){
+    const idx=Number(card.dataset.homeMemIndex);
+    const dist=homeMemWrapDist(idx-homeMemPos,n);
+    if(Math.abs(dist)>.5){
+      e.preventDefault();e.stopPropagation();
+      homeMemTarget=homeMemPos+Math.round(dist);animateHomeMemory();return;
+    }
+  }
+  const openBtn=e.target.closest("[data-open-mem]");
+  if(openBtn){e.preventDefault();openMemLightbox(openBtn.dataset.openMem,openBtn);}
+},true);
+$("#homeMemoryCard").addEventListener("pointerdown",e=>{
+  const wrap=e.target.closest("#homeMemArc");if(!wrap)return;
+  const cards=$$("#homeMemArc .home-mem-card");if(cards.length<2)return;
+  cancelAnimationFrame(homeMemRAF);
+  homeMemDrag={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,lastT:performance.now(),
+    moved:0,v:0,claimed:false,vertical:false,wrap};
+});
+$("#homeMemoryCard").addEventListener("pointermove",e=>{
+  const d=homeMemDrag;if(!d||e.pointerId!==d.id)return;
+  const dx=e.clientX-d.x,dy=e.clientY-d.y;
+  if(!d.claimed&&!d.vertical){
+    if(Math.abs(dy)>10&&Math.abs(dy)>Math.abs(dx)){d.vertical=true;return;}
+    if(Math.abs(dx)>8&&Math.abs(dx)>=Math.abs(dy)){
+      d.claimed=true;d.wrap.classList.add("dragging");
+      try{d.wrap.setPointerCapture(e.pointerId);}catch(err){}
+    }else return;
+  }
+  if(!d.claimed)return;
+  const cardW=$$("#homeMemArc .home-mem-card")[0]?.offsetWidth||300;
+  const step=Math.max(70,cardW*.84),moveX=e.clientX-d.lastX;
+  const now=performance.now(),dt=Math.max(1,now-d.lastT);
+  homeMemPos-=moveX/step;d.moved+=Math.abs(moveX);
+  d.v=Math.max(-2.4,Math.min(2.4,(-moveX/step)/(dt/1000)));
+  d.lastX=e.clientX;d.lastT=now;layoutHomeMemory();
+});
+function endHomeMemDrag(e){
+  const d=homeMemDrag;if(!d||e.pointerId!==d.id)return;
+  homeMemDrag=null;d.wrap.classList.remove("dragging");
+  if(!d.claimed)return;
+  if(d.moved>8){homeMemSuppressClick=true;setTimeout(()=>homeMemSuppressClick=false,90);}
+  homeMemTarget=Math.round(homeMemPos+d.v*.16);
+  animateHomeMemory();
+}
+$("#homeMemoryCard").addEventListener("pointerup",endHomeMemDrag);
+$("#homeMemoryCard").addEventListener("pointercancel",endHomeMemDrag);
+$("#homeMemoryCard").addEventListener("wheel",e=>{
+  if(!e.target.closest("#homeMemArc"))return;
+  const dx=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:(e.shiftKey?e.deltaY:0);
+  if(!dx)return;
+  e.preventDefault();goHomeMemory(dx>0?1:-1);
+},{passive:false});
+window.addEventListener("resize",()=>layoutHomeMemory());
 
 /* ---------- beranda admin ---------- */
 function renderAdminHome(){
@@ -2980,8 +3437,8 @@ function renderAdminHome(){
     .map(x=>'<button type="button" data-open-page="'+x[2]+'"><i aria-hidden="true">'+x[0]+"</i>"+x[1]+"</button>").join("");
   box.innerHTML='<div class="stu-greet"><div class="avatar" aria-hidden="true">🛡️</div><div><small>'+sapaJam()+',</small><h2>'+esc(currentAccount.name)+"</h2></div></div>"
     +'<div class="stu-today">'+fmtDate(todayISO())+" · "+members.length+" siswa</div>"
-    +'<div class="section-head" style="margin-bottom:0"><h2 class="split-title">Perlu dikerjakan</h2></div><div class="adm-tasks">'+tasks+"</div>"
-    +'<div class="section-head" style="margin-bottom:0"><h2 class="split-title">Aksi cepat</h2></div><div class="quick">'+tiles+"</div>";
+    +'<div class="section-head"><h2 class="split-title">Perlu dikerjakan</h2></div><div class="adm-tasks">'+tasks+"</div>"
+    +'<div class="section-head"><h2 class="split-title">Aksi cepat</h2></div><div class="quick">'+tiles+"</div>";
 }
 
 function renderAll(){

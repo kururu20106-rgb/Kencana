@@ -1017,6 +1017,95 @@ html[data-theme="dark"] .mem-light-img{background:#101318}
 .schedule-editor [data-save-schedule]{position:relative;z-index:6;width:100%;min-height:60px;
   pointer-events:auto!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 
+/* ===== Memori Kelas: album dua kolom kanan-kiri + animasi scroll ===== */
+#memoryList{display:block;columns:2;column-gap:14px;padding:10px 2px 12px}
+#memoryList .mem-card{display:inline-block;width:100%;margin:0 0 18px;padding:8px 8px 0;
+  break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid;
+  border-radius:24px 28px 23px 29px;vertical-align:top}
+#memoryList .mem-card::before{top:-10px;width:62px;height:20px}
+#memoryList .mem-card.featured{padding:9px 9px 0;border-color:color-mix(in srgb,var(--blue) 58%,var(--line));
+  box-shadow:12px 17px 34px color-mix(in srgb,var(--blue) 30%,transparent),-6px -6px 16px var(--glass),inset 0 1px 0 var(--glass-line)}
+html[data-theme="dark"] #memoryList .mem-card.featured{box-shadow:12px 17px 34px rgba(0,0,0,.56),inset 0 1px 0 rgba(255,255,255,.16)}
+#memoryList .mem-photo-wrap{border-radius:18px 21px 17px 22px}
+#memoryList .mem-photo{width:100%;height:auto;aspect-ratio:auto;max-height:330px;object-fit:cover}
+#memoryList .mem-card.featured .mem-photo{max-height:360px}
+#memoryList .mem-ph{aspect-ratio:4/5;padding:16px}
+#memoryList .mem-ph span{font-size:42px}
+#memoryList .mem-ph small{font-size:11.5px}
+#memoryList .mem-date{left:8px;top:8px;bottom:auto;max-width:calc(100% - 56px);padding:5px 8px;font-size:10.5px}
+#memoryList .mem-number{right:8px;top:8px;width:31px;height:31px;font-size:11px}
+#memoryList .mem-zoom{right:8px;top:auto;bottom:8px;padding:5px 8px;font-size:10.5px}
+#memoryList .mem-body{padding:12px 4px 13px;gap:6px}
+#memoryList .mem-body h3{font-size:16.5px;line-height:1.24;display:-webkit-box;
+  -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#memoryList .mem-card.featured .mem-body h3{font-size:18px}
+#memoryList .mem-body p{font-size:13px;line-height:1.48;display:-webkit-box;
+  -webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+#memoryList .mem-meta .chip{padding:5px 9px;font-size:11px}
+#memoryList .mem-delete{align-self:stretch;min-height:48px;margin-top:4px;padding:9px 8px;font-size:12.5px;white-space:nowrap}
+#memoryList .mem-empty{display:block;width:100%;break-inside:avoid}
+#memoryList .mem-card.mem-reveal{opacity:0;transform:translateY(30px) rotate(var(--mem-tilt,0deg)) scale(.965);
+  transition:opacity .68s ease,transform .78s cubic-bezier(.22,1,.36,1);transition-delay:var(--mem-delay,0ms);
+  will-change:opacity,transform}
+#memoryList .mem-card.mem-reveal.mem-in{opacity:1;transform:rotate(var(--mem-rest,0deg))}
+@media(min-width:900px){#memoryList{columns:3;column-gap:18px}}
+@media(max-width:360px){#memoryList{column-gap:11px}#memoryList .mem-card{margin-bottom:15px;padding:7px 7px 0}}
+@media(prefers-reduced-motion:reduce){
+  #memoryList .mem-card.mem-reveal{opacity:1;transform:none;transition:none}
+}
+
+
+/* ===== Memori Kelas: foto melayang hidup ===== */
+.mem-lightbox{transition:opacity .42s ease,visibility 0s linear .42s,
+  -webkit-backdrop-filter .5s ease,backdrop-filter .5s ease}
+.mem-lightbox.open{transition:opacity .42s ease,
+  -webkit-backdrop-filter .5s ease,backdrop-filter .5s ease}
+.mem-light-card{opacity:0;transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .38s ease}
+.mem-lightbox.open .mem-light-card{opacity:1}
+.mem-lightbox.open .mem-light-img{animation:memFloat 4.8s ease-in-out .58s infinite;will-change:transform}
+@keyframes memFloat{
+  0%,100%{transform:translateY(4px) rotate(-.28deg);
+    box-shadow:0 14px 28px rgba(5,20,45,.24),inset 0 0 0 1px var(--line)}
+  50%{transform:translateY(-6px) rotate(.28deg);
+    box-shadow:0 30px 48px rgba(5,20,45,.34),inset 0 0 0 1px var(--line)}
+}
+.mem-lightbox.open .mem-light-caption{animation:memCaptionIn .55s cubic-bezier(.22,1,.36,1) .12s both}
+@keyframes memCaptionIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .mem-lightbox,.mem-light-card{transition:none}
+  .mem-lightbox.open .mem-light-img,.mem-lightbox.open .mem-light-caption{animation:none}
+}
+
+
+/* ===== Memori Kelas: animasi klik foto dan tombol ===== */
+#memoryList .mem-card{transition:box-shadow .22s ease}
+#memoryList .mem-card.mem-reveal.mem-in:active{
+  transform:rotate(var(--mem-rest,0deg)) scale(.968);
+  transition:transform .13s ease,opacity .13s ease,box-shadow .13s ease;transition-delay:0ms;
+  box-shadow:5px 8px 18px color-mix(in srgb,var(--blue) 24%,transparent),inset 0 1px 0 var(--glass-line)}
+.mem-photo-btn{overflow:hidden;border-radius:18px 21px 17px 22px}
+.home-mem-card .mem-photo-btn{border-radius:23px 28px 22px 29px}
+.mem-photo-btn:active .mem-photo{transform:scale(1.045)}
+.mem-zoom{transition:transform .16s ease,background .16s ease}
+.mem-photo-btn:active .mem-zoom{transform:scale(.92);background:rgba(255,255,255,.98)}
+#memoryList .mem-delete,.mem-light-close{position:relative;overflow:hidden;
+  transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s ease}
+#memoryList .mem-delete:active{transform:scale(.94)}
+.mem-light-nav{overflow:hidden;transition:transform .16s cubic-bezier(.22,1,.36,1),box-shadow .16s ease}
+.mem-light-close:active{transform:scale(.9) rotate(-6deg)}
+.mem-light-nav:active{transform:translateY(-50%) scale(.9)}
+.mem-ripple{position:absolute;z-index:8;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;
+  pointer-events:none;background:radial-gradient(circle,rgba(255,255,255,.95) 0,rgba(125,211,252,.55) 42%,rgba(125,211,252,0) 72%);
+  transform:scale(.35);opacity:.95;animation:memRipple .62s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes memRipple{to{transform:scale(16);opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  #memoryList .mem-card.mem-reveal.mem-in:active,.mem-photo-btn:active .mem-photo,
+  .mem-photo-btn:active .mem-zoom,#memoryList .mem-delete:active,
+  .mem-light-close:active,.mem-light-nav:active{transform:none}
+  .mem-light-nav:active{transform:translateY(-50%)}
+  .mem-ripple{display:none;animation:none}
+}
+
 </style>
 </head>
 <body>
@@ -3166,6 +3255,23 @@ function renderHomeMemory(){
   layoutHomeMemory();
   requestAnimationFrame(layoutHomeMemory);
 }
+let memRevealObserver=null;
+function observeMemoryCards(){
+  const cards=$$("#memoryList .mem-card.mem-reveal");
+  if(memRevealObserver){memRevealObserver.disconnect();memRevealObserver=null;}
+  if(!cards.length)return;
+  if(reducedMotion.matches||!("IntersectionObserver" in window)){
+    cards.forEach(card=>card.classList.add("mem-in"));return;
+  }
+  memRevealObserver=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting)return;
+      entry.target.classList.add("mem-in");
+      if(memRevealObserver)memRevealObserver.unobserve(entry.target);
+    });
+  },{threshold:.1,rootMargin:"0px 0px -5% 0px"});
+  cards.forEach(card=>memRevealObserver.observe(card));
+}
 function renderMemories(){
   $("#memoryAdminTools").classList.toggle("hidden",!isAdmin());
   const list=[...memories].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
@@ -3173,10 +3279,10 @@ function renderMemories(){
   $("#memStats").innerHTML='<span class="chip">📸 '+(list.length?list.length+" kenangan tersimpan":"Album masih kosong")+"</span>";
   $("#memoryList").innerHTML=list.length?list.map((m,i)=>{
     const ago=m.date&&m.date.slice(5)===today.slice(5)&&m.date<today;
-    return '<article class="mem-card'+(i===0?" featured":"")+'">'
+    return '<article class="mem-card mem-reveal'+(i===0?" featured":"")+'" style="--mem-delay:'+((i%2)*95)+'ms;--mem-tilt:'+(i%2?2.2:-2.2)+'deg;--mem-rest:'+(i%2?.45:-.45)+'deg">'
       +'<div class="mem-photo-wrap">'
       +(m.photo?'<button type="button" class="mem-photo-btn" data-open-mem="'+esc(m.id)+'" aria-label="Lihat foto penuh: '+esc(m.title)+'"><img class="mem-photo" loading="lazy" alt="'+esc(m.title)+'" src="'+m.photo+'"><span class="mem-zoom" aria-hidden="true">⛶ Melayang</span></button>':'<div class="mem-ph" aria-hidden="true"><div><span>📸</span><small>Kenangan tanpa foto</small></div></div>')
-      +'<span class="mem-date">🗓️ '+(m.date?fmtDate(m.date):"Tanpa tanggal")+"</span>"
+      +'<span class="mem-date">'+(m.date?fmtShort(m.date):"Tanpa tanggal")+"</span>"
       +'<span class="mem-number" aria-hidden="true">'+String(i+1).padStart(2,"0")+"</span></div>"
       +'<div class="mem-body">'
       +(ago?'<div class="mem-meta"><span class="chip good">✨ Tahun lalu hari ini</span></div>':"")
@@ -3184,6 +3290,7 @@ function renderMemories(){
       +(isAdmin()?'<button type="button" class="btn danger mem-delete" data-del-mem="'+esc(m.id)+'">🗑️ Hapus kenangan</button>':"")
       +"</div></article>";
   }).join(""):'<div class="mem-empty"><div class="mem-empty-ico" aria-hidden="true">📸</div><h3>Albumnya masih kosong</h3><p>'+(isAdmin()?"Tambahkan kenangan pertama lewat form di atas, biar album kelas mulai terisi.":"Admin akan menambahkan kenangan kelas di sini.")+"</p></div>";
+  observeMemoryCards();
   renderHomeMemory();
   if(typeof syncMemLightbox==="function")syncMemLightbox();
 }
@@ -3306,8 +3413,8 @@ function stepMemLightbox(dir){
   const card=$("#memLightCard");
   if(!reducedMotion.matches){
     card.style.transition="none";
-    card.style.transform="translateX("+(dir>0?26:-26)+"px) scale(.985)";
-    card.style.opacity=".72";void card.offsetWidth;card.style.transition="";
+    card.style.transform="translateX("+(dir>0?44:-44)+"px) rotate("+(dir>0?.7:-.7)+"deg) scale(.972)";
+    card.style.opacity=".52";void card.offsetWidth;card.style.transition="";
   }
   renderMemLightbox();
   requestAnimationFrame(()=>{card.style.transform="";card.style.opacity="";});
@@ -3321,6 +3428,31 @@ function syncMemLightbox(){
   if(next<0){closeMemLightbox();return;}
   memLightIndex=next;renderMemLightbox();
 }
+
+/* Animasi klik Memori: ripple lembut dari titik sentuh, batal bila jadi drag/scroll. */
+let memRippleTimer=null,memRippleStart=null;
+function cancelMemRipple(){clearTimeout(memRippleTimer);memRippleTimer=null;memRippleStart=null;}
+document.addEventListener("pointerdown",e=>{
+  if(reducedMotion.matches)return;
+  const target=e.target.closest("#memoryList .mem-photo-btn,#homeMemoryCard .mem-photo-btn,#memoryList .mem-delete,#memLightClose,#memLightPrev,#memLightNext");
+  if(!target)return;
+  cancelMemRipple();
+  memRippleStart={x:e.clientX,y:e.clientY};
+  memRippleTimer=setTimeout(()=>{
+    if(!target.isConnected)return;
+    const r=target.getBoundingClientRect(),span=document.createElement("span");
+    span.className="mem-ripple";
+    span.style.left=(memRippleStart.x-r.left)+"px";
+    span.style.top=(memRippleStart.y-r.top)+"px";
+    target.appendChild(span);
+    setTimeout(()=>span.remove(),680);
+  },70);
+},true);
+document.addEventListener("pointermove",e=>{
+  if(memRippleStart&&Math.hypot(e.clientX-memRippleStart.x,e.clientY-memRippleStart.y)>10)cancelMemRipple();
+},true);
+document.addEventListener("pointercancel",cancelMemRipple,true);
+
 $("#memLightClose").addEventListener("click",closeMemLightbox);
 $("#memLightPrev").addEventListener("click",()=>stepMemLightbox(-1));
 $("#memLightNext").addEventListener("click",()=>stepMemLightbox(1));

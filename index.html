@@ -1817,7 +1817,9 @@ html[data-theme="dark"] .notif-seg button.on{color:#0c1420}
           <button type="button" class="btn primary" id="notifTestBtn">▶ Tes suara</button>
           <button type="button" class="btn hidden" id="notifUnlockBtn">Aktifkan suara</button>
         </div>
-        <button type="button" class="btn" id="notifPermBtn">Izinkan notifikasi saat tab di latar belakang</button>
+        <button type="button" class="btn primary" id="notifPermBtn">Aktifkan notifikasi</button>
+        <button type="button" class="btn hidden" id="pushDisableBtn">Nonaktifkan notifikasi di perangkat ini</button>
+        <p class="notif-status" id="pushStatus">Memeriksa notifikasi push…</p>
         <p class="notif-status" id="notifStatus">Memeriksa suara…</p>
         <div class="notif-admin-mp3 hidden" id="notifAdminMp3">
           <h3>🎵 MP3 Notifikasi Kelas</h3>
@@ -3081,6 +3083,7 @@ function saveAnnouncementFromForm(){
     announcements.unshift(baru);
     if(window.__kbTandaiBuatanSendiri)window.__kbTandaiBuatanSendiri(baru.id);
     toast("Pemberitahuan ditambahkan.");
+    setTimeout(()=>{if(window.kbKirimPush)window.kbKirimPush(baru);},900);
   }
   saveAnnouncements();resetAnnouncementForm();renderAnnouncements();
 }
@@ -5232,10 +5235,10 @@ function renderSettings(){
   if(un)un.classList.toggle("hidden",unlocked||!prefs.aktif);
   const perm=$id("notifPermBtn");
   if(perm){
-    if(!("Notification" in window)){perm.disabled=true;perm.textContent="Notifikasi latar tidak didukung browser ini";}
-    else if(Notification.permission==="granted"){perm.disabled=true;perm.textContent="✓ Notifikasi latar belakang sudah diizinkan";}
-    else if(Notification.permission==="denied"){perm.disabled=true;perm.textContent="Notifikasi latar diblokir di pengaturan browser";}
-    else{perm.disabled=false;perm.textContent="Izinkan notifikasi saat tab di latar belakang";}
+    if(!("Notification" in window)){perm.disabled=true;perm.textContent="Notifikasi tidak didukung browser ini";}
+    else if(Notification.permission==="granted"){perm.disabled=true;perm.textContent="✓ Notifikasi sudah diizinkan";}
+    else if(Notification.permission==="denied"){perm.disabled=true;perm.textContent="Notifikasi diblokir di pengaturan browser";}
+    else{perm.disabled=false;perm.textContent="Aktifkan notifikasi";}
   }
   const adm=$id("notifAdminMp3");
   if(adm)adm.classList.toggle("hidden",!isUtama());
@@ -5388,10 +5391,11 @@ $id("notifTestBtn").addEventListener("click",()=>{
   playNotifSound(null,true);
 });
 $id("notifPermBtn").addEventListener("click",async()=>{
+  if(window.kbAktifkanPush){await window.kbAktifkanPush();renderSettings();return;}
   if(!("Notification" in window))return;
   try{
     const r=await Notification.requestPermission();
-    toast(r==="granted"?"Notifikasi latar belakang diizinkan."
+    toast(r==="granted"?"Notifikasi diizinkan."
       :"Izin notifikasi belum diberikan. Suara di dalam website tetap jalan.");
   }catch(e){toast("Izin notifikasi belum bisa diminta di browser ini.");}
   renderSettings();
@@ -5515,6 +5519,8 @@ window.__kbNotif={scan,notify,playNotifSound,stopSound,markAllSeen,
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-messaging-compat.js"></script>
+<script src="push-config.js"></script>
 <script>
 /* ===== Login Google + data bersama (Firebase) =====
    Akun Google baru = menunggu persetujuan admin utama, belum bisa melihat kelas.
@@ -5548,6 +5554,8 @@ function api(path, method, body){
 }
 
 window.kbApi=function(p,m,b){return api("kencana_biru/"+p,m,b);};
+window.kbRootApi=function(p,m,b){return api(p,m,b);};
+window.kbIdToken=function(){var u=auth&&auth.currentUser;return u?u.getIdToken():Promise.reject(new Error("belum masuk"));};
 window.kbReady=function(){return !!(started&&auth&&auth.currentUser);};
 window.kbSosial=function(p,m,b){return api("sosial_memori"+(p?"/"+p:""),m,b);};
 window.kbMe=function(){
@@ -5803,14 +5811,236 @@ function init(){
         gerr("Login Google gagal ("+(c||"error")+"). Coba lagi.");
     }).then(function(){ btn.disabled=false; });
   });
-  $("#logoutBtn").addEventListener("click",function(){ clearInterval(pendingTimer); stopSync(); auth.signOut(); });
+  $("#logoutBtn").addEventListener("click",function(){
+    clearInterval(pendingTimer); stopSync();
+    var done=function(){auth.signOut();};
+    if(window.kbBeforeLogout){window.kbBeforeLogout().then(done,done);}else done();
+  });
   auth.onAuthStateChanged(function(user){ if(user) onUser(user); else { clearInterval(pendingTimer); stopSync(); } });
 }
 init();
 })();
 </script>
+
 <script>
-if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){});});}
+/* ===== Push notification pemberitahuan (FCM) =====
+   Token perangkat hanya didaftarkan untuk akun disetujui. Saat website
+   terbuka, kartu + MP3 + suara AI lama yang tampil (onMessage tidak
+   membuat notifikasi sistem kedua). Saat tertutup/latar belakang,
+   sw.js menampilkan notifikasi dari data push. */
+(function(){
+"use strict";
+var CFG=window.KCA_PUSH_CONFIG||{};
+var PREF="kencana_biru_push_aktif", DEVICE="kencana_biru_push_device";
+var registering=false, registeredUid="", lastToken="";
+function el(id){return document.getElementById(id);}
+function setPushStatus(msg){var e=el("pushStatus");if(e)e.textContent=msg;}
+function cfgReady(){
+  return CFG && CFG.vapidKey && CFG.vapidKey.indexOf("ISI_")!==0 &&
+    CFG.workerUrl && CFG.workerUrl.indexOf("ISI_")!==0 &&
+    CFG.firebase && CFG.firebase.messagingSenderId &&
+    CFG.firebase.messagingSenderId.indexOf("ISI_")!==0 &&
+    CFG.firebase.appId && CFG.firebase.appId.indexOf("ISI_")!==0;
+}
+function isIOS(){return /iphone|ipad|ipod/i.test(navigator.userAgent||"");}
+function standalone(){return window.matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;}
+function supported(){
+  return window.isSecureContext && "serviceWorker" in navigator &&
+    "Notification" in window && "PushManager" in window;
+}
+function approved(){
+  if(document.documentElement.dataset.auth!=="in")return false;
+  try{var me=window.kbMe&&window.kbMe();return !!(me&&me.uid&&(!me.status||me.status==="disetujui"));}
+  catch(e){return false;}
+}
+function deviceId(){
+  var id="";try{id=localStorage.getItem(DEVICE)||"";}catch(e){}
+  if(!/^[a-zA-Z0-9_-]{8,80}$/.test(id)){
+    id="dev-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,12);
+    try{localStorage.setItem(DEVICE,id);}catch(e){}
+  }
+  return id;
+}
+function prefOn(){
+  try{var v=localStorage.getItem(PREF);if(v!==null)return v==="1";}catch(e){}
+  return "Notification" in window && Notification.permission==="granted";
+}
+function setPref(on){try{localStorage.setItem(PREF,on?"1":"0");}catch(e){}renderPush();}
+function renderPush(){
+  var btn=el("notifPermBtn"),off=el("pushDisableBtn");
+  if(off)off.classList.toggle("hidden",!(supported()&&Notification.permission==="granted"&&prefOn()&&approved()));
+  if(!supported()){
+    if(isIOS()&&!standalone())setPushStatus("Di iPhone/iPad: pasang dulu website ini lewat Bagikan → Tambah ke Layar Utama, lalu buka dari ikon KCA dan aktifkan notifikasi di sana. Perlu iOS 16.4 atau lebih baru.");
+    else setPushStatus("Browser ini belum mendukung notifikasi push. Suara pemberitahuan di dalam website tetap jalan.");
+    return;
+  }
+  if(!cfgReady()){
+    setPushStatus("Notifikasi saat aplikasi tertutup belum diaktifkan Admin utama (VAPID dan server pengirim belum dipasang). Suara di dalam website tetap jalan.");
+    return;
+  }
+  if(!approved()){
+    setPushStatus("Notifikasi push hanya untuk akun yang sudah disetujui Admin utama.");
+    return;
+  }
+  if(Notification.permission==="denied"){
+    setPushStatus("Izin notifikasi diblokir browser. Buka pengaturan situs/aplikasi di HP, izinkan Notifikasi, lalu kembali ke sini.");
+    return;
+  }
+  if(Notification.permission==="granted"&&prefOn()){
+    setPushStatus(lastToken?"✓ Notifikasi aktif di perangkat ini, termasuk saat aplikasi tertutup."
+      :"Izin sudah diberikan. Menyiapkan token perangkat ini…");
+    if(btn){btn.disabled=true;btn.textContent="✓ Notifikasi aktif";}
+    return;
+  }
+  if(btn){btn.disabled=false;btn.textContent="Aktifkan notifikasi";}
+  setPushStatus("Aktifkan notifikasi supaya pemberitahuan tetap masuk walau aplikasi tertutup.");
+}
+function messaging(){
+  if(!window.firebase||!firebase.messaging||!cfgReady())return null;
+  try{
+    var app=null;
+    try{app=firebase.app("kca-push");}catch(e){app=firebase.initializeApp(CFG.firebase,"kca-push");}
+    return firebase.messaging(app);
+  }catch(e){return null;}
+}
+function registerToken(){
+  if(registering||!approved()||!supported()||!cfgReady()||Notification.permission!=="granted"||!prefOn())
+    {renderPush();return Promise.resolve(false);}
+  var me=window.kbMe(),msg=messaging();
+  if(!msg){setPushStatus("Firebase Messaging belum termuat. Muat ulang website lalu coba lagi.");return Promise.resolve(false);}
+  if(registeredUid===me.uid&&lastToken){renderPush();return Promise.resolve(true);}
+  registering=true;renderPush();
+  return navigator.serviceWorker.register("sw.js",{scope:"./"})
+    .then(function(reg){return navigator.serviceWorker.ready.then(function(){return reg;});})
+    .then(function(reg){return msg.getToken({vapidKey:CFG.vapidKey,serviceWorkerRegistration:reg});})
+    .then(function(token){
+      if(!token)throw new Error("token kosong");
+      lastToken=token;registeredUid=me.uid;
+      return window.kbRootApi("push_tokens/"+me.uid+"/"+deviceId(),"PUT",
+        {token:token,t:Date.now(),platform:isIOS()?"ios":(/android/i.test(navigator.userAgent||"")?"android":"web"),aktif:true});
+    })
+    .then(function(){registering=false;renderPush();return true;})
+    .catch(function(err){
+      registering=false;lastToken="";registeredUid="";
+      setPushStatus("Notifikasi belum bisa diaktifkan di perangkat ini. Pastikan website dibuka dari link resmi KCA, izin notifikasi diberikan, lalu coba lagi.");
+      return false;
+    });
+}
+window.kbAktifkanPush=function(){
+  if(!supported()){renderPush();return Promise.resolve(false);}
+  if(!cfgReady()){renderPush();toast("Push belum dipasang Admin utama. Lihat panduan push.");return Promise.resolve(false);}
+  if(!approved()){toast("Akunmu harus disetujui Admin utama dulu.");renderPush();return Promise.resolve(false);}
+  return Notification.requestPermission().then(function(perm){
+    if(perm!=="granted"){
+      toast(perm==="denied"?"Izin notifikasi diblokir browser.":"Izin notifikasi belum diberikan.");
+      renderPush();return false;
+    }
+    setPref(true);
+    return registerToken().then(function(ok){
+      toast(ok?"Notifikasi aktif, termasuk saat aplikasi tertutup.":"Notifikasi belum bisa diaktifkan.");
+      return ok;
+    });
+  }).catch(function(){toast("Izin notifikasi belum bisa diminta di browser ini.");return false;});
+};
+function deleteDeviceToken(){
+  var me=null;try{me=window.kbMe&&window.kbMe();}catch(e){}
+  var jobs=[];
+  var msg=messaging();
+  if(msg&&msg.deleteToken)jobs.push(msg.deleteToken().catch(function(){}));
+  if(me&&me.uid&&window.kbRootApi)
+    jobs.push(window.kbRootApi("push_tokens/"+me.uid+"/"+deviceId(),"DELETE").catch(function(){}));
+  lastToken="";registeredUid="";
+  return Promise.all(jobs).then(function(){return true;});
+}
+window.kbBeforeLogout=function(){return deleteDeviceToken();};
+var offBtn=el("pushDisableBtn");
+if(offBtn)offBtn.addEventListener("click",function(){
+  offBtn.disabled=true;
+  deleteDeviceToken().then(function(){
+    setPref(false);offBtn.disabled=false;
+    toast("Notifikasi dinonaktifkan di perangkat ini.");
+  });
+});
+/* Foreground: jangan tampilkan notifikasi sistem kedua. Kartu + MP3 +
+   suara AI dari pemindai pemberitahuan yang sudah ada tetap dipakai. */
+try{
+  var msg0=messaging();
+  if(msg0&&msg0.onMessage)msg0.onMessage(function(){});
+}catch(e){}
+/* Ketuk notifikasi saat aplikasi sudah terbuka. */
+if("serviceWorker" in navigator){
+  navigator.serviceWorker.addEventListener("message",function(e){
+    if(e.data&&e.data.type==="kb-open-announcements"&&approved()){
+      if(window.showPage)window.showPage("pemberitahuan");
+    }
+  });
+}
+/* Buka langsung ke Pemberitahuan dari tautan notifikasi. */
+try{
+  var params=new URLSearchParams(location.search);
+  if(params.get("halaman")==="pemberitahuan"||location.hash==="#pemberitahuan"){
+    var tries=0;
+    var iv=setInterval(function(){
+      tries++;
+      if(approved()&&window.showPage){window.showPage("pemberitahuan");clearInterval(iv);}
+      else if(tries>40)clearInterval(iv);
+    },500);
+  }
+}catch(e){}
+/* Admin membuat pemberitahuan -> minta server pengirim mengirim push.
+   Server memverifikasi ID token + peran/status dari database dan
+   membaca isi pemberitahuan dari database, bukan percaya browser. */
+window.kbKirimPush=function(item){
+  if(!item||!item.id||!cfgReady()||!window.kbIdToken)return Promise.resolve(false);
+  var cursor=0,total=0;
+  function step(){
+    return window.kbIdToken().then(function(idToken){
+      return fetch(CFG.workerUrl.replace(/\/+$/,"")+"/kirim-pemberitahuan",{
+        method:"POST",
+        headers:{"Content-Type":"application/json","Authorization":"Bearer "+idToken},
+        body:JSON.stringify({announcementId:String(item.id),cursor:cursor})
+      });
+    }).then(function(r){
+      return r.json().catch(function(){return{};}).then(function(data){
+        if(!r.ok)throw new Error(data.error||("http "+r.status));
+        total+=Number(data.sent||0);
+        if(data.nextCursor!==null&&data.nextCursor!==undefined){
+          cursor=Number(data.nextCursor);return step();
+        }
+        return total;
+      });
+    });
+  }
+  var percobaan=0;
+  function stepRetry(){
+    return step().catch(function(err){
+      percobaan++;
+      if(percobaan<6){
+        return new Promise(function(r){setTimeout(r,1500);}).then(stepRetry);
+      }
+      throw err;
+    });
+  }
+  return stepRetry().then(function(n){
+    if(n>0)toast("Push pemberitahuan terkirim ke "+n+" perangkat.");
+    return true;
+  }).catch(function(){
+    toast("Pemberitahuan tersimpan, tetapi push belum terkirim. Cek server pengirim.");
+    return false;
+  });
+};
+setInterval(function(){
+  renderPush();
+  if(approved()&&prefOn()&&supported()&&cfgReady()&&Notification.permission==="granted")
+    registerToken();
+},3000);
+renderPush();
+window.__kbPush={registerToken:registerToken,deleteDeviceToken:deleteDeviceToken,
+  renderPush:renderPush,cfgReady:cfgReady,supported:supported,approved:approved};
+})();
+</script>
+<script>
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){});});}
 </script>
 </body>
 </html>

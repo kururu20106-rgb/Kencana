@@ -49,6 +49,16 @@
           }
         }
       }
+    },
+    "push_tokens": {
+      ".read": "auth != null && (auth.token.email_verified == true && auth.token.email == 'kururu20106@gmail.com')",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || (auth.token.email_verified == true && auth.token.email == 'kururu20106@gmail.com'))",
+        "$device": {
+          ".write": "auth != null && auth.uid === $uid && (root.child('akun_biru/' + auth.uid).exists() && (!root.child('akun_biru/' + auth.uid + '/status').exists() || root.child('akun_biru/' + auth.uid + '/status').val() === 'disetujui'))",
+          ".validate": "newData.hasChildren(['token','t','aktif']) && newData.child('token').isString() && newData.child('token').val().length > 20 && newData.child('token').val().length <= 4096 && newData.child('t').isNumber() && newData.child('aktif').isBoolean() && (!newData.hasChild('platform') || newData.child('platform').isString())"
+        }
+      }
     }
   }
 }

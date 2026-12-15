@@ -39,5 +39,10 @@ File website ini memakai **Realtime Database** (bukan Firestore), jadi file atur
 - Di **Pengaturan → Notifikasi Suara Pemberitahuan** tiap perangkat bisa memilih Aktif/Nonaktif, Bunyi saja atau Bunyi + suara AI, dan Tes suara. Browser baru mengizinkan suara setelah layar diketuk sekali; ada tombol Aktifkan suara bila belum.
 - MP3 lonceng bawaan tertanam di file website. Admin utama bisa mengunggah MP3 sendiri di Pengaturan (maksimal 512 KB dan 10 detik) atau kembali ke MP3 bawaan; MP3 pilihan tersimpan bersama di `kencana_biru/notif_mp3`, jadi semua siswa mendengar bunyi yang sama.
 - Pemberitahuan lama tidak dibacakan ulang saat login/refresh, hanya ditandai Baru. Admin tidak dibacakan pemberitahuan buatannya sendiri. Akun menunggu/ditolak tidak menerima isi pemberitahuan.
-- Notifikasi saat tab di latar belakang memakai izin Notification browser. Push saat aplikasi tertutup total belum ada karena itu butuh Firebase Cloud Messaging/server tambahan.
-- Fitur ini memakai jalur data kelas yang sudah aman, jadi **tidak perlu Publish rules lagi**.
+- Notifikasi saat tab di latar belakang memakai izin Notification browser.
+- Fitur suara ini memakai jalur data kelas yang sudah aman, jadi **tidak perlu Publish rules lagi** untuk suaranya.
+
+## Push notification saat aplikasi tertutup (FCM)
+- Sisi website, service worker (`sw.js`), token per perangkat, dan server pengirim Cloudflare Worker sudah disiapkan. Push belum aktif sampai VAPID key dibuat, Worker dipasang dengan secret service account, `push-config.js` diisi, dan rules token di-Publish. Langkah lengkapnya di `PANDUAN-PUSH.md`.
+- Siswa yang disetujui mengaktifkan lewat **Pengaturan → Aktifkan notifikasi**. Akun menunggu/ditolak tidak didaftarkan dan tidak menerima push.
+- Rules terbaru menambah jalur `push_tokens`, jadi **Publish `database.rules.json` terbaru sekali lagi** setelah file push terupload.

@@ -18,3 +18,10 @@ File website ini memakai **Realtime Database** (bukan Firestore), jadi file atur
 - Akun baru hanya boleh membuat dokumen akunnya sendiri berstatus `menunggu` sebagai Siswa.
 - Hanya admin utama yang mengubah status, peran, dan tautan nama absensi, serta membaca daftar semua akun.
 - Data kelas hanya bisa dibaca akun yang disetujui (atau akun lama tanpa status) dan hanya bisa ditulis Admin yang disetujui/admin utama.
+
+## Reaksi hati + komentar Memori Kelas
+- Setiap kenangan (foto atau video pendek) bisa diberi hati dan komentar oleh akun yang sudah disetujui. Satu akun hanya satu hati per kenangan.
+- Data reaksi/komentar disimpan di jalur terpisah `sosial_memori`, bukan di data kelas yang hanya boleh ditulis Admin.
+- Rules baru: akun disetujui boleh membaca reaksi/komentar; hanya boleh menulis/menghapus hati dan komentar miliknya sendiri; admin utama boleh menghapus komentar siapa pun dan membersihkan reaksi/komentar saat kenangan dihapus; akun menunggu/ditolak tidak bisa membaca atau menulis.
+- **Wajib Publish rules baru lagi** di Firebase Console → Realtime Database → Rules, sama seperti langkah di atas, supaya hati/komentar bisa tersimpan bersama.
+- Video pendek di Memori Kelas: maksimal 30 detik dan 6 MB. File video disimpan terpisah (`memori_video`) dan baru diunduh saat diputar, jadi daftar kenangan tetap ringan.

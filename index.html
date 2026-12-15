@@ -1106,6 +1106,128 @@ html[data-theme="dark"] #memoryList .mem-card.featured{box-shadow:12px 17px 34px
   .mem-ripple{display:none;animation:none}
 }
 
+/* ===== Memori Kelas: reaksi hati + komentar ===== */
+.mem-social{display:flex;gap:8px;margin-top:2px}
+.mem-heart-btn,.mem-comment-btn{position:relative;overflow:hidden;flex:1;min-height:46px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:8px 10px;
+  border:1.5px solid var(--line);border-radius:999px;background:var(--surface);
+  box-shadow:var(--shadow-sm);color:var(--ink);font-weight:950;font-size:14.5px;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  transition:transform .16s cubic-bezier(.22,1,.36,1),background .18s ease,border-color .18s ease,box-shadow .16s ease}
+.mem-heart-btn:active,.mem-comment-btn:active{transform:scale(.93)}
+.mem-heart-btn .mem-heart-ico{font-size:19px;line-height:1;display:inline-block}
+.mem-heart-btn.on{background:linear-gradient(145deg,#ffe3ec,#ffd3e2);border-color:#f5a8c0;color:#b3124f;
+  box-shadow:0 8px 18px rgba(219,39,119,.22),inset 0 1px 0 rgba(255,255,255,.8)}
+html[data-theme="dark"] .mem-heart-btn.on{background:linear-gradient(145deg,#4a1f33,#3a1828);
+  border-color:#8a3a5c;color:#ffb9d2;box-shadow:0 8px 18px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14)}
+.mem-heart-btn.pop .mem-heart-ico{animation:memHeartPop .5s cubic-bezier(.22,1.6,.36,1)}
+@keyframes memHeartPop{0%{transform:scale(.55)}45%{transform:scale(1.5) rotate(-8deg)}70%{transform:scale(.92)}100%{transform:scale(1)}}
+.home-mem-social{display:flex;gap:14px;color:var(--muted);font-size:13.5px;font-weight:900}
+.home-mem-social b{color:var(--ink)}
+.mem-light-social{display:flex;gap:10px;width:100%;max-width:420px;padding:10px 4px 2px}
+.mem-light-social .mem-heart-btn,.mem-light-social .mem-comment-btn{min-height:52px;font-size:15.5px}
+.mem-light-img{max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 218px)}
+@media(max-width:430px){
+  .mem-light-img{max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 208px)}
+}
+.mem-comment-sheet{position:fixed;inset:0;z-index:185;display:flex;align-items:flex-end;justify-content:center;
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,visibility 0s linear .3s}
+.mem-comment-sheet.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s ease}
+.mem-comment-backdrop{position:absolute;inset:0;background:rgba(5,13,28,.62);
+  -webkit-backdrop-filter:blur(10px) saturate(135%);backdrop-filter:blur(10px) saturate(135%)}
+html[data-theme="dark"] .mem-comment-backdrop{background:rgba(0,0,0,.78)}
+.mem-comment-panel{position:relative;width:min(620px,100%);max-height:min(84dvh,760px);
+  display:flex;flex-direction:column;padding:8px 18px calc(env(safe-area-inset-bottom,0px) + 16px);
+  border-radius:32px 36px 0 0;background:linear-gradient(165deg,var(--surface2),var(--surface));
+  border:1.5px solid var(--line);border-bottom:none;
+  box-shadow:0 -18px 50px rgba(5,20,45,.35),inset 0 1px 0 var(--glass-line);
+  transform:translateY(46px);opacity:.6;transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+.mem-comment-sheet.open .mem-comment-panel{transform:none;opacity:1}
+.mem-comment-grab{width:52px;height:6px;margin:2px auto 10px;border-radius:999px;
+  background:color-mix(in srgb,var(--blue) 34%,transparent)}
+.mem-comment-top{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.mem-comment-head-wrap{flex:1;min-width:0}
+.mem-comment-head-wrap h3{font-size:18.5px;font-weight:950;overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.mem-comment-head-wrap small{color:var(--muted);font-size:12.5px;font-weight:850}
+.mem-comment-close{position:relative;overflow:hidden;flex:none;width:52px;height:52px;border:1.5px solid var(--line);
+  border-radius:50%;display:grid;place-items:center;background:var(--surface);box-shadow:var(--shadow-sm);
+  color:var(--ink);font-size:25px;font-weight:800;line-height:1;touch-action:manipulation;
+  transition:transform .16s cubic-bezier(.22,1,.36,1)}
+.mem-comment-close:active{transform:scale(.9) rotate(-6deg)}
+.mem-comment-list{flex:1;min-height:120px;overflow-y:auto;overscroll-behavior:contain;
+  display:flex;flex-direction:column;gap:14px;padding:16px 2px 8px}
+.mem-comment{display:flex;gap:11px;align-items:flex-start;animation:memCommentIn .38s cubic-bezier(.22,1,.36,1) both}
+@keyframes memCommentIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mem-comment-ava{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;
+  background:linear-gradient(145deg,var(--sky),var(--blue));color:#fff;font-weight:950;font-size:14px;
+  box-shadow:0 6px 14px color-mix(in srgb,var(--blue) 36%,transparent),inset 0 1px 0 rgba(255,255,255,.55)}
+html[data-theme="dark"] .mem-comment-ava{color:#0c1420}
+.mem-comment-body{flex:1;min-width:0;padding:10px 14px 11px;border-radius:6px 20px 20px 20px;
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm)}
+.mem-comment-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.mem-comment-head b{font-size:14.5px;font-weight:950;overflow-wrap:anywhere}
+.mem-comment-head small{color:var(--muted);font-size:11.5px;font-weight:850}
+.mem-comment-body p{margin-top:2px;font-size:14.5px;font-weight:680;line-height:1.5;
+  overflow-wrap:anywhere;white-space:pre-wrap}
+.mem-comment-del{position:relative;overflow:hidden;margin-top:7px;min-height:40px;padding:6px 14px;
+  border:none;border-radius:999px;background:var(--bad-bg);color:var(--bad);
+  font-size:12.5px;font-weight:950;touch-action:manipulation;transition:transform .16s ease}
+.mem-comment-del:active{transform:scale(.93)}
+.mem-comment-empty{text-align:center;padding:34px 18px;color:var(--muted);font-size:34px}
+.mem-comment-empty p{margin-top:8px;font-size:14.5px;font-weight:780}
+#memCommentFeedback{margin-top:8px}
+.mem-comment-form{display:flex;gap:10px;align-items:flex-end;padding-top:12px;border-top:1px solid var(--line)}
+.mem-comment-form textarea{flex:1;min-width:0;min-height:56px;max-height:120px;resize:vertical;
+  padding:14px 16px;border:1.5px solid var(--line);border-radius:20px 23px 19px 24px;
+  background:var(--surface);box-shadow:var(--inset);font-weight:700;line-height:1.45}
+.mem-comment-form textarea:focus{outline:3px solid var(--sky);outline-offset:1px}
+#memCommentSend{position:relative;z-index:2;flex:none;min-width:104px;min-height:58px;font-size:15.5px;
+  pointer-events:auto;touch-action:manipulation}
+@media(max-width:430px){
+  .mem-comment-panel{padding-left:14px;padding-right:14px}
+  #memCommentSend{min-width:92px}
+  .mem-heart-btn,.mem-comment-btn{min-height:44px;font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  .mem-heart-btn,.mem-comment-btn,.mem-comment-close,.mem-comment-del{transition:none}
+  .mem-heart-btn:active,.mem-comment-btn:active,.mem-comment-close:active,.mem-comment-del:active{transform:none}
+  .mem-heart-btn.pop .mem-heart-ico{animation:none}
+  .mem-comment{animation:none}
+  .mem-comment-sheet,.mem-comment-panel{transition:none}
+  .mem-comment-panel{transform:none;opacity:1}
+}
+
+/* ===== Memori Kelas: video pendek ===== */
+.mem-file-hint{display:block;margin-top:7px;color:var(--muted);font-size:12.5px;font-weight:780;line-height:1.45}
+#memVideoPreview{display:none;width:100%;max-height:320px;border-radius:22px 26px 21px 27px;
+  border:5px solid var(--surface2);box-shadow:var(--shadow-sm);background:#000}
+#memVideoPreview.show{display:block}
+#memFileInfo{color:var(--blue-deep);font-size:13.5px;font-weight:900}
+#memFileInfo:empty{display:none}
+.mem-play{position:absolute;z-index:4;left:50%;top:50%;width:64px;height:64px;
+  transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;
+  color:#10233f;background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.95);
+  box-shadow:0 14px 30px rgba(5,20,45,.34),inset 0 1px 0 #fff;font-size:25px;padding-left:4px;
+  pointer-events:none;transition:transform .18s cubic-bezier(.22,1,.36,1),background .18s ease}
+.mem-video-btn:active .mem-play{transform:translate(-50%,-50%) scale(.9);background:#fff}
+#memoryList .mem-play{width:54px;height:54px;font-size:21px}
+.mem-video-ph{display:grid;place-items:center;text-align:center}
+.mem-light-video{display:block;width:auto;height:auto;max-width:calc(96vw - 20px);
+  max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 218px);
+  border-radius:22px 27px 21px 28px;background:#000;box-shadow:0 18px 40px rgba(5,20,45,.32)}
+.mem-light-video[hidden],.mem-light-img[hidden]{display:none}
+.mem-lightbox.open .mem-light-video{animation:memFloat 4.8s ease-in-out .58s infinite;will-change:transform}
+@media(max-width:430px){
+  .mem-light-video{max-width:calc(96vw - 16px);
+    max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 208px)}
+}
+@media(prefers-reduced-motion:reduce){
+  .mem-play{transition:none}
+  .mem-video-btn:active .mem-play{transform:translate(-50%,-50%)}
+  .mem-lightbox.open .mem-light-video{animation:none}
+}
+
 </style>
 </head>
 <body>
@@ -1398,15 +1520,18 @@ html[data-theme="dark"] #memoryList .mem-card.featured{box-shadow:12px 17px 34px
       <div class="mem-admin-card hidden" id="memoryAdminTools">
         <div class="mem-form-head">
           <span class="mem-form-ico" aria-hidden="true">✨</span>
-          <div><h3>Tambah kenangan</h3><p>Tulis judulnya, pilih foto terbaik, lalu simpan ke album kelas.</p></div>
+          <div><h3>Tambah kenangan</h3><p>Tulis judulnya, pilih foto atau video pendek terbaik, lalu simpan ke album kelas.</p></div>
         </div>
         <div class="mem-form-grid">
           <div class="field"><label for="memTitle">Judul kenangan</label><input id="memTitle" type="text" maxlength="60" placeholder="Contoh: Study tour ke Bandung"></div>
           <div class="field"><label for="memDate">Tanggal</label><input id="memDate" type="date"></div>
           <div class="field mem-note-field"><label for="memNote">Cerita singkat (opsional)</label><textarea id="memNote" maxlength="300" placeholder="Ceritakan sedikit momen serunya…"></textarea></div>
         </div>
-        <div class="field"><label for="memPhoto">Foto (opsional)</label><input id="memPhoto" type="file" accept="image/*"></div>
+        <div class="field"><label for="memPhoto">Foto / video pendek (opsional)</label><input id="memPhoto" type="file" accept="image/*,video/*">
+        <small class="mem-file-hint">Video maksimal 30 detik dan 6 MB, supaya database kelas tidak berat.</small></div>
         <img id="memPhotoPreview" alt="Pratinjau foto kenangan">
+        <video id="memVideoPreview" controls muted playsinline preload="metadata" aria-label="Pratinjau video kenangan"></video>
+        <div id="memFileInfo" role="status"></div>
         <div class="feedback" id="memFeedback" role="alert"></div>
         <button type="button" class="btn primary" id="memSaveBtn">Simpan kenangan</button>
       </div>
@@ -1507,6 +1632,7 @@ html[data-theme="dark"] #memoryList .mem-card.featured{box-shadow:12px 17px 34px
     </div>
     <div class="mem-light-stage" id="memLightStage">
       <img class="mem-light-img" id="memLightImg" alt="" draggable="false">
+      <video class="mem-light-video" id="memLightVideo" controls playsinline preload="none" hidden></video>
       <button type="button" class="mem-light-nav mem-light-prev" id="memLightPrev" aria-label="Foto kenangan sebelumnya">‹</button>
       <button type="button" class="mem-light-nav mem-light-next" id="memLightNext" aria-label="Foto kenangan berikutnya">›</button>
     </div>
@@ -1516,7 +1642,29 @@ html[data-theme="dark"] #memoryList .mem-card.featured{box-shadow:12px 17px 34px
       <p id="memLightNote"></p>
       <div class="mem-light-hint" id="memLightHint">Geser untuk ganti foto · geser ke bawah untuk menutup</div>
     </figcaption>
+    <div class="mem-light-social" id="memLightSocial">
+      <button type="button" class="mem-heart-btn" id="memLightHeart" aria-pressed="false" aria-label="Beri hati"><span class="mem-heart-ico" aria-hidden="true">🤍</span><b id="memLightHeartCount">0</b></button>
+      <button type="button" class="mem-comment-btn" id="memLightComments" aria-label="Lihat komentar"><span aria-hidden="true">💬</span><b id="memLightCommentCount">0</b></button>
+    </div>
   </figure>
+</div>
+
+
+<div class="mem-comment-sheet" id="memCommentSheet" role="dialog" aria-modal="true" aria-labelledby="memCommentTitle" aria-hidden="true" hidden>
+  <div class="mem-comment-backdrop" id="memCommentBackdrop"></div>
+  <div class="mem-comment-panel">
+    <div class="mem-comment-grab" aria-hidden="true"></div>
+    <div class="mem-comment-top">
+      <div class="mem-comment-head-wrap"><h3 id="memCommentTitle">Komentar</h3><small id="memCommentCount"></small></div>
+      <button type="button" class="mem-comment-close" id="memCommentClose" aria-label="Tutup komentar">×</button>
+    </div>
+    <div class="mem-comment-list" id="memCommentList"></div>
+    <div class="feedback" id="memCommentFeedback" role="status"></div>
+    <div class="mem-comment-form">
+      <textarea id="memCommentInput" maxlength="300" rows="2" placeholder="Tulis komentar yang baik ya…" aria-label="Tulis komentar"></textarea>
+      <button type="button" class="btn primary" id="memCommentSend">Kirim</button>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1541,7 +1689,7 @@ const KEYS={
   session:"kencana_biru_sesi", loginGuard:"kencana_biru_pengaman_login",
   schedule:"kencana_biru_jadwal", announcements:"kencana_biru_pemberitahuan",
   welcomeAccount:"kencana_biru_pernah_login",
-  memories:"kencana_biru_memori"
+  memories:"kencana_biru_memori", memSocial:"kencana_biru_memori_sosial"
 };
 const store={
   get(k,f){try{const v=localStorage.getItem(k);return v===null?f:JSON.parse(v);}catch(e){return f;}},
@@ -3164,7 +3312,23 @@ const sapaJam=()=>{const h=new Date().getHours();return h<11?"Selamat pagi":h<15
 function normalizeMemories(raw){
   return Array.isArray(raw)?raw.filter(m=>m&&typeof m.id==="string"&&typeof m.title==="string").map(m=>({
     id:m.id,title:m.title,note:String(m.note||""),date:String(m.date||""),
-    photo:typeof m.photo==="string"&&m.photo.startsWith("data:image/")?m.photo:""})):[];
+    photo:typeof m.photo==="string"&&m.photo.startsWith("data:image/")?m.photo:"",
+    video:!!m.video,durasi:Number(m.durasi)||0,
+    videoData:typeof m.videoData==="string"&&m.videoData.startsWith("data:video/")?m.videoData:""})):[];
+}
+const fmtDurasi=s=>{s=Math.max(0,Math.round(Number(s)||0));return Math.floor(s/60)+":"+pad2(s%60);};
+function memMediaHTML(m){
+  if(m.video){
+    return '<button type="button" class="mem-photo-btn mem-video-btn" data-open-mem="'+esc(m.id)+'" aria-label="Putar video: '+esc(m.title)+'">'
+      +(m.photo
+        ?'<img class="mem-photo" loading="lazy" alt="'+esc(m.title)+'" src="'+m.photo+'">'
+        :'<span class="mem-ph mem-video-ph" aria-hidden="true"><span>🎬</span><small>Video kenangan</small></span>')
+      +'<span class="mem-play" aria-hidden="true">▶</span>'
+      +'<span class="mem-zoom" aria-hidden="true">🎬 Video'+(m.durasi?" · "+fmtDurasi(m.durasi):"")+'</span></button>';
+  }
+  if(m.photo)
+    return '<button type="button" class="mem-photo-btn" data-open-mem="'+esc(m.id)+'" aria-label="Lihat foto penuh: '+esc(m.title)+'"><img class="mem-photo" loading="lazy" alt="'+esc(m.title)+'" src="'+m.photo+'"><span class="mem-zoom" aria-hidden="true">⛶ Melayang</span></button>';
+  return '<div class="mem-ph" aria-hidden="true"><div><span>📸</span><small>Kenangan tanpa foto</small></div></div>';
 }
 let memories=normalizeMemories(store.get(KEYS.memories,[]));
 let memPhotoData=null;
@@ -3174,6 +3338,7 @@ function loadMemoriesRemote(){
   window.kbApi("memori").then(all=>{
     memories=normalizeMemories(all?Object.keys(all).map(k=>Object.assign({},all[k],{id:k})):[]);
     renderMemories();
+    loadMemSocial(true);
   }).catch(()=>{});
 }
 
@@ -3232,12 +3397,11 @@ function renderHomeMemory(){
   }
   if(homeMemPos>=list.length){homeMemPos=0;homeMemTarget=0;}
   const cards=list.map((m,i)=>'<article class="home-mem-card" data-home-mem-index="'+i+'"><div class="mem-photo-wrap">'
-    +(m.photo
-      ?'<button type="button" class="mem-photo-btn" data-open-mem="'+esc(m.id)+'" aria-label="Lihat foto penuh: '+esc(m.title)+'"><img class="mem-photo" loading="lazy" alt="'+esc(m.title)+'" src="'+m.photo+'"><span class="mem-zoom" aria-hidden="true">⛶ Melayang</span></button>'
-      :'<div class="mem-ph" aria-hidden="true"><div><span>📸</span><small>Kenangan tanpa foto</small></div></div>')
+    +memMediaHTML(m)
     +'<span class="mem-date">🗓️ '+(m.date?fmtDate(m.date):"Tanpa tanggal")+'</span></div>'
     +'<div class="home-mem-body"><div class="home-mem-eyebrow">📸 Memori Kelas'+(i===0?" · Terbaru":"")+'</div>'
     +'<h3>'+esc(m.title)+'</h3>'+(m.note?'<p>'+esc(m.note)+'</p>':"")
+    +memSocialCountsHTML(m.id)
     +'</div></article>').join("");
   box.innerHTML='<div class="home-mem-arc" id="homeMemArc" role="region" aria-label="Memori Kelas, geser kiri atau kanan tanpa ujung">'
     +cards+'</div>'
@@ -3281,12 +3445,13 @@ function renderMemories(){
     const ago=m.date&&m.date.slice(5)===today.slice(5)&&m.date<today;
     return '<article class="mem-card mem-reveal'+(i===0?" featured":"")+'" style="--mem-delay:'+((i%2)*95)+'ms;--mem-tilt:'+(i%2?2.2:-2.2)+'deg;--mem-rest:'+(i%2?.45:-.45)+'deg">'
       +'<div class="mem-photo-wrap">'
-      +(m.photo?'<button type="button" class="mem-photo-btn" data-open-mem="'+esc(m.id)+'" aria-label="Lihat foto penuh: '+esc(m.title)+'"><img class="mem-photo" loading="lazy" alt="'+esc(m.title)+'" src="'+m.photo+'"><span class="mem-zoom" aria-hidden="true">⛶ Melayang</span></button>':'<div class="mem-ph" aria-hidden="true"><div><span>📸</span><small>Kenangan tanpa foto</small></div></div>')
+      +memMediaHTML(m)
       +'<span class="mem-date">'+(m.date?fmtShort(m.date):"Tanpa tanggal")+"</span>"
       +'<span class="mem-number" aria-hidden="true">'+String(i+1).padStart(2,"0")+"</span></div>"
       +'<div class="mem-body">'
       +(ago?'<div class="mem-meta"><span class="chip good">✨ Tahun lalu hari ini</span></div>':"")
       +"<h3>"+esc(m.title)+"</h3>"+(m.note?"<p>"+esc(m.note)+"</p>":"")
+      +memSocialRowHTML(m.id)
       +(isAdmin()?'<button type="button" class="btn danger mem-delete" data-del-mem="'+esc(m.id)+'">🗑️ Hapus kenangan</button>':"")
       +"</div></article>";
   }).join(""):'<div class="mem-empty"><div class="mem-empty-ico" aria-hidden="true">📸</div><h3>Albumnya masih kosong</h3><p>'+(isAdmin()?"Tambahkan kenangan pertama lewat form di atas, biar album kelas mulai terisi.":"Admin akan menambahkan kenangan kelas di sini.")+"</p></div>";
@@ -3294,19 +3459,76 @@ function renderMemories(){
   renderHomeMemory();
   if(typeof syncMemLightbox==="function")syncMemLightbox();
 }
-$("#memPhoto").addEventListener("change",e=>{
-  const file=e.target.files&&e.target.files[0];memPhotoData=null;
+let memVideoData=null,memVideoDur=0,memVideoPending=false;
+const MEM_VIDEO_MAX_BYTES=6*1024*1024,MEM_VIDEO_MAX_SEC=30;
+function resetMemFilePreview(){
+  memPhotoData=null;memVideoData=null;memVideoDur=0;memVideoPending=false;
   const preview=$("#memPhotoPreview");preview.classList.remove("show");preview.removeAttribute("src");
+  const vp=$("#memVideoPreview");
+  vp.onloadedmetadata=null;vp.onseeked=null;vp.onerror=null;
+  vp.classList.remove("show");vp.pause();vp.removeAttribute("src");vp.load();
+  $("#memFileInfo").textContent="";
+}
+$("#memPhoto").addEventListener("change",e=>{
+  const file=e.target.files&&e.target.files[0];
+  resetMemFilePreview();
+  const fb=$("#memFeedback");
   if(!file)return;
+  if(file.type.startsWith("video/")){
+    if(file.size>MEM_VIDEO_MAX_BYTES){
+      feedback(fb,"Video terlalu besar ("+(file.size/1048576).toFixed(1)+" MB). Maksimal 6 MB supaya database kelas tidak berat. Potong videonya atau rekam dengan resolusi lebih kecil.","error");
+      e.target.value="";return;
+    }
+    memVideoPending=true;
+    const url=URL.createObjectURL(file),vp=$("#memVideoPreview");
+    let captured=false;
+    const fail=msg=>{URL.revokeObjectURL(url);resetMemFilePreview();e.target.value="";feedback(fb,msg,"error");};
+    vp.onloadedmetadata=()=>{
+      const dur=vp.duration;
+      if(!isFinite(dur)||dur<=0){fail("Video itu tidak bisa dibaca.");return;}
+      if(dur>MEM_VIDEO_MAX_SEC+0.5){
+        fail("Video terlalu panjang ("+fmtDurasi(dur)+"). Maksimal 30 detik. Potong dulu videonya ya.");return;
+      }
+      memVideoDur=Math.round(dur);
+      try{vp.currentTime=Math.min(0.5,dur/2);}catch(err){}
+    };
+    vp.onseeked=()=>{
+      if(captured)return;captured=true;
+      try{
+        const sc=Math.min(1,600/Math.max(vp.videoWidth||600,vp.videoHeight||600)),c=document.createElement("canvas");
+        c.width=Math.max(1,Math.round((vp.videoWidth||600)*sc));
+        c.height=Math.max(1,Math.round((vp.videoHeight||600)*sc));
+        c.getContext("2d").drawImage(vp,0,0,c.width,c.height);
+        memPhotoData=c.toDataURL("image/jpeg",0.68);
+      }catch(err){memPhotoData=null;}
+      const reader=new FileReader();
+      reader.onload=()=>{
+        memVideoData=String(reader.result||"");
+        memVideoPending=false;
+        vp.classList.add("show");
+        $("#memFileInfo").textContent="🎬 Video pendek · "+fmtDurasi(memVideoDur)+" · "
+          +(file.size/1048576).toFixed(1)+" MB — siap disimpan.";
+        feedback(fb,"","ok");toast("Video siap disimpan.");
+      };
+      reader.onerror=()=>fail("Video itu tidak bisa dibaca.");
+      reader.readAsDataURL(file);
+    };
+    vp.onerror=()=>fail("Video itu tidak bisa dibaca di HP ini.");
+    vp.src=url;vp.load();
+    return;
+  }
   const img=new Image(),url=URL.createObjectURL(file);
   img.onload=()=>{
     const sc=Math.min(1,600/Math.max(img.width,img.height)),c=document.createElement("canvas");
     c.width=Math.max(1,Math.round(img.width*sc));c.height=Math.max(1,Math.round(img.height*sc));
     c.getContext("2d").drawImage(img,0,0,c.width,c.height);
     memPhotoData=c.toDataURL("image/jpeg",0.68);URL.revokeObjectURL(url);
-    preview.src=memPhotoData;preview.classList.add("show");toast("Foto siap disimpan.");
+    const preview=$("#memPhotoPreview");
+    preview.src=memPhotoData;preview.classList.add("show");
+    $("#memFileInfo").textContent="📸 Foto — siap disimpan.";
+    toast("Foto siap disimpan.");
   };
-  img.onerror=()=>{URL.revokeObjectURL(url);toast("Foto itu tidak bisa dibaca.");};
+  img.onerror=()=>{URL.revokeObjectURL(url);feedback(fb,"Foto itu tidak bisa dibaca.","error");};
   img.src=url;
 });
 let memSaving=false;
@@ -3318,22 +3540,33 @@ $("#memSaveBtn").addEventListener("click",()=>{
   const fb=$("#memFeedback"),title=$("#memTitle").value.trim();
   if(!title){feedback(fb,"Isi judul kenangannya dulu.","error");$("#memTitle").focus();return;}
   if(memories.length>=40){feedback(fb,"Maksimal 40 kenangan. Hapus yang lama dulu.","error");return;}
-  const m={id:uid(),title,date:$("#memDate").value||todayISO(),note:$("#memNote").value.trim(),photo:memPhotoData||""};
+  if(memVideoPending){feedback(fb,"Tunggu videonya selesai dibaca dulu.","error");return;}
+  const m={id:uid(),title,date:$("#memDate").value||todayISO(),note:$("#memNote").value.trim(),
+    photo:memPhotoData||"",video:!!memVideoData,durasi:memVideoDur,videoData:memVideoData||""};
   memSaving=true;$("#memSaveBtn").disabled=true;$("#memSaveBtn").textContent="Menyimpan…";
   const finish=()=>{memSaving=false;$("#memSaveBtn").disabled=false;$("#memSaveBtn").textContent="Simpan kenangan";};
   const done=()=>{
     finish();
     memories.push(m);renderMemories();
-    $("#memTitle").value="";$("#memNote").value="";$("#memDate").value="";$("#memPhoto").value="";memPhotoData=null;
-    const preview=$("#memPhotoPreview");preview.classList.remove("show");preview.removeAttribute("src");
+    $("#memTitle").value="";$("#memNote").value="";$("#memDate").value="";$("#memPhoto").value="";
+    resetMemFilePreview();
     feedback(fb,"Kenangan disimpan.","ok");
   };
   if(memRemote()){
-    window.kbApi("memori/"+m.id,"PUT",{title:m.title,note:m.note,date:m.date,photo:m.photo}).then(done)
-      .catch(()=>{finish();feedback(fb,"Belum tersimpan. Cek koneksi dan Aturan database.","error");});
+    const record={title:m.title,note:m.note,date:m.date,photo:m.photo,video:m.video,durasi:m.durasi};
+    const putRecord=()=>window.kbApi("memori/"+m.id,"PUT",record);
+    const failSave=()=>{
+      if(m.video)window.kbApi("memori_video/"+m.id,"DELETE").catch(()=>{});
+      finish();feedback(fb,"Belum tersimpan. Cek koneksi dan Aturan database.","error");
+    };
+    if(m.video){
+      /* File video disimpan terpisah, baru diunduh saat diputar. */
+      window.kbApi("memori_video/"+m.id,"PUT",{v:m.videoData,t:Date.now()})
+        .then(putRecord).then(done).catch(failSave);
+    }else putRecord().then(done).catch(failSave);
   }else{
     memories.push(m);
-    if(!store.set(KEYS.memories,memories)){memories.pop();finish();feedback(fb,"Penyimpanan penuh. Coba foto yang lebih kecil.","error");return;}
+    if(!store.set(KEYS.memories,memories)){memories.pop();finish();feedback(fb,"Penyimpanan HP ini penuh. Video/foto terlalu besar untuk disimpan tanpa cloud.","error");return;}
     memories.pop();done();
   }
 });
@@ -3345,7 +3578,13 @@ $("#memoryList").addEventListener("click",e=>{
     b.dataset.sure="1";b.textContent="Yakin hapus? Ketuk lagi";
     setTimeout(()=>{if(b.isConnected){b.dataset.sure="";b.textContent="🗑️ Hapus kenangan";}},3500);return;
   }
-  const id=b.dataset.delMem,after=()=>{memories=memories.filter(m=>m.id!==id);renderMemories();toast("Kenangan dihapus.");};
+  const id=b.dataset.delMem,after=()=>{
+    memories=memories.filter(m=>m.id!==id);
+    if(memSocial[id]){delete memSocial[id];saveMemSocialLocal();}
+    if(memRemote()&&typeof window.kbSosial==="function")window.kbSosial(id,"DELETE").catch(()=>{});
+    if(memRemote())window.kbApi("memori_video/"+id,"DELETE").catch(()=>{});
+    renderMemories();toast("Kenangan dihapus.");
+  };
   if(memRemote())window.kbApi("memori/"+id,"DELETE").then(after).catch(()=>toast("Belum bisa menghapus."));
   else{memories=memories.filter(m=>m.id!==id);store.set(KEYS.memories,memories);after();}
 });
@@ -3354,24 +3593,50 @@ $("#memoryList").addEventListener("click",e=>{
 /* ---------- Memori Kelas: foto penuh melayang ---------- */
 let memLightList=[],memLightIndex=0,memLightOpen=false,memLightOpener=null;
 let memLightPrevOverflow="",memLightDrag=null,memLightCloseTimer=null;
-const memLightSorted=()=>[...memories].filter(m=>m.photo).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+const memLightSorted=()=>[...memories].filter(m=>m.photo||m.video).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 function renderMemLightbox(){
   const m=memLightList[memLightIndex];if(!m)return;
-  const img=$("#memLightImg");img.src=m.photo;img.alt=m.title;
+  const img=$("#memLightImg"),vid=$("#memLightVideo");
+  vid.pause();
+  if(m.video){
+    img.hidden=true;vid.hidden=false;
+    vid.poster=m.photo||"";
+    if(m.videoData){
+      if(vid.dataset.memId!==m.id){vid.src=m.videoData;vid.dataset.memId=m.id;vid.load();}
+    }else{
+      vid.removeAttribute("src");vid.dataset.memId=m.id;vid.load();
+      if(memRemote()){
+        const wantId=m.id;
+        window.kbApi("memori_video/"+m.id).then(d=>{
+          const cur=memLightList[memLightIndex];
+          if(d&&typeof d.v==="string"&&cur&&cur.id===wantId){
+            cur.videoData=d.v;vid.src=d.v;vid.load();
+          }
+        }).catch(()=>toast("Video belum bisa dimuat. Cek koneksi."));
+      }
+    }
+  }else{
+    vid.hidden=true;vid.removeAttribute("src");vid.dataset.memId="";vid.load();
+    img.hidden=false;img.src=m.photo;img.alt=m.title;
+  }
   $("#memLightDate").textContent="🗓️ "+(m.date?fmtDate(m.date):"Tanpa tanggal");
   $("#memLightTitle").textContent=m.title;
   $("#memLightNote").textContent=m.note||"";
   $("#memLightNote").style.display=m.note?"":"none";
   $("#memLightCount").textContent=(memLightIndex+1)+" / "+memLightList.length;
-  $("#memLightHint").textContent=memLightList.length>1
-    ?"Geser untuk ganti foto · geser ke bawah untuk menutup"
-    :"Geser ke bawah atau ketuk latar untuk menutup";
+  $("#memLightHint").textContent=m.video
+    ?"Ketuk ▶ untuk memutar · tombol ‹ › ganti kenangan"
+    :(memLightList.length>1
+      ?"Geser untuk ganti foto · geser ke bawah untuk menutup"
+      :"Geser ke bawah atau ketuk latar untuk menutup");
   $("#memLightbox").classList.toggle("is-single",memLightList.length<2);
+  updateMemLightSocial();
 }
 function openMemLightbox(id,opener){
   memLightList=memLightSorted();
   memLightIndex=memLightList.findIndex(m=>m.id===id);
   if(memLightIndex<0)return;
+  loadMemSocial(true);
   clearTimeout(memLightCloseTimer);
   memLightOpener=opener||document.activeElement;
   renderMemLightbox();
@@ -3400,6 +3665,7 @@ function closeMemLightbox(){
   if(!memLightOpen)return;
   const box=$("#memLightbox"),card=$("#memLightCard");
   memLightOpen=false;memLightDrag=null;
+  $("#memLightVideo").pause();
   box.classList.remove("open");box.setAttribute("aria-hidden","true");
   document.body.style.overflow=memLightPrevOverflow;
   const finish=()=>{if(!memLightOpen){box.hidden=true;card.style.transform="";card.style.opacity="";}};
@@ -3434,7 +3700,7 @@ let memRippleTimer=null,memRippleStart=null;
 function cancelMemRipple(){clearTimeout(memRippleTimer);memRippleTimer=null;memRippleStart=null;}
 document.addEventListener("pointerdown",e=>{
   if(reducedMotion.matches)return;
-  const target=e.target.closest("#memoryList .mem-photo-btn,#homeMemoryCard .mem-photo-btn,#memoryList .mem-delete,#memLightClose,#memLightPrev,#memLightNext");
+  const target=e.target.closest("#memoryList .mem-photo-btn,#homeMemoryCard .mem-photo-btn,#memoryList .mem-delete,#memLightClose,#memLightPrev,#memLightNext,.mem-heart-btn,.mem-comment-btn,.mem-comment-close,.mem-comment-del,#memCommentSend");
   if(!target)return;
   cancelMemRipple();
   memRippleStart={x:e.clientX,y:e.clientY};
@@ -3465,7 +3731,7 @@ document.addEventListener("keydown",e=>{
 });
 const memLightStage=$("#memLightStage");
 memLightStage.addEventListener("pointerdown",e=>{
-  if(!memLightOpen||e.target.closest("button"))return;
+  if(!memLightOpen||e.target.closest("button")||e.target.closest("video"))return;
   memLightDrag={id:e.pointerId,x:e.clientX,y:e.clientY,dx:0,dy:0};
   try{memLightStage.setPointerCapture(e.pointerId);}catch(err){}
 });
@@ -3492,6 +3758,238 @@ function endMemLightDrag(e){
 memLightStage.addEventListener("pointerup",endMemLightDrag);
 memLightStage.addEventListener("pointercancel",endMemLightDrag);
 
+
+/* ---------- Memori Kelas: reaksi hati + komentar ----------
+   Data sosial bersama di jalur terpisah "sosial_memori" (bukan data kelas
+   yang hanya boleh ditulis Admin). Satu akun = satu hati per kenangan.
+   Hanya akun yang sudah masuk (disetujui) yang bisa bereaksi/berkomentar;
+   akun menunggu/ditolak tidak pernah masuk aplikasi. Keamanan sebenarnya
+   ada di database.rules.json. */
+let memSocial=normalizeMemSocial(store.get(KEYS.memSocial,{}));
+let memSocialLoadedAt=0,memSocialLoading=false;
+const memHeartBusy=new Set();
+let memCommentMemId=null,memCommentOpen=false,memCommentSending=false,memCommentPrevOverflow="";
+function normalizeMemSocial(raw){
+  const out={};
+  if(!raw||typeof raw!=="object")return out;
+  Object.keys(raw).forEach(id=>{
+    const e=raw[id]||{},hati={},komentar={};
+    if(e.hati&&typeof e.hati==="object")Object.keys(e.hati).forEach(uid=>{
+      const h=e.hati[uid]||{};hati[uid]={nama:String(h.nama||""),t:Number(h.t)||0};
+    });
+    if(e.komentar&&typeof e.komentar==="object")Object.keys(e.komentar).forEach(cid=>{
+      const c=e.komentar[cid]||{};
+      if(typeof c.teks==="string"&&c.teks)
+        komentar[cid]={uid:String(c.uid||""),nama:String(c.nama||"Siswa"),teks:c.teks,t:Number(c.t)||0};
+    });
+    out[id]={hati,komentar};
+  });
+  return out;
+}
+function socialIdentity(){
+  if(!currentAccount)return null;
+  const me=(typeof window.kbMe==="function")?window.kbMe():null;
+  const nama=String(currentAccount.name||"Siswa").slice(0,80);
+  if(me&&me.uid)return{uid:me.uid,nama,utama:!!me.utama,cloud:true};
+  return{uid:"lokal-"+normalizeName(currentAccount.name).replace(/\s+/g,"-"),
+    nama,utama:currentAccount.role==="Admin utama",cloud:false};
+}
+const memSocialOf=id=>memSocial[id]||{hati:{},komentar:{}};
+const heartCount=id=>Object.keys(memSocialOf(id).hati).length;
+const commentCount=id=>Object.keys(memSocialOf(id).komentar).length;
+function myHeart(id){const me=socialIdentity();return!!(me&&memSocialOf(id).hati[me.uid]);}
+function memSocialRowHTML(id){
+  const mine=myHeart(id);
+  return '<div class="mem-social">'
+    +'<button type="button" class="mem-heart-btn'+(mine?" on":"")+'" data-mem-heart="'+esc(id)+'" aria-pressed="'+mine+'" aria-label="'+(mine?"Batalkan hati":"Beri hati")+'"><span class="mem-heart-ico" aria-hidden="true">'+(mine?"❤️":"🤍")+'</span><b data-heart-count="'+esc(id)+'">'+heartCount(id)+'</b></button>'
+    +'<button type="button" class="mem-comment-btn" data-mem-comments="'+esc(id)+'" aria-label="Lihat komentar"><span aria-hidden="true">💬</span><b data-comment-count="'+esc(id)+'">'+commentCount(id)+'</b></button>'
+    +'</div>';
+}
+function memSocialCountsHTML(id){
+  return '<div class="home-mem-social" aria-label="'+heartCount(id)+' hati, '+commentCount(id)+' komentar">'
+    +'<span>❤️ <b data-heart-count="'+esc(id)+'">'+heartCount(id)+'</b></span>'
+    +'<span>💬 <b data-comment-count="'+esc(id)+'">'+commentCount(id)+'</b></span></div>';
+}
+function updateMemLightSocial(){
+  const btn=$("#memLightHeart"),com=$("#memLightComments");
+  if(!btn||!com)return;
+  const m=memLightList[memLightIndex];if(!m)return;
+  btn.dataset.memHeart=m.id;com.dataset.memComments=m.id;
+  const mine=myHeart(m.id);
+  btn.classList.toggle("on",mine);btn.setAttribute("aria-pressed",String(mine));
+  btn.setAttribute("aria-label",mine?"Batalkan hati":"Beri hati");
+  btn.querySelector(".mem-heart-ico").textContent=mine?"❤️":"🤍";
+  $("#memLightHeartCount").textContent=heartCount(m.id);
+  $("#memLightCommentCount").textContent=commentCount(m.id);
+}
+function updateMemSocialUI(){
+  $$("[data-heart-count]").forEach(el=>{el.textContent=heartCount(el.dataset.heartCount);});
+  $$("[data-comment-count]").forEach(el=>{el.textContent=commentCount(el.dataset.commentCount);});
+  $$("[data-mem-heart]").forEach(btn=>{
+    const mine=myHeart(btn.dataset.memHeart);
+    btn.classList.toggle("on",mine);btn.setAttribute("aria-pressed",String(mine));
+    btn.setAttribute("aria-label",mine?"Batalkan hati":"Beri hati");
+    const ico=btn.querySelector(".mem-heart-ico");if(ico)ico.textContent=mine?"❤️":"🤍";
+  });
+  updateMemLightSocial();
+  if(memCommentOpen)renderMemComments(false);
+}
+function saveMemSocialLocal(){store.set(KEYS.memSocial,memSocial);}
+function loadMemSocial(force){
+  if(!currentAccount||!memRemote()||typeof window.kbSosial!=="function")return;
+  const now=Date.now();
+  if(memSocialLoading||(!force&&now-memSocialLoadedAt<12000))return;
+  memSocialLoading=true;
+  window.kbSosial("").then(all=>{
+    memSocial=normalizeMemSocial(all||{});
+    memSocialLoadedAt=Date.now();updateMemSocialUI();
+  }).catch(()=>{}).then(()=>{memSocialLoading=false;});
+}
+setInterval(()=>{if(currentAccount&&!document.hidden)loadMemSocial(true);},25000);
+function toggleMemHeart(id,btn){
+  const me=socialIdentity();
+  if(!me){toast("Masuk dulu untuk memberi hati.");return;}
+  if(memHeartBusy.has(id))return;
+  const entry=memSocial[id]||(memSocial[id]={hati:{},komentar:{}});
+  const had=!!entry.hati[me.uid],prev=entry.hati[me.uid];
+  if(had)delete entry.hati[me.uid];
+  else entry.hati[me.uid]={nama:me.nama,t:Date.now()};
+  updateMemSocialUI();
+  if(btn&&!had&&!reducedMotion.matches){
+    btn.classList.remove("pop");void btn.offsetWidth;btn.classList.add("pop");
+    setTimeout(()=>btn.classList.remove("pop"),560);
+  }
+  if(me.cloud&&memRemote()&&typeof window.kbSosial==="function"){
+    memHeartBusy.add(id);
+    const req=had?window.kbSosial(id+"/hati/"+me.uid,"DELETE")
+      :window.kbSosial(id+"/hati/"+me.uid,"PUT",entry.hati[me.uid]);
+    req.catch(()=>{
+      if(had)entry.hati[me.uid]=prev;else delete entry.hati[me.uid];
+      updateMemSocialUI();toast("Hati belum tersimpan. Cek koneksi, lalu coba lagi.");
+    }).then(()=>memHeartBusy.delete(id));
+  }else saveMemSocialLocal();
+}
+function fmtWaktu(t){
+  const d=Date.now()-(Number(t)||0);
+  if(d<60000)return"baru saja";
+  if(d<3600000)return Math.floor(d/60000)+" mnt lalu";
+  if(d<86400000)return Math.floor(d/3600000)+" jam lalu";
+  const dt=new Date(Number(t)||0);
+  return dt.toLocaleDateString("id-ID",{day:"numeric",month:"short"})+" · "+pad2(dt.getHours())+"."+pad2(dt.getMinutes());
+}
+function memCommentList(id){
+  const k=memSocialOf(id).komentar;
+  return Object.keys(k).map(cid=>Object.assign({cid},k[cid])).sort((a,b)=>(a.t||0)-(b.t||0));
+}
+function renderMemComments(scrollBottom){
+  const id=memCommentMemId;if(!id)return;
+  const me=socialIdentity(),list=memCommentList(id);
+  $("#memCommentCount").textContent=list.length?list.length+" komentar":"Belum ada komentar";
+  const box=$("#memCommentList");
+  box.innerHTML=list.length?list.map(c=>{
+    const canDel=!!(me&&(c.uid===me.uid||me.utama));
+    return '<div class="mem-comment"><div class="mem-comment-ava" aria-hidden="true">'+esc(initials(c.nama))+'</div>'
+      +'<div class="mem-comment-body"><div class="mem-comment-head"><b>'+esc(c.nama)+'</b><small>'+esc(fmtWaktu(c.t))+'</small></div>'
+      +'<p>'+esc(c.teks)+'</p>'
+      +(canDel?'<button type="button" class="mem-comment-del" data-del-comment="'+esc(c.cid)+'">Hapus</button>':"")
+      +'</div></div>';
+  }).join(""):'<div class="mem-comment-empty">💬<p>Belum ada komentar. Tulis yang pertama!</p></div>';
+  if(scrollBottom)requestAnimationFrame(()=>{box.scrollTop=box.scrollHeight;});
+}
+function openMemComments(id){
+  const m=memories.find(x=>x.id===id);if(!m)return;
+  if(!socialIdentity()){toast("Masuk dulu untuk melihat komentar.");return;}
+  memCommentMemId=id;
+  $("#memCommentTitle").textContent=m.title;
+  feedback($("#memCommentFeedback"),"","ok");
+  renderMemComments(true);
+  const sheet=$("#memCommentSheet");
+  if(!memCommentOpen)memCommentPrevOverflow=document.body.style.overflow;
+  memCommentOpen=true;
+  document.body.style.overflow="hidden";
+  sheet.hidden=false;sheet.setAttribute("aria-hidden","false");
+  requestAnimationFrame(()=>sheet.classList.add("open"));
+  loadMemSocial(true);
+}
+function closeMemComments(){
+  if(!memCommentOpen)return;
+  const sheet=$("#memCommentSheet");
+  memCommentOpen=false;
+  sheet.classList.remove("open");sheet.setAttribute("aria-hidden","true");
+  if(!memLightOpen)document.body.style.overflow=memCommentPrevOverflow;
+  setTimeout(()=>{if(!memCommentOpen)sheet.hidden=true;},reducedMotion.matches?0:320);
+}
+function sendMemComment(){
+  if(memCommentSending||!memCommentMemId)return;
+  const me=socialIdentity(),input=$("#memCommentInput"),fb=$("#memCommentFeedback");
+  if(!me){feedback(fb,"Masuk dulu untuk berkomentar.","error");return;}
+  const teks=input.value.trim();
+  if(!teks){feedback(fb,"Tulis komentarmu dulu.","error");input.focus();return;}
+  if(teks.length>300){feedback(fb,"Komentar maksimal 300 huruf.","error");input.focus();return;}
+  const id=memCommentMemId;
+  const cid=me.uid.replace(/[^a-zA-Z0-9_-]/g,"")+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  const comment={uid:me.uid,nama:me.nama,teks,t:Date.now()};
+  const entry=memSocial[id]||(memSocial[id]={hati:{},komentar:{}});
+  memCommentSending=true;
+  const sendBtn=$("#memCommentSend");sendBtn.disabled=true;sendBtn.textContent="Mengirim…";
+  const done=ok=>{
+    memCommentSending=false;sendBtn.disabled=false;sendBtn.textContent="Kirim";
+    if(ok){input.value="";feedback(fb,"","ok");}
+  };
+  entry.komentar[cid]=comment;
+  updateMemSocialUI();renderMemComments(true);
+  if(me.cloud&&memRemote()&&typeof window.kbSosial==="function"){
+    window.kbSosial(id+"/komentar/"+cid,"PUT",comment)
+      .then(()=>done(true))
+      .catch(()=>{
+        delete entry.komentar[cid];
+        updateMemSocialUI();renderMemComments(false);done(false);
+        feedback(fb,"Komentar belum terkirim. Cek koneksi, lalu coba lagi.","error");
+      });
+  }else{saveMemSocialLocal();done(true);}
+}
+function deleteMemComment(cid,btn){
+  const me=socialIdentity(),id=memCommentMemId;
+  if(!me||!id)return;
+  const entry=memSocial[id];if(!entry||!entry.komentar[cid])return;
+  const c=entry.komentar[cid];
+  if(c.uid!==me.uid&&!me.utama){toast("Komentar orang lain tidak bisa kamu hapus.");return;}
+  if(btn.dataset.sure!=="1"){
+    btn.dataset.sure="1";btn.textContent="Yakin hapus? Ketuk lagi";
+    setTimeout(()=>{if(btn.isConnected){btn.dataset.sure="";btn.textContent="Hapus";}},3500);
+    return;
+  }
+  delete entry.komentar[cid];
+  updateMemSocialUI();renderMemComments(false);
+  if(me.cloud&&memRemote()&&typeof window.kbSosial==="function"){
+    window.kbSosial(id+"/komentar/"+cid,"DELETE").then(()=>toast("Komentar dihapus.")).catch(()=>{
+      entry.komentar[cid]=c;updateMemSocialUI();renderMemComments(false);
+      toast("Komentar belum bisa dihapus. Cek koneksi.");
+    });
+  }else{saveMemSocialLocal();toast("Komentar dihapus.");}
+}
+document.addEventListener("click",e=>{
+  const heart=e.target.closest("[data-mem-heart]");
+  if(heart){toggleMemHeart(heart.dataset.memHeart,heart);return;}
+  const com=e.target.closest("[data-mem-comments]");
+  if(com){openMemComments(com.dataset.memComments);return;}
+});
+$("#memCommentClose").addEventListener("click",closeMemComments);
+$("#memCommentBackdrop").addEventListener("click",closeMemComments);
+$("#memCommentSend").addEventListener("click",sendMemComment);
+$("#memCommentInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendMemComment();}
+});
+$("#memCommentInput").addEventListener("input",()=>{
+  const fb=$("#memCommentFeedback");fb.className="feedback";fb.textContent="";
+});
+$("#memCommentList").addEventListener("click",e=>{
+  const b=e.target.closest("[data-del-comment]");
+  if(b)deleteMemComment(b.dataset.delComment,b);
+});
+document.addEventListener("keydown",e=>{
+  if(memCommentOpen&&e.key==="Escape"){e.stopPropagation();closeMemComments();}
+},true);
 
 $("#homeMemoryCard").addEventListener("click",e=>{
   if(homeMemSuppressClick){e.preventDefault();e.stopPropagation();return;}
@@ -3858,6 +4356,12 @@ function api(path, method, body){
 
 window.kbApi=function(p,m,b){return api("kencana_biru/"+p,m,b);};
 window.kbReady=function(){return !!(started&&auth&&auth.currentUser);};
+window.kbSosial=function(p,m,b){return api("sosial_memori"+(p?"/"+p:""),m,b);};
+window.kbMe=function(){
+  var u=auth&&auth.currentUser;
+  if(!u)return null;
+  return{uid:u.uid,utama:!!me.utama,status:me.status,role:me.role};
+};
 
 /* ---------- Data bersama ---------- */
 function push(key){

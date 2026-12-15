@@ -1228,6 +1228,141 @@ html[data-theme="dark"] .mem-comment-ava{color:#0c1420}
   .mem-lightbox.open .mem-light-video{animation:none}
 }
 
+
+/* ===== Kalender, Statistik, album/filter Memori, pengingat kas ===== */
+.home-extra-grid{display:grid;gap:14px}
+@media(min-width:720px){.home-extra-grid{grid-template-columns:1fr 1fr}}
+.home-extra-card{display:grid;gap:9px;align-content:start}
+.home-extra-card h3{font-size:19px}
+.home-extra-line{display:flex;gap:10px;align-items:flex-start;font-weight:750}
+.home-extra-line .ico{flex:none;width:38px;height:38px;border-radius:14px;display:grid;place-items:center;
+  background:var(--info-bg);font-size:19px}
+.home-extra-line small{display:block;color:var(--muted);font-weight:700;margin-top:2px}
+.home-extra-card .btn{min-height:52px;width:100%}
+.mini-bars{display:flex;align-items:flex-end;gap:6px;height:74px;padding-top:8px}
+.mini-bars i{flex:1;min-width:8px;border-radius:8px 8px 4px 4px;
+  background:linear-gradient(180deg,var(--sky),var(--blue));transition:height .6s cubic-bezier(.22,1,.36,1)}
+.mini-bars i.kas{background:linear-gradient(180deg,#7ee2b8,#12805c)}
+html[data-theme="dark"] .mini-bars i.kas{background:linear-gradient(180deg,#5fd3a5,#1d7a5c)}
+.cal-form,.stat-cardbox{display:grid;gap:13px}
+.cal-item{display:flex;gap:12px;align-items:flex-start}
+.cal-date{flex:none;width:58px;text-align:center;padding:9px 4px;border-radius:18px;
+  background:linear-gradient(150deg,var(--sky),var(--blue));color:#fff;box-shadow:var(--shadow-sm)}
+html[data-theme="dark"] .cal-date{color:#0c1420}
+.cal-date b{display:block;font-size:22px;line-height:1}
+.cal-date small{font-weight:900;font-size:11px;text-transform:uppercase}
+.cal-item .grow{flex:1;min-width:0}
+.cal-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.cal-actions .btn{min-height:48px}
+.birthday-row .cal-date{background:linear-gradient(150deg,#ffd3e2,#f78fb8);color:#7a103c}
+.stat-chart{display:grid;gap:8px}
+.stat-bars{display:flex;align-items:flex-end;gap:7px;height:150px;padding:12px 4px 0;
+  border-bottom:2px solid var(--line)}
+.stat-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%;min-width:0}
+.stat-col .bar{width:min(34px,78%);border-radius:10px 10px 4px 4px;min-height:3px;
+  background:linear-gradient(180deg,var(--sky),var(--blue));
+  transition:height .65s cubic-bezier(.22,1,.36,1)}
+.stat-col .bar.kas{background:linear-gradient(180deg,#7ee2b8,#12805c)}
+html[data-theme="dark"] .stat-col .bar.kas{background:linear-gradient(180deg,#5fd3a5,#1d7a5c)}
+.stat-col b{font-size:11.5px;white-space:nowrap}
+.stat-labels{display:flex;gap:7px}
+.stat-labels span{flex:1;text-align:center;font-size:11px;font-weight:850;color:var(--muted);min-width:0;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mem-tools{display:grid;gap:11px;margin:4px 0 18px}
+.mem-search{width:100%;min-height:54px;padding:12px 16px;border:1px solid var(--line);
+  border-radius:18px;background:var(--surface);box-shadow:var(--inset);font-weight:750}
+.mem-filter-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}
+.mem-filter-row select{width:100%;min-height:50px;padding:9px 10px;border:1px solid var(--line);
+  border-radius:15px;background:var(--surface);box-shadow:var(--inset);font-weight:800;font-size:13.5px}
+@media(max-width:420px){.mem-filter-row{grid-template-columns:1fr 1fr}.mem-filter-row select:last-child{grid-column:1/-1}}
+.mem-album-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;
+  background:var(--info-bg);color:var(--blue-deep);font-size:11.5px;font-weight:950}
+.mem-card-actions{display:grid;gap:8px;margin-top:4px}
+#memoryList .mem-edit{align-self:stretch;min-height:48px;padding:9px 8px;font-size:12.5px;white-space:nowrap}
+.mem-multi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:11px}
+.mem-multi-item{display:grid;gap:7px;padding:8px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
+.mem-multi-item img{width:100%;height:92px;object-fit:cover;border-radius:12px;display:block}
+.mem-multi-item input{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);
+  border-radius:12px;background:var(--surface2);font-weight:750;font-size:13px}
+.mem-multi-item .btn{min-height:42px}
+.mem-progress{height:12px;border-radius:99px;background:var(--ice);overflow:hidden}
+.mem-progress i{display:block;height:100%;width:0;border-radius:99px;
+  background:linear-gradient(90deg,var(--sky),var(--blue));transition:width .35s ease}
+.kas-reminder-item{align-items:flex-start}
+.kas-reminder-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.kas-reminder-actions .btn{min-height:50px;flex:1}
+.btn.wa{background:linear-gradient(145deg,#3ddc84,#128c4b);color:#fff}
+#eventSaveBtn,#memSaveBtn{position:relative;z-index:6;width:100%;min-height:60px;
+  pointer-events:auto!important;touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){
+  .mini-bars i,.stat-col .bar,.mem-progress i{transition:none}
+}
+
+/* ===== Perapian tampilan menyeluruh 2026-12-15 ===== */
+.topbar{padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.topbar-inner{padding:9px 14px;border-radius:24px;gap:11px}
+.topbar .logo{width:44px;height:44px;flex:none}
+.topbar h1{font-size:19px;letter-spacing:-.02em}
+.topbar .who{font-size:12.5px}
+.hero{margin-top:14px;padding:clamp(20px,5vw,30px);border-radius:32px}
+.hero h2{font-size:clamp(28px,7.4vw,42px)}
+.hero .hero-chips{gap:7px}
+.hero .chip{padding:6px 12px;font-size:12px;backdrop-filter:blur(6px)}
+.section-head{margin:30px 2px 15px}
+.section-head h2{font-size:clamp(24px,6vw,34px)}
+.card{border-radius:28px}
+.list{gap:11px}
+.list-item{padding:14px 15px;border-radius:22px}
+.stat-num{font-size:clamp(26px,6.6vw,36px)}
+/* navigasi bawah + orbit */
+.bottom-nav-inner{border-radius:30px 30px 26px 26px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px))}
+.bottom-nav button{font-size:11px;font-weight:900;gap:2px;border-radius:18px;padding:7px 2px}
+.bottom-nav button i{font-size:20px;font-style:normal}
+.orbit-bubble{box-shadow:0 10px 24px color-mix(in srgb,var(--blue) 26%,transparent),inset 0 1px 0 rgba(255,255,255,.7)}
+.orbit-bubble .bubble-label{font-size:10px}
+main.wrap{padding-bottom:calc(var(--nav-h) + 46px)}
+/* absensi H/I/S/A */
+.hisa{gap:9px}
+.hisa button{min-height:52px;border-radius:17px;font-size:16px;font-weight:950}
+.att-row{padding:15px;gap:12px}
+/* podium VVIP */
+.podium{gap:10px;margin-top:16px}
+.podium-slot{gap:8px}
+.podium-slot .avatar{width:72px;height:72px}
+.podium-slot.first{position:relative}
+.podium-slot.first::before{content:"👑";position:absolute;top:-30px;left:50%;transform:translateX(-50%) rotate(-8deg);
+  font-size:30px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25));z-index:2}
+.podium-slot.first .avatar{width:98px;height:98px;font-size:36px;
+  box-shadow:0 0 0 5px color-mix(in srgb,var(--gold) 75%,transparent),
+  0 0 34px color-mix(in srgb,var(--gold) 55%,transparent),var(--shadow-sm)}
+.podium-slot.first .podium-name{font-size:17px}
+.podium-name{font-weight:950;overflow-wrap:anywhere;line-height:1.15}
+.podium-base{border-radius:20px 20px 12px 12px;font-size:22px;font-weight:950}
+.rank-item>summary{padding:13px 15px}
+/* jadwal hari melengkung */
+.day-card{border-radius:30px 30px 24px 24px;padding-top:20px}
+.day-card.is-today{outline:none;border:2px solid var(--blue);
+  box-shadow:0 14px 34px color-mix(in srgb,var(--blue) 30%,transparent),var(--shadow-sm)}
+.day-card.is-weekend{opacity:.92}
+.day-head h3{font-size:23px}
+/* keadaan kosong */
+.empty{padding:30px 22px;border-radius:24px;line-height:1.55}
+.empty::before{content:"🫧";display:block;font-size:34px;margin-bottom:8px;opacity:.85}
+/* tombol, feedback, toast, loading */
+.btn{transition:transform .18s cubic-bezier(.22,1,.36,1),box-shadow .18s ease,filter .18s ease}
+.btn:active{transform:scale(.955)}
+.btn.primary:active{filter:brightness(1.06)}
+.feedback{border-radius:18px;padding:14px 16px;line-height:1.45}
+.feedback.show{animation:fbIn .3s cubic-bezier(.22,1,.36,1)}
+@keyframes fbIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.toast{border-radius:999px;padding:13px 22px;font-weight:900;
+  box-shadow:0 16px 36px rgba(10,30,60,.32)}
+.page.active{animation:pageIn .38s cubic-bezier(.22,1,.36,1)}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .page.active,.feedback.show{animation:none}
+  .btn{transition:none}
+}
 </style>
 </head>
 <body>
@@ -1352,6 +1487,8 @@ html[data-theme="dark"] .mem-comment-ava{color:#0c1420}
       <button type="button" class="btn home-wide-btn" data-open-page="pemberitahuan">Lihat semua pemberitahuan</button>
       <div class="section-head"><h2 class="split-title">Memori Kelas</h2></div>
       <div id="homeMemoryCard"></div>
+      <div class="section-head"><h2 class="split-title">Kalender &amp; Statistik</h2></div>
+      <div id="homeExtras"></div>
       <div class="section-head"><h2 class="split-title">Ringkasan Kelas</h2><p id="dashDate">—</p></div>
       <div class="grid stats" id="dashStats"></div>
       <div id="studentOwnCard" class="hidden" style="margin-top:16px"></div>
@@ -1410,6 +1547,12 @@ html[data-theme="dark"] .mem-comment-ava{color:#0c1420}
           <div class="field"><label for="memberNote">Catatan singkat</label>
             <input id="memberNote" type="text" placeholder="Opsional" maxlength="80"></div>
         </div>
+        <div class="grid two">
+          <div class="field"><label for="memberBirthday">Tanggal lahir (untuk ulang tahun)</label>
+            <input id="memberBirthday" type="date"></div>
+          <div class="field"><label for="memberWa">Nomor WhatsApp (untuk pengingat kas)</label>
+            <input id="memberWa" type="tel" inputmode="tel" placeholder="Contoh: 0812…" maxlength="20"></div>
+        </div>
         <div class="field"><label for="memberPhoto">Foto siswa (opsional, untuk ranking)</label>
           <input id="memberPhoto" type="file" accept="image/*"></div>
         <div class="feedback" id="memberFeedback" role="alert"></div>
@@ -1449,6 +1592,11 @@ html[data-theme="dark"] .mem-comment-ava{color:#0c1420}
         <div class="list" id="kasWeekList" style="margin-top:14px"></div>
       </div>
       <div id="kasAdminTools">
+        <div class="section-head"><h2 class="split-title">Pengingat Kas WhatsApp</h2><p>Yang belum atau kurang bayar minggu ini. Nomor WA diisi di menu Anggota.</p></div>
+        <div class="card grid">
+          <div class="list" id="kasReminderList"></div>
+          <button type="button" class="btn wa" id="kasReminderGroupBtn">💬 Salin pesan untuk grup WhatsApp</button>
+        </div>
         <div class="section-head"><h2 class="split-title">Catat Transaksi</h2><p>Kas masuk dari siswa atau kas keluar untuk keperluan kelas.</p></div>
         <form class="card grid" id="txForm" novalidate>
           <div class="grid two">
@@ -1520,22 +1668,79 @@ html[data-theme="dark"] .mem-comment-ava{color:#0c1420}
       <div class="mem-admin-card hidden" id="memoryAdminTools">
         <div class="mem-form-head">
           <span class="mem-form-ico" aria-hidden="true">✨</span>
-          <div><h3>Tambah kenangan</h3><p>Tulis judulnya, pilih foto atau video pendek terbaik, lalu simpan ke album kelas.</p></div>
+          <div><h3 id="memFormTitle">Tambah kenangan</h3><p>Tulis judulnya, pilih foto, banyak foto, atau video pendek terbaik, lalu simpan ke album kelas.</p></div>
         </div>
         <div class="mem-form-grid">
           <div class="field"><label for="memTitle">Judul kenangan</label><input id="memTitle" type="text" maxlength="60" placeholder="Contoh: Study tour ke Bandung"></div>
           <div class="field"><label for="memDate">Tanggal</label><input id="memDate" type="date"></div>
           <div class="field mem-note-field"><label for="memNote">Cerita singkat (opsional)</label><textarea id="memNote" maxlength="300" placeholder="Ceritakan sedikit momen serunya…"></textarea></div>
+          <div class="field"><label for="memAlbum">Album</label><select id="memAlbum"></select></div>
+          <div class="field hidden" id="memAlbumNewWrap"><label for="memAlbumNew">Nama album baru</label>
+            <input id="memAlbumNew" type="text" maxlength="40" placeholder="Contoh: Study Tour"></div>
         </div>
-        <div class="field"><label for="memPhoto">Foto / video pendek (opsional)</label><input id="memPhoto" type="file" accept="image/*,video/*">
-        <small class="mem-file-hint">Video maksimal 30 detik dan 6 MB, supaya database kelas tidak berat.</small></div>
+        <div class="field"><label for="memPhoto">Foto / video pendek (opsional)</label><input id="memPhoto" type="file" accept="image/*,video/*" multiple>
+        <small class="mem-file-hint">Bisa pilih banyak foto sekaligus (maksimal 10). Video satu saja, maksimal 30 detik dan 6 MB.</small></div>
+        <div class="mem-multi-grid hidden" id="memMultiGrid"></div>
+        <div class="mem-progress hidden" id="memProgressWrap" role="progressbar" aria-label="Progres menyimpan foto"><i id="memProgressBar"></i></div>
         <img id="memPhotoPreview" alt="Pratinjau foto kenangan">
         <video id="memVideoPreview" controls muted playsinline preload="metadata" aria-label="Pratinjau video kenangan"></video>
         <div id="memFileInfo" role="status"></div>
         <div class="feedback" id="memFeedback" role="alert"></div>
         <button type="button" class="btn primary" id="memSaveBtn">Simpan kenangan</button>
+        <button type="button" class="btn hidden" id="memCancelEditBtn">Batal ubah</button>
+      </div>
+      <div class="mem-tools">
+        <input class="mem-search" id="memSearch" type="search" placeholder="🔎 Cari judul atau cerita kenangan…" aria-label="Cari kenangan">
+        <div class="mem-filter-row">
+          <select id="memFilterAlbum" aria-label="Filter album"><option value="">Semua album</option></select>
+          <select id="memFilterType" aria-label="Filter jenis">
+            <option value="">Foto + video</option><option value="foto">Foto saja</option><option value="video">Video saja</option>
+          </select>
+          <select id="memSort" aria-label="Urutan kenangan">
+            <option value="baru">Terbaru dulu</option><option value="lama">Terlama dulu</option>
+          </select>
+        </div>
       </div>
       <div class="mem-grid" id="memoryList"></div>
+    </section>
+
+    <!-- KALENDER ACARA + ULANG TAHUN -->
+    <section class="page" id="page-kalender" aria-label="Kalender acara dan ulang tahun">
+      <div class="section-head"><h2 class="split-title">Kalender Kelas</h2><p>Acara kelas dan ulang tahun teman, yang terdekat di paling atas.</p></div>
+      <div id="eventAdminTools" class="hidden">
+        <form class="card cal-form" id="eventForm" novalidate>
+          <h3 id="eventFormTitle">Tambah acara</h3>
+          <div class="field"><label for="eventTitle">Judul acara</label>
+            <input id="eventTitle" type="text" maxlength="80" placeholder="Contoh: Lomba kebersihan kelas"></div>
+          <div class="grid two">
+            <div class="field"><label for="eventDate">Tanggal</label><input id="eventDate" type="date"></div>
+            <div class="field"><label for="eventTime">Jam (opsional)</label><input id="eventTime" type="time"></div>
+          </div>
+          <div class="field"><label for="eventPlace">Tempat (opsional)</label>
+            <input id="eventPlace" type="text" maxlength="80" placeholder="Contoh: Lapangan sekolah"></div>
+          <div class="field"><label for="eventNote">Keterangan (opsional)</label>
+            <textarea id="eventNote" rows="3" maxlength="400" placeholder="Catatan untuk acara ini"></textarea></div>
+          <div class="feedback" id="eventFeedback" role="alert"></div>
+          <div class="row" style="flex-wrap:wrap">
+            <button type="button" class="btn primary" id="eventSaveBtn">Simpan acara</button>
+            <button type="button" class="btn hidden" id="eventCancelBtn">Batal ubah</button>
+          </div>
+        </form>
+      </div>
+      <div class="section-head"><h2 class="split-title">Acara Terdekat</h2><p id="eventHint">Acara yang akan datang.</p></div>
+      <div class="list" id="eventList"></div>
+      <div class="section-head"><h2 class="split-title">Ulang Tahun</h2><p id="birthdayHint">Ulang tahun terdekat dari data anggota.</p></div>
+      <div class="list" id="birthdayList"></div>
+    </section>
+
+    <!-- STATISTIK KELAS -->
+    <section class="page" id="page-statistik" aria-label="Statistik kelas">
+      <div class="section-head"><h2 class="split-title">Statistik Kelas</h2><p>Kehadiran dan uang kas per bulan, dari data absensi dan kas yang sudah dicatat.</p></div>
+      <div class="grid stats" id="statSummary"></div>
+      <div class="section-head"><h2 class="split-title">Kehadiran per Bulan</h2><p>Persen hadir dari hari sekolah yang absensinya dicatat.</p></div>
+      <div class="card stat-cardbox" id="statAttChart"></div>
+      <div class="section-head"><h2 class="split-title">Uang Kas per Bulan</h2><p>Total kas masuk tiap bulan.</p></div>
+      <div class="card stat-cardbox" id="statKasChart"></div>
     </section>
 
     <!-- PENGATURAN / AKUN -->
@@ -1689,7 +1894,8 @@ const KEYS={
   session:"kencana_biru_sesi", loginGuard:"kencana_biru_pengaman_login",
   schedule:"kencana_biru_jadwal", announcements:"kencana_biru_pemberitahuan",
   welcomeAccount:"kencana_biru_pernah_login",
-  memories:"kencana_biru_memori", memSocial:"kencana_biru_memori_sosial"
+  memories:"kencana_biru_memori", memSocial:"kencana_biru_memori_sosial",
+  events:"kencana_biru_kalender"
 };
 const store={
   get(k,f){try{const v=localStorage.getItem(k);return v===null?f:JSON.parse(v);}catch(e){return f;}},
@@ -1729,6 +1935,18 @@ function normalizeAnnouncements(raw){
       createdAt:Number(a.createdAt)||0}))
     .sort((a,b)=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt);
 }
+function normalizeEvents(raw){
+  if(!Array.isArray(raw))return[];
+  return raw.filter(e=>e&&typeof e==="object"&&String(e.title||"").trim()
+      &&/^\d{4}-\d{2}-\d{2}$/.test(String(e.date||"")))
+    .map(e=>({id:String(e.id||uid()),title:String(e.title).slice(0,80),date:String(e.date),
+      time:/^\d{2}:\d{2}$/.test(String(e.time||""))?String(e.time):"",
+      place:String(e.place||"").slice(0,80),note:String(e.note||"").slice(0,400),
+      createdAt:Number(e.createdAt)||0}))
+    .sort((a,b)=>a.date.localeCompare(b.date));
+}
+let events=normalizeEvents(store.get(KEYS.events,[]));
+const saveEvents=()=>store.set(KEYS.events,events);
 let schedule=normalizeSchedule(store.get(KEYS.schedule,{}));
 let announcements=normalizeAnnouncements(store.get(KEYS.announcements,[]));
 const saveSchedule=()=>store.set(KEYS.schedule,schedule);
@@ -2289,6 +2507,8 @@ const MENUS_ADMIN=[
   {page:"rekap",label:"Rekap",icon:"🗓️",size:68},
   {page:"ranking",label:"Ranking",icon:"🏆",size:76},
   {page:"memori",label:"Memori",icon:"📸",size:70},
+  {page:"kalender",label:"Kalender",icon:"🗓️",size:68},
+  {page:"statistik",label:"Statistik",icon:"📊",size:68},
   {page:"pengaturan",label:"Akun",icon:"⚙️",size:66}
 ];
 const MENUS_SISWA=[
@@ -2300,6 +2520,8 @@ const MENUS_SISWA=[
   {page:"rekap",label:"Rekap",icon:"🗓️",size:70},
   {page:"ranking",label:"Ranking",icon:"🏆",size:76},
   {page:"memori",label:"Memori",icon:"📸",size:70},
+  {page:"kalender",label:"Kalender",icon:"🗓️",size:70},
+  {page:"statistik",label:"Statistik",icon:"📊",size:70},
   {page:"pengaturan",label:"Pengaturan",icon:"⚙️",size:72}
 ];
 let currentPage="beranda";
@@ -2318,7 +2540,8 @@ function buildOrbit(){
     const btn=document.createElement("button");
     btn.type="button";btn.className="orbit-bubble";btn.dataset.page=menu.page;
     btn.setAttribute("aria-label","Buka "+menu.label);
-    btn.style.width=menu.size+"px";btn.style.height=menu.size+"px";btn.style.setProperty("--i",i);
+    const bSize=Math.round(menu.size*(orbitMenus.length>10?0.86:1));
+    btn.style.width=bSize+"px";btn.style.height=bSize+"px";btn.style.setProperty("--i",i);
     btn.style.left=(50+38.5*Math.cos(rad))+"%";
     btn.style.top=(50+38.5*Math.sin(rad))+"%";
     btn.innerHTML='<span class="bubble-inner"><span class="bubble-icon" aria-hidden="true">'
@@ -2889,7 +3112,8 @@ function renderMembers(){
   else list.innerHTML=members.map((m,i)=>
     '<div class="list-item">'+avatarHTML(m)
     +'<div class="grow"><div class="name">'+(i+1)+". "+esc(m.name)+"</div>"
-    +'<div class="sub">'+esc([m.gender==="L"?"Laki-laki":m.gender==="P"?"Perempuan":"",m.note||""].filter(Boolean).join(" · ")||"—")+"</div></div>"
+    +'<div class="sub">'+esc([m.gender==="L"?"Laki-laki":m.gender==="P"?"Perempuan":"",
+      m.birthday?"🎂 "+fmtShort(m.birthday):"",m.wa?"WA "+m.wa:"",m.note||""].filter(Boolean).join(" · ")||"—")+"</div></div>"
     +'<button type="button" class="btn small" data-edit-member="'+m.id+'">Ubah</button>'
     +'<button type="button" class="btn small danger" data-delete-member="'+m.id+'">Hapus</button></div>').join("");
   const select=$("#txMember");
@@ -2936,12 +3160,14 @@ function saveMemberFromForm(){
   if(editingMemberId){
     const m=memberById(editingMemberId);
     if(m){m.name=name;m.gender=$("#memberGender").value;m.note=$("#memberNote").value.trim();
+      m.birthday=$("#memberBirthday").value||"";m.wa=$("#memberWa").value.trim();
       if(pendingPhotoData)m.photo=pendingPhotoData;}
     toast("Data siswa diperbarui.");
   }else{
     if(members.length>=CLASS_SIZE){feedback(fb,"Anggota sudah penuh "+CLASS_SIZE+" siswa.","error");return;}
     members.push({id:uid(),name,gender:$("#memberGender").value,
-      note:$("#memberNote").value.trim(),photo:pendingPhotoData||""});
+      note:$("#memberNote").value.trim(),birthday:$("#memberBirthday").value||"",
+      wa:$("#memberWa").value.trim(),photo:pendingPhotoData||""});
     toast(name+" ditambahkan.");
   }
   if(!saveMembers())feedback(fb,"Penyimpanan browser penuh, coba foto yang lebih kecil.","error");
@@ -2957,7 +3183,8 @@ $("#memberList").addEventListener("click",e=>{
     const m=memberById(editBtn.dataset.editMember);if(!m)return;
     editingMemberId=m.id;pendingPhotoData=null;
     $("#memberName").value=m.name;$("#memberGender").value=m.gender||"";
-    $("#memberNote").value=m.note||"";$("#memberPhoto").value="";
+    $("#memberNote").value=m.note||"";$("#memberBirthday").value=m.birthday||"";
+    $("#memberWa").value=m.wa||"";$("#memberPhoto").value="";
     $("#memberFormTitle").textContent="Ubah siswa: "+m.name;
     $("#memberSaveBtn").textContent="Simpan perubahan";
     $("#memberCancelBtn").classList.remove("hidden");
@@ -3275,7 +3502,7 @@ $("#accountList").addEventListener("click",e=>{
 $("#backupExportBtn").addEventListener("click",()=>{
   if(!isAdmin())return;
   const data={app:"kencana-10-2-biru",version:1,exportedAt:new Date().toISOString(),
-    members,attendance,transactions,accounts:createdAccounts(),schedule,announcements};
+    members,attendance,transactions,accounts:createdAccounts(),schedule,announcements,events};
   const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
   const a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
@@ -3301,7 +3528,8 @@ $("#backupImportFile").addEventListener("change",e=>{
     if(Array.isArray(data.accounts))saveAccounts(data.accounts);
     if(data.schedule)schedule=normalizeSchedule(data.schedule);
     if(Array.isArray(data.announcements))announcements=normalizeAnnouncements(data.announcements);
-    saveMembers();saveAttendance();saveTransactions();saveSchedule();saveAnnouncements();
+    if(Array.isArray(data.events))events=normalizeEvents(data.events);
+    saveMembers();saveAttendance();saveTransactions();saveSchedule();saveAnnouncements();saveEvents();
     renderAll();
     feedback(fb,"Cadangan berhasil dipulihkan.","ok");
   }).catch(()=>feedback(fb,"File cadangan tidak bisa dibaca.","error"));
@@ -3312,6 +3540,7 @@ const sapaJam=()=>{const h=new Date().getHours();return h<11?"Selamat pagi":h<15
 function normalizeMemories(raw){
   return Array.isArray(raw)?raw.filter(m=>m&&typeof m.id==="string"&&typeof m.title==="string").map(m=>({
     id:m.id,title:m.title,note:String(m.note||""),date:String(m.date||""),
+    album:String(m.album||"Lainnya").slice(0,40)||"Lainnya",
     photo:typeof m.photo==="string"&&m.photo.startsWith("data:image/")?m.photo:"",
     video:!!m.video,durasi:Number(m.durasi)||0,
     videoData:typeof m.videoData==="string"&&m.videoData.startsWith("data:video/")?m.videoData:""})):[];
@@ -3399,7 +3628,7 @@ function renderHomeMemory(){
   const cards=list.map((m,i)=>'<article class="home-mem-card" data-home-mem-index="'+i+'"><div class="mem-photo-wrap">'
     +memMediaHTML(m)
     +'<span class="mem-date">🗓️ '+(m.date?fmtDate(m.date):"Tanpa tanggal")+'</span></div>'
-    +'<div class="home-mem-body"><div class="home-mem-eyebrow">📸 Memori Kelas'+(i===0?" · Terbaru":"")+'</div>'
+    +'<div class="home-mem-body"><div class="home-mem-eyebrow">📸 Memori Kelas · 📁 '+esc(m.album||"Lainnya")+(i===0?" · Terbaru":"")+'</div>'
     +'<h3>'+esc(m.title)+'</h3>'+(m.note?'<p>'+esc(m.note)+'</p>':"")
     +memSocialCountsHTML(m.id)
     +'</div></article>').join("");
@@ -3438,9 +3667,12 @@ function observeMemoryCards(){
 }
 function renderMemories(){
   $("#memoryAdminTools").classList.toggle("hidden",!isAdmin());
-  const list=[...memories].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const list=typeof memFilteredList==="function"?memFilteredList()
+    :[...memories].sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   const today=todayISO();
-  $("#memStats").innerHTML='<span class="chip">📸 '+(list.length?list.length+" kenangan tersimpan":"Album masih kosong")+"</span>";
+  if(typeof renderMemTools==="function")renderMemTools();
+  $("#memStats").innerHTML='<span class="chip">📸 '+(memories.length
+    ?list.length+" dari "+memories.length+" kenangan":"Album masih kosong")+"</span>";
   $("#memoryList").innerHTML=list.length?list.map((m,i)=>{
     const ago=m.date&&m.date.slice(5)===today.slice(5)&&m.date<today;
     return '<article class="mem-card mem-reveal'+(i===0?" featured":"")+'" style="--mem-delay:'+((i%2)*95)+'ms;--mem-tilt:'+(i%2?2.2:-2.2)+'deg;--mem-rest:'+(i%2?.45:-.45)+'deg">'
@@ -3449,12 +3681,16 @@ function renderMemories(){
       +'<span class="mem-date">'+(m.date?fmtShort(m.date):"Tanpa tanggal")+"</span>"
       +'<span class="mem-number" aria-hidden="true">'+String(i+1).padStart(2,"0")+"</span></div>"
       +'<div class="mem-body">'
-      +(ago?'<div class="mem-meta"><span class="chip good">✨ Tahun lalu hari ini</span></div>':"")
+      +'<div class="mem-meta"><span class="mem-album-chip">📁 '+esc(m.album||"Lainnya")+"</span>"
+      +(ago?' <span class="chip good">✨ Tahun lalu hari ini</span>':"")+"</div>"
       +"<h3>"+esc(m.title)+"</h3>"+(m.note?"<p>"+esc(m.note)+"</p>":"")
       +memSocialRowHTML(m.id)
-      +(isAdmin()?'<button type="button" class="btn danger mem-delete" data-del-mem="'+esc(m.id)+'">🗑️ Hapus kenangan</button>':"")
+      +(isAdmin()?'<div class="mem-card-actions"><button type="button" class="btn mem-edit" data-edit-mem="'+esc(m.id)+'">✏️ Ubah kenangan</button>'
+        +'<button type="button" class="btn danger mem-delete" data-del-mem="'+esc(m.id)+'">🗑️ Hapus kenangan</button></div>':"")
       +"</div></article>";
-  }).join(""):'<div class="mem-empty"><div class="mem-empty-ico" aria-hidden="true">📸</div><h3>Albumnya masih kosong</h3><p>'+(isAdmin()?"Tambahkan kenangan pertama lewat form di atas, biar album kelas mulai terisi.":"Admin akan menambahkan kenangan kelas di sini.")+"</p></div>";
+  }).join(""):(memories.length
+    ?'<div class="mem-empty"><div class="mem-empty-ico" aria-hidden="true">🔎</div><h3>Tidak ada kenangan yang cocok</h3><p>Coba ubah kata pencarian atau filternya.</p></div>'
+    :'<div class="mem-empty"><div class="mem-empty-ico" aria-hidden="true">📸</div><h3>Albumnya masih kosong</h3><p>'+(isAdmin()?"Tambahkan kenangan pertama lewat form di atas, biar album kelas mulai terisi.":"Admin akan menambahkan kenangan kelas di sini.")+"</p></div>");
   observeMemoryCards();
   renderHomeMemory();
   if(typeof syncMemLightbox==="function")syncMemLightbox();
@@ -4074,6 +4310,7 @@ function renderAdminHome(){
 function renderAll(){
   renderSchedule();renderAnnouncements();renderDashboard();renderMembers();renderAttendance();
   renderKas();renderRecap();renderRanking();renderAccounts();renderMemories();
+  if(typeof renderFiturBaru==="function")renderFiturBaru();
 }
 
 /* ============================================================
@@ -4288,6 +4525,7 @@ function reloadFromStorage(){
   if(!Array.isArray(transactions))transactions=[];
   schedule=normalizeSchedule(store.get(KEYS.schedule,{}));
   announcements=normalizeAnnouncements(store.get(KEYS.announcements,[]));
+  events=normalizeEvents(store.get(KEYS.events,[]));
   renderAll();
 }
 window.reloadFromStorage=reloadFromStorage;
@@ -4320,6 +4558,531 @@ if(session){
   }
 }
 </script>
+<script>
+"use strict";
+/* ===== Fitur tambahan: kalender, statistik, album/filter/edit Memori,
+   upload banyak foto, pengingat kas WhatsApp. ===== */
+const MEM_ALBUMS_DEFAULT=["Kunjungan","Lomba","Ulang Tahun","Lainnya"];
+let memFilter={q:"",album:"",type:"",sort:"baru"};
+let editingMemId=null,memQueue=[],memQueueBusy=false;
+
+/* ---------- kalender acara + ulang tahun ---------- */
+let editingEventId=null;
+function eventDateLabel(iso){
+  const d=new Date(iso+"T00:00:00");
+  return{day:d.getDate(),mon:d.toLocaleDateString("id-ID",{month:"short"})};
+}
+function daysUntil(iso){
+  const a=new Date(todayISO()+"T00:00:00"),b=new Date(iso+"T00:00:00");
+  return Math.round((b-a)/86400000);
+}
+function untilLabel(n){
+  if(n===0)return"Hari ini";
+  if(n===1)return"Besok";
+  if(n>1)return n+" hari lagi";
+  return Math.abs(n)+" hari lalu";
+}
+function upcomingEvents(){
+  return [...events].sort((a,b)=>a.date.localeCompare(b.date)||String(a.time).localeCompare(String(b.time)));
+}
+function nextBirthday(member){
+  if(!member||!/^\d{4}-\d{2}-\d{2}$/.test(String(member.birthday||"")))return null;
+  const today=todayISO(),md=member.birthday.slice(5);
+  let year=Number(today.slice(0,4)),iso=year+"-"+md;
+  if(iso<today){year++;iso=year+"-"+md;}
+  /* 29 Feb di tahun bukan kabisat -> 28 Feb */
+  const d=new Date(iso+"T00:00:00");
+  if(toISODate(d)!==iso)iso=year+"-02-28";
+  return{member,iso,days:daysUntil(iso),age:year-Number(member.birthday.slice(0,4))};
+}
+function upcomingBirthdays(){
+  return members.map(nextBirthday).filter(Boolean).sort((a,b)=>a.days-b.days||a.member.name.localeCompare(b.member.name,"id-ID"));
+}
+function renderKalender(){
+  const tools=$("#eventAdminTools");if(!tools)return;
+  tools.classList.toggle("hidden",!isAdmin());
+  const list=upcomingEvents(),today=todayISO();
+  const future=list.filter(e=>e.date>=today),past=list.filter(e=>e.date<today).reverse();
+  const shown=future.concat(past.slice(0,5));
+  $("#eventList").innerHTML=shown.length?shown.map(e=>{
+    const d=eventDateLabel(e.date),n=daysUntil(e.date);
+    return '<div class="list-item cal-item"><div class="cal-date" aria-hidden="true"><b>'+d.day+'</b><small>'+esc(d.mon)+'</small></div>'
+      +'<div class="grow"><div class="name">'+esc(e.title)+' <span class="chip'+(n===0?" good":n<0?"":" warn")+'">'+untilLabel(n)+'</span></div>'
+      +'<div class="sub">'+fmtDate(e.date)+(e.time?" · "+esc(e.time):"")+(e.place?" · 📍 "+esc(e.place):"")+'</div>'
+      +(e.note?'<div class="sub">'+esc(e.note)+'</div>':"")
+      +(isAdmin()?'<div class="cal-actions"><button type="button" class="btn small" data-edit-event="'+esc(e.id)+'">Ubah</button>'
+        +'<button type="button" class="btn small danger" data-delete-event="'+esc(e.id)+'">Hapus</button></div>':"")
+      +'</div></div>';
+  }).join(""):'<div class="empty">'+(isAdmin()?"Belum ada acara. Tambahkan acara pertama lewat formulir di atas.":"Belum ada acara kelas yang dijadwalkan.")+'</div>';
+  const bdays=upcomingBirthdays();
+  $("#birthdayList").innerHTML=bdays.length?bdays.slice(0,12).map(b=>{
+    const d=eventDateLabel(b.iso);
+    return '<div class="list-item cal-item birthday-row"><div class="cal-date" aria-hidden="true"><b>'+d.day+'</b><small>'+esc(d.mon)+'</small></div>'
+      +'<div class="grow"><div class="name">🎂 '+esc(b.member.name)+ownChip(b.member)
+      +' <span class="chip'+(b.days===0?" good":" warn")+'">'+untilLabel(b.days)+'</span></div>'
+      +'<div class="sub">'+fmtDate(b.iso)+(b.age>0&&b.age<80?" · ulang tahun ke-"+b.age:"")+'</div></div></div>';
+  }).join(""):'<div class="empty">'+(isAdmin()?"Tanggal lahir siswa belum diisi. Isi di menu Anggota supaya ulang tahunnya tampil di sini.":"Tanggal lahir siswa belum diisi admin.")+'</div>';
+}
+function resetEventForm(){
+  editingEventId=null;
+  $("#eventForm").reset();
+  $("#eventDate").value=todayISO();
+  $("#eventFormTitle").textContent="Tambah acara";
+  $("#eventSaveBtn").textContent="Simpan acara";
+  $("#eventCancelBtn").classList.add("hidden");
+  feedback($("#eventFeedback"),"");
+}
+function saveEventFromForm(){
+  if(!isAdmin())return;
+  const fb=$("#eventFeedback");
+  const title=$("#eventTitle").value.trim().replace(/\s+/g," ");
+  const date=$("#eventDate").value;
+  if(title.length<2){feedback(fb,"Isi judul acaranya dulu ya.","error");$("#eventTitle").focus();return;}
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){feedback(fb,"Pilih tanggal acaranya dulu.","error");$("#eventDate").focus();return;}
+  const data={title,date,time:$("#eventTime").value||"",
+    place:$("#eventPlace").value.trim(),note:$("#eventNote").value.trim()};
+  if(editingEventId){
+    const e=events.find(x=>x.id===editingEventId);
+    if(e)Object.assign(e,data);
+    toast("Acara diperbarui.");
+  }else{
+    events.push(Object.assign({id:uid(),createdAt:Date.now()},data));
+    toast("Acara disimpan.");
+  }
+  if(!saveEvents())feedback(fb,"Penyimpanan browser penuh.","error");
+  resetEventForm();renderKalender();renderHomeExtras();
+  feedback(fb,"Acara tersimpan.","ok");
+}
+$("#eventSaveBtn").addEventListener("click",saveEventFromForm);
+$("#eventForm").addEventListener("submit",e=>{e.preventDefault();saveEventFromForm();});
+$("#eventCancelBtn").addEventListener("click",resetEventForm);
+["eventTitle","eventDate"].forEach(id=>$("#"+id).addEventListener("input",()=>feedback($("#eventFeedback"),"")));
+$("#eventList").addEventListener("click",e=>{
+  if(!isAdmin())return;
+  const edit=e.target.closest("[data-edit-event]"),del=e.target.closest("[data-delete-event]");
+  if(edit){
+    const ev=events.find(x=>x.id===edit.dataset.editEvent);if(!ev)return;
+    editingEventId=ev.id;
+    $("#eventTitle").value=ev.title;$("#eventDate").value=ev.date;$("#eventTime").value=ev.time||"";
+    $("#eventPlace").value=ev.place||"";$("#eventNote").value=ev.note||"";
+    $("#eventFormTitle").textContent="Ubah acara: "+ev.title;
+    $("#eventSaveBtn").textContent="Simpan perubahan";
+    $("#eventCancelBtn").classList.remove("hidden");
+    $("#eventTitle").focus();
+    window.scrollTo({top:0,behavior:reducedMotion.matches?"auto":"smooth"});
+  }
+  if(del){
+    const ev=events.find(x=>x.id===del.dataset.deleteEvent);if(!ev)return;
+    if(!confirm('Hapus acara "'+ev.title+'"?'))return;
+    events=events.filter(x=>x.id!==ev.id);
+    if(editingEventId===ev.id)resetEventForm();
+    saveEvents();renderKalender();renderHomeExtras();toast("Acara dihapus.");
+  }
+});
+
+/* ---------- statistik kelas ---------- */
+function lastMonths(n){
+  const out=[],d=new Date();d.setDate(1);
+  for(let i=n-1;i>=0;i--){
+    const x=new Date(d.getFullYear(),d.getMonth()-i,1);
+    out.push(x.getFullYear()+"-"+pad2(x.getMonth()+1));
+  }
+  return out;
+}
+const monthShort=m=>new Date(m+"-01T00:00:00").toLocaleDateString("id-ID",{month:"short"});
+function monthAttendancePct(month){
+  let days=0,present=0,slots=0;
+  Object.keys(attendance).forEach(date=>{
+    if(!date.startsWith(month))return;
+    const wd=new Date(date+"T00:00:00").getDay();
+    if(wd<1||wd>5)return;
+    const rec=attendance[date]||{};
+    const marked=Object.values(rec).filter(v=>["H","I","S","A"].includes(v)).length;
+    if(!marked)return;
+    days++;slots+=marked;
+    present+=Object.values(rec).filter(v=>v==="H").length;
+  });
+  return{days,pct:slots?Math.round(present/slots*100):0};
+}
+function monthKasIn(month){
+  return transactions.filter(t=>t.type==="masuk"&&String(t.date).startsWith(month))
+    .reduce((s,t)=>s+(Number(t.amount)||0),0);
+}
+function chartHTML(rows,fmt,cls){
+  const max=Math.max(1,...rows.map(r=>r.value));
+  return '<div class="stat-chart"><div class="stat-bars">'
+    +rows.map(r=>'<div class="stat-col"><b>'+esc(fmt(r.value))+'</b>'
+      +'<div class="bar '+cls+'" style="height:'+Math.max(2,Math.round(r.value/max*104))+'px" role="img" aria-label="'+esc(r.label)+" "+esc(fmt(r.value))+'"></div></div>').join("")
+    +'</div><div class="stat-labels">'+rows.map(r=>'<span>'+esc(r.label)+'</span>').join("")+'</div></div>';
+}
+function renderStatistik(){
+  const box=$("#statSummary");if(!box)return;
+  const months=lastMonths(6);
+  const attRows=months.map(m=>({label:monthShort(m),value:monthAttendancePct(m).pct,days:monthAttendancePct(m).days}));
+  const kasRows=months.map(m=>({label:monthShort(m),value:monthKasIn(m)}));
+  const thisMonth=todayISO().slice(0,7);
+  const attNow=monthAttendancePct(thisMonth),kasNow=monthKasIn(thisMonth);
+  box.innerHTML=
+    statCard("Kehadiran bulan ini",attNow.days?attNow.pct+"%":"—",attNow.days?attNow.days+" hari tercatat":"absensi belum dicatat")
+    +statCard("Kas masuk bulan ini",rupiah(kasNow),monthShort(thisMonth))
+    +statCard("Total saldo kas",rupiah(totalBalance()),"semua transaksi")
+    +statCard("Anggota",members.length+" / "+CLASS_SIZE,"siswa terisi");
+  $("#statAttChart").innerHTML=attRows.some(r=>r.days)
+    ?chartHTML(attRows,v=>v+"%","")
+    :'<div class="empty">Belum ada absensi yang dicatat. Grafik kehadiran akan muncul setelah absensi diisi.</div>';
+  $("#statKasChart").innerHTML=kasRows.some(r=>r.value>0)
+    ?chartHTML(kasRows,v=>v>=1000?Math.round(v/1000)+"rb":String(v),"kas")
+    :'<div class="empty">Belum ada kas masuk yang dicatat. Grafik kas akan muncul setelah ada transaksi.</div>';
+}
+
+/* ---------- ringkasan Beranda: kalender + statistik ---------- */
+function renderHomeExtras(){
+  const box=$("#homeExtras");if(!box)return;
+  const today=todayISO();
+  const nextEvent=upcomingEvents().find(e=>e.date>=today);
+  const bdays=upcomingBirthdays();
+  const todayBday=bdays.filter(b=>b.days===0);
+  const nextBday=bdays[0];
+  let calLines="";
+  if(nextEvent)calLines+='<div class="home-extra-line"><span class="ico" aria-hidden="true">🗓️</span><div>'
+    +esc(nextEvent.title)+'<small>'+fmtShort(nextEvent.date)+(nextEvent.time?" · "+esc(nextEvent.time):"")
+    +" · "+untilLabel(daysUntil(nextEvent.date))+'</small></div></div>';
+  if(todayBday.length)calLines+='<div class="home-extra-line"><span class="ico" aria-hidden="true">🎂</span><div>'
+    +"Ulang tahun hari ini: "+esc(todayBday.map(b=>b.member.name).join(", "))+'<small>Jangan lupa ucapin ya!</small></div></div>';
+  else if(nextBday)calLines+='<div class="home-extra-line"><span class="ico" aria-hidden="true">🎂</span><div>'
+    +"Ulang tahun "+esc(nextBday.member.name)+'<small>'+fmtShort(nextBday.iso)+" · "+untilLabel(nextBday.days)+'</small></div></div>';
+  if(!calLines)calLines='<div class="home-extra-line"><span class="ico" aria-hidden="true">🗓️</span><div>Belum ada acara terdekat'
+    +'<small>'+(isAdmin()?"Tambahkan acara atau tanggal lahir siswa.":"Admin akan menambahkan acara kelas.")+'</small></div></div>';
+  const months=lastMonths(6);
+  const attRows=months.map(m=>monthAttendancePct(m).pct);
+  const kasRows=months.map(m=>monthKasIn(m));
+  const attMax=Math.max(1,...attRows),kasMax=Math.max(1,...kasRows);
+  const attNow=monthAttendancePct(today.slice(0,7));
+  box.innerHTML='<div class="home-extra-grid">'
+    +'<div class="card home-extra-card"><h3>🗓️ Kalender Terdekat</h3>'+calLines
+    +'<button type="button" class="btn" data-open-page="kalender">Lihat kalender</button></div>'
+    +'<div class="card home-extra-card"><h3>📊 Statistik Kelas</h3>'
+    +'<div class="home-extra-line"><span class="ico" aria-hidden="true">✅</span><div>Kehadiran bulan ini '
+    +(attNow.days?attNow.pct+"%":"belum tercatat")+'<small>Kas masuk bulan ini '+rupiah(monthKasIn(today.slice(0,7)))+'</small></div></div>'
+    +'<div class="mini-bars" aria-hidden="true">'
+    +attRows.map(v=>'<i style="height:'+Math.max(4,Math.round(v/attMax*62))+'px"></i>').join("")
+    +kasRows.map(v=>'<i class="kas" style="height:'+Math.max(4,Math.round(v/kasMax*62))+'px"></i>').join("")
+    +'</div><button type="button" class="btn" data-open-page="statistik">Lihat statistik</button></div>'
+    +'</div>';
+}
+
+/* ---------- pengingat kas WhatsApp (Admin) ---------- */
+function kasReminderMessage(row,week){
+  const kurang=Math.max(0,DUES-row.paid);
+  return "Halo "+row.member.name+", pengingat uang kas Kencana 10,2 minggu ini ("
+    +fmtShort(week.start)+" — "+fmtShort(week.end)+"). "
+    +(row.paid>0
+      ?"Kamu sudah bayar "+rupiah(row.paid)+", kurangnya "+rupiah(kurang)+"."
+      :"Kamu belum bayar kas minggu ini sebesar "+rupiah(DUES)+".")
+    +" Boleh dicicil kok. Terima kasih ya!";
+}
+function waNumber(raw){
+  let n=String(raw||"").replace(/[^\d]/g,"");
+  if(n.startsWith("0"))n="62"+n.slice(1);
+  return n.length>=10&&n.length<=15?n:"";
+}
+function renderKasReminder(){
+  const box=$("#kasReminderList");if(!box)return;
+  if(!isAdmin()){box.innerHTML="";return;}
+  const week=weekInfo();
+  const rows=week.rows.filter(r=>r.paid<DUES);
+  const groupBtn=$("#kasReminderGroupBtn");
+  if(groupBtn)groupBtn.disabled=!rows.length;
+  box.innerHTML=rows.length?rows.map(r=>{
+    const num=waNumber(r.member.wa);
+    const msg=kasReminderMessage(r,week);
+    return '<div class="list-item kas-reminder-item">'+avatarHTML(r.member)
+      +'<div class="grow"><div class="name">'+esc(r.member.name)+'</div>'
+      +'<div class="sub">'+(r.paid>0?"Sudah "+rupiah(r.paid)+" · kurang "+rupiah(DUES-r.paid):"Belum bayar "+rupiah(DUES))
+      +(num?"":" · nomor WA belum diisi di Anggota")+'</div>'
+      +'<div class="kas-reminder-actions">'
+      +(num?'<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/'+num+'?text='+encodeURIComponent(msg)+'">💬 Kirim WhatsApp</a>':"")
+      +'<button type="button" class="btn" data-copy-reminder="'+esc(r.member.id)+'">Salin pesan</button>'
+      +'</div></div></div>';
+  }).join(""):'<div class="empty">Semua siswa sudah lunas kas minggu ini. 🎉</div>';
+}
+function copyText(text,okMsg){
+  const done=()=>toast(okMsg||"Pesan disalin.");
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text,done));
+  }else fallbackCopy(text,done);
+}
+function fallbackCopy(text,done){
+  const ta=document.createElement("textarea");
+  ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand("copy");done();}
+  catch(e){toast("Tidak bisa menyalin otomatis. Salin manual ya.");}
+  ta.remove();
+}
+$("#kasReminderList").addEventListener("click",e=>{
+  const b=e.target.closest("[data-copy-reminder]");if(!b||!isAdmin())return;
+  const week=weekInfo(),row=week.rows.find(r=>r.member.id===b.dataset.copyReminder);
+  if(row)copyText(kasReminderMessage(row,week),"Pesan pengingat disalin.");
+});
+$("#kasReminderGroupBtn").addEventListener("click",()=>{
+  if(!isAdmin())return;
+  const week=weekInfo(),rows=week.rows.filter(r=>r.paid<DUES);
+  if(!rows.length){toast("Semua sudah lunas minggu ini.");return;}
+  const lines=["Halo teman-teman Kencana 10,2, pengingat uang kas minggu ini ("
+    +fmtShort(week.start)+" — "+fmtShort(week.end)+", "+rupiah(DUES)+" per siswa, boleh dicicil):",""];
+  rows.forEach(r=>lines.push("- "+r.member.name+": "
+    +(r.paid>0?"sudah "+rupiah(r.paid)+", kurang "+rupiah(DUES-r.paid):"belum bayar")));
+  lines.push("","Terima kasih ya!");
+  copyText(lines.join("\n"),"Pesan grup disalin. Tempel di grup WhatsApp kelas.");
+});
+
+/* ---------- Memori: album, pencarian, filter ---------- */
+function memAlbums(){
+  const set=new Set(MEM_ALBUMS_DEFAULT);
+  memories.forEach(m=>{if(m.album)set.add(m.album);});
+  return[...set];
+}
+function memFilteredList(){
+  const q=memFilter.q.trim().toLocaleLowerCase("id-ID");
+  let list=memories.filter(m=>{
+    if(memFilter.album&&String(m.album||"Lainnya")!==memFilter.album)return false;
+    if(memFilter.type==="foto"&&m.video)return false;
+    if(memFilter.type==="video"&&!m.video)return false;
+    if(q&&!(String(m.title)+" "+String(m.note||"")+" "+String(m.album||"")).toLocaleLowerCase("id-ID").includes(q))return false;
+    return true;
+  });
+  list.sort((a,b)=>memFilter.sort==="lama"
+    ?String(a.date).localeCompare(String(b.date))
+    :String(b.date).localeCompare(String(a.date)));
+  return list;
+}
+function renderMemTools(){
+  const sel=$("#memFilterAlbum");if(!sel)return;
+  const cur=memFilter.album;
+  sel.innerHTML='<option value="">Semua album</option>'
+    +memAlbums().map(a=>'<option value="'+esc(a)+'"'+(a===cur?" selected":"")+'>📁 '+esc(a)+'</option>').join("");
+  const albumSel=$("#memAlbum");
+  if(albumSel){
+    const curA=albumSel.value;
+    albumSel.innerHTML=memAlbums().map(a=>'<option value="'+esc(a)+'">'+esc(a)+'</option>').join("")
+      +'<option value="__baru">＋ Album baru…</option>';
+    if([...albumSel.options].some(o=>o.value===curA))albumSel.value=curA;
+    $("#memAlbumNewWrap").classList.toggle("hidden",albumSel.value!=="__baru");
+  }
+}
+function chosenMemAlbum(){
+  const sel=$("#memAlbum");
+  if(sel&&sel.value==="__baru"){
+    const name=$("#memAlbumNew").value.trim().replace(/\s+/g," ").slice(0,40);
+    return name||"Lainnya";
+  }
+  return sel?sel.value:"Lainnya";
+}
+$("#memSearch").addEventListener("input",e=>{memFilter.q=e.target.value;renderMemories();});
+$("#memFilterAlbum").addEventListener("change",e=>{memFilter.album=e.target.value;renderMemories();});
+$("#memFilterType").addEventListener("change",e=>{memFilter.type=e.target.value;renderMemories();});
+$("#memSort").addEventListener("change",e=>{memFilter.sort=e.target.value;renderMemories();});
+$("#memAlbum").addEventListener("change",()=>{
+  $("#memAlbumNewWrap").classList.toggle("hidden",$("#memAlbum").value!=="__baru");
+  if($("#memAlbum").value==="__baru")$("#memAlbumNew").focus();
+});
+
+/* ---------- Memori: edit kenangan + upload banyak foto ---------- */
+function setMemFormMode(){
+  $("#memFormTitle").textContent=editingMemId?"Ubah kenangan":"Tambah kenangan";
+  $("#memSaveBtn").textContent=editingMemId?"Simpan perubahan":"Simpan kenangan";
+  $("#memCancelEditBtn").classList.toggle("hidden",!editingMemId);
+}
+function resetMemFormAll(){
+  editingMemId=null;memQueue=[];
+  $("#memTitle").value="";$("#memNote").value="";$("#memDate").value="";
+  $("#memPhoto").value="";$("#memAlbumNew").value="";
+  renderMemQueue();resetMemFilePreview();setMemFormMode();renderMemTools();
+}
+$("#memCancelEditBtn").addEventListener("click",()=>{
+  resetMemFormAll();feedback($("#memFeedback"),"Edit dibatalkan.","ok");
+});
+$("#memoryList").addEventListener("click",e=>{
+  const b=e.target.closest("[data-edit-mem]");if(!b||!isAdmin())return;
+  const m=memories.find(x=>x.id===b.dataset.editMem);if(!m)return;
+  editingMemId=m.id;memQueue=[];renderMemQueue();resetMemFilePreview();
+  $("#memPhoto").value="";
+  $("#memTitle").value=m.title;$("#memDate").value=m.date||"";$("#memNote").value=m.note||"";
+  renderMemTools();
+  const album=m.album||"Lainnya";
+  if([...$("#memAlbum").options].some(o=>o.value===album))$("#memAlbum").value=album;
+  $("#memAlbumNewWrap").classList.add("hidden");
+  setMemFormMode();
+  feedback($("#memFeedback"),"Mengubah kenangan. Hati dan komentar tetap aman. Pilih file baru hanya kalau mau mengganti foto/video.","ok");
+  $("#memoryAdminTools").scrollIntoView({behavior:reducedMotion.matches?"auto":"smooth",block:"start"});
+  $("#memTitle").focus();
+});
+function renderMemQueue(){
+  const box=$("#memMultiGrid");if(!box)return;
+  box.innerHTML=memQueue.map((q,i)=>'<div class="mem-multi-item">'
+    +'<img alt="Pratinjau foto '+(i+1)+'" src="'+q.data+'">'
+    +'<input type="text" maxlength="60" data-queue-title="'+i+'" value="'+esc(q.title)+'" aria-label="Judul foto '+(i+1)+'">'
+    +'<button type="button" class="btn small danger" data-queue-remove="'+i+'">Hapus foto ini</button></div>').join("");
+  box.classList.toggle("hidden",!memQueue.length);
+  if(memQueue.length)$("#memFileInfo").textContent="📸 "+memQueue.length+" foto siap disimpan. Judul tiap foto bisa diubah.";
+}
+$("#memMultiGrid").addEventListener("click",e=>{
+  const b=e.target.closest("[data-queue-remove]");if(!b)return;
+  memQueue.splice(Number(b.dataset.queueRemove),1);renderMemQueue();
+});
+$("#memMultiGrid").addEventListener("input",e=>{
+  const inp=e.target.closest("[data-queue-title]");if(!inp)return;
+  const q=memQueue[Number(inp.dataset.queueTitle)];if(q)q.title=inp.value;
+});
+function shrinkPhotoFile(file){
+  return new Promise((resolve,reject)=>{
+    const img=new Image(),url=URL.createObjectURL(file);
+    img.onload=()=>{
+      try{
+        const sc=Math.min(1,600/Math.max(img.width,img.height)),c=document.createElement("canvas");
+        c.width=Math.max(1,Math.round(img.width*sc));c.height=Math.max(1,Math.round(img.height*sc));
+        c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+        URL.revokeObjectURL(url);resolve(c.toDataURL("image/jpeg",0.68));
+      }catch(err){URL.revokeObjectURL(url);reject(err);}
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("foto"));};
+    img.src=url;
+  });
+}
+const MEM_MULTI_MAX=10;
+$("#memPhoto").addEventListener("change",e=>{
+  const files=[...(e.target.files||[])];
+  if(files.length<2)return; /* satu file ditangani handler lama */
+  const fb=$("#memFeedback");
+  if(files.some(f=>f.type.startsWith("video/"))){
+    feedback(fb,"Video hanya bisa satu per kenangan. Pilih satu video saja, atau pilih beberapa foto.","error");
+    e.target.value="";return;
+  }
+  const photos=files.filter(f=>f.type.startsWith("image/"));
+  if(photos.length!==files.length){
+    feedback(fb,"Sebagian file bukan foto, jadi tidak dimasukkan.","error");
+  }
+  if(photos.length>MEM_MULTI_MAX){
+    feedback(fb,"Maksimal "+MEM_MULTI_MAX+" foto sekali upload supaya database tidak berat. Yang diambil "+MEM_MULTI_MAX+" pertama.","error");
+  }
+  const base=$("#memTitle").value.trim()||"Kenangan kelas";
+  memQueueBusy=true;
+  Promise.all(photos.slice(0,MEM_MULTI_MAX).map((f,i)=>
+    shrinkPhotoFile(f).then(data=>({data,title:base+" "+(i+1)})).catch(()=>null)
+  )).then(items=>{
+    memQueueBusy=false;
+    memQueue=items.filter(Boolean);
+    renderMemQueue();
+    if(memQueue.length)toast(memQueue.length+" foto siap disimpan.");
+    else feedback(fb,"Foto-foto itu tidak bisa dibaca.","error");
+  });
+});
+function memRecord(m){
+  return{title:m.title,note:m.note,date:m.date,photo:m.photo,video:!!m.video,
+    durasi:m.durasi||0,album:m.album||"Lainnya"};
+}
+function saveMemRecord(m){
+  if(!memRemote()){
+    const i=memories.findIndex(x=>x.id===m.id);
+    const old=i>=0?memories[i]:null;
+    if(i>=0)memories[i]=m;else memories.push(m);
+    if(!store.set(KEYS.memories,memories)){
+      if(old)memories[i]=old;else memories.pop();
+      return Promise.reject(new Error("penuh"));
+    }
+    return Promise.resolve();
+  }
+  const put=()=>window.kbApi("memori/"+m.id,"PUT",memRecord(m));
+  if(m.video&&m.videoData){
+    return window.kbApi("memori_video/"+m.id,"PUT",{v:m.videoData,t:Date.now()}).then(put);
+  }
+  return put().then(()=>{
+    if(!m.video)return window.kbApi("memori_video/"+m.id,"DELETE").catch(()=>{});
+  });
+}
+let memBatchSaving=false;
+$("#memSaveBtn").addEventListener("click",e=>{
+  if(!isAdmin())return;
+  const multi=memQueue.length>0;
+  e.stopImmediatePropagation();e.preventDefault();
+  if(memBatchSaving)return;
+  const fb=$("#memFeedback");
+  const title=$("#memTitle").value.trim();
+  const date=$("#memDate").value||todayISO();
+  const note=$("#memNote").value.trim();
+  const album=chosenMemAlbum();
+  if(memQueueBusy){feedback(fb,"Tunggu foto-fotonya selesai dibaca dulu.","error");return;}
+  if(memVideoPending){feedback(fb,"Tunggu videonya selesai dibaca dulu.","error");return;}
+  const progress=$("#memProgressWrap"),bar=$("#memProgressBar");
+  const setProgress=(done,total)=>{
+    progress.classList.toggle("hidden",!total);
+    bar.style.width=total?Math.round(done/total*100)+"%":"0%";
+  };
+  memBatchSaving=true;
+  const btn=$("#memSaveBtn");btn.disabled=true;
+  const finish=()=>{memBatchSaving=false;btn.disabled=false;setMemFormMode();setProgress(0,0);};
+  if(editingMemId){
+    const m=memories.find(x=>x.id===editingMemId);
+    if(!m){finish();feedback(fb,"Kenangan itu sudah tidak ada.","error");return;}
+    if(!title){finish();feedback(fb,"Isi judul kenangannya dulu.","error");$("#memTitle").focus();return;}
+    const updated=Object.assign({},m,{title,date,note,album});
+    if(memQueue.length===1){updated.photo=memQueue[0].data;updated.video=false;updated.durasi=0;updated.videoData="";}
+    else if(memVideoData){updated.photo=memPhotoData||updated.photo;updated.video=true;updated.durasi=memVideoDur;updated.videoData=memVideoData;}
+    else if(memPhotoData){updated.photo=memPhotoData;updated.video=false;updated.durasi=0;updated.videoData="";}
+    btn.textContent="Menyimpan…";
+    saveMemRecord(updated).then(()=>{
+      const i=memories.findIndex(x=>x.id===updated.id);
+      if(i>=0)memories[i]=updated;
+      finish();resetMemFormAll();renderMemories();
+      feedback(fb,"Kenangan diperbarui. Hati dan komentar tetap aman.","ok");
+    }).catch(()=>{finish();feedback(fb,"Belum tersimpan. Cek koneksi dan Aturan database.","error");});
+    return;
+  }
+  if(!multi){
+    if(!title){finish();feedback(fb,"Isi judul kenangannya dulu.","error");$("#memTitle").focus();return;}
+    if(memories.length>=40){finish();feedback(fb,"Maksimal 40 kenangan. Hapus yang lama dulu.","error");return;}
+    const m={id:uid(),title,date,note,album,photo:memPhotoData||"",
+      video:!!memVideoData,durasi:memVideoDur,videoData:memVideoData||""};
+    btn.textContent="Menyimpan…";
+    saveMemRecord(m).then(()=>{
+      if(memRemote()&&!memories.some(x=>x.id===m.id))memories.push(m);
+      finish();resetMemFormAll();renderMemories();
+      feedback(fb,"Kenangan disimpan di album "+album+".","ok");
+    }).catch(()=>{finish();feedback(fb,"Belum tersimpan. Cek koneksi dan Aturan database.","error");});
+    return;
+  }
+  /* upload banyak foto */
+  if(memories.length+memQueue.length>40){
+    finish();
+    feedback(fb,"Album maksimal 40 kenangan. Sekarang ada "+memories.length+", jadi hanya bisa tambah "+Math.max(0,40-memories.length)+" lagi.","error");
+    return;
+  }
+  const items=memQueue.map(q=>({id:uid(),title:(q.title||title||"Kenangan kelas").trim().slice(0,60)||"Kenangan kelas",
+    date,note,album,photo:q.data,video:false,durasi:0,videoData:""}));
+  let doneCount=0;const failed=[];
+  setProgress(0,items.length);
+  btn.textContent="Menyimpan 0 dari "+items.length+"…";
+  items.reduce((chain,m)=>chain.then(()=>
+    saveMemRecord(m).then(()=>{
+      if(memRemote()&&!memories.some(x=>x.id===m.id))memories.push(m);
+      doneCount++;
+    }).catch(()=>{failed.push(m.title);doneCount++;})
+    .then(()=>{setProgress(doneCount,items.length);
+      btn.textContent="Menyimpan "+doneCount+" dari "+items.length+"…";})
+  ),Promise.resolve()).then(()=>{
+    finish();resetMemFormAll();renderMemories();
+    if(failed.length)feedback(fb,(items.length-failed.length)+" foto tersimpan, "+failed.length+" gagal: "+failed.join(", ")+". Cek koneksi lalu coba lagi.","error");
+    else feedback(fb,items.length+" foto kenangan tersimpan di album "+album+".","ok");
+  });
+},true);
+/* ---------- render gabungan fitur baru ---------- */
+function renderFiturBaru(){
+  if(!$("#eventDate").value)$("#eventDate").value=todayISO();
+  renderKalender();renderStatistik();renderHomeExtras();renderKasReminder();renderMemTools();
+}
+renderFiturBaru();
+</script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 <script>
@@ -4339,7 +5102,7 @@ var FB_CONFIG = {
 };
 var DB = "https://kencana-7b568-default-rtdb.asia-southeast1.firebasedatabase.app";
 var DATA_KEYS = ["kencana_biru_anggota","kencana_biru_absensi","kencana_biru_transaksi",
-  "kencana_biru_jadwal","kencana_biru_pemberitahuan"];
+  "kencana_biru_jadwal","kencana_biru_pemberitahuan","kencana_biru_kalender"];
 var auth=null, me={role:"",utama:false,status:"",memberId:""}, started=false, canWrite=false, firstDone=false, pendingTimer=0;
 var timers={}, busy={}, dirty={}, seeded={}, lastWrite={}, pollId=0, tick=0, rt=0, clicked=false;
 function say(m){ try{ window.toast(m); }catch(e){} }

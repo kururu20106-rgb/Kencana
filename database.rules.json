@@ -12,7 +12,25 @@
     },
     "kencana_biru": {
       ".read": "auth != null && ((auth.token.email_verified == true && auth.token.email == 'kururu20106@gmail.com') || (root.child('akun_biru/' + auth.uid).exists() && (!root.child('akun_biru/' + auth.uid + '/status').exists() || root.child('akun_biru/' + auth.uid + '/status').val() === 'disetujui')))",
-      ".write": "auth != null && ((auth.token.email_verified == true && auth.token.email == 'kururu20106@gmail.com') || (root.child('akun_biru/' + auth.uid + '/peran').val() === 'Admin' && (!root.child('akun_biru/' + auth.uid + '/status').exists() || root.child('akun_biru/' + auth.uid + '/status').val() === 'disetujui')))"
+      ".write": "auth != null && ((auth.token.email_verified == true && auth.token.email == 'kururu20106@gmail.com') || (root.child('akun_biru/' + auth.uid + '/peran').val() === 'Admin' && (!root.child('akun_biru/' + auth.uid + '/status').exists() || root.child('akun_biru/' + auth.uid + '/status').val() === 'disetujui')))",
+      "kencana_biru_anggota": {
+        ".validate": "newData.hasChildren(['v', 't']) && newData.child('v').isString() && newData.child('t').isNumber()"
+      },
+      "kencana_biru_absensi": {
+        ".validate": "newData.hasChildren(['v', 't']) && newData.child('v').isString() && newData.child('t').isNumber()"
+      },
+      "kencana_biru_transaksi": {
+        ".validate": "newData.hasChildren(['v', 't']) && newData.child('v').isString() && newData.child('t').isNumber()"
+      },
+      "kencana_biru_jadwal": {
+        ".validate": "newData.hasChildren(['v', 't']) && newData.child('v').isString() && newData.child('t').isNumber()"
+      },
+      "kencana_biru_pemberitahuan": {
+        ".validate": "newData.hasChildren(['v', 't']) && newData.child('v').isString() && newData.child('t').isNumber()"
+      },
+      "kencana_biru_kalender": {
+        ".validate": "newData.hasChildren(['v', 't']) && newData.child('v').isString() && newData.child('t').isNumber()"
+      }
     },
     "sosial_memori": {
       ".read": "auth != null && ((auth.token.email_verified == true && auth.token.email == 'kururu20106@gmail.com') || (root.child('akun_biru/' + auth.uid).exists() && (!root.child('akun_biru/' + auth.uid + '/status').exists() || root.child('akun_biru/' + auth.uid + '/status').val() === 'disetujui')))",

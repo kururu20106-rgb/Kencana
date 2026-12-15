@@ -25,3 +25,11 @@ File website ini memakai **Realtime Database** (bukan Firestore), jadi file atur
 - Rules baru: akun disetujui boleh membaca reaksi/komentar; hanya boleh menulis/menghapus hati dan komentar miliknya sendiri; admin utama boleh menghapus komentar siapa pun dan membersihkan reaksi/komentar saat kenangan dihapus; akun menunggu/ditolak tidak bisa membaca atau menulis.
 - **Wajib Publish rules baru lagi** di Firebase Console → Realtime Database → Rules, sama seperti langkah di atas, supaya hati/komentar bisa tersimpan bersama.
 - Video pendek di Memori Kelas: maksimal 30 detik dan 6 MB. File video disimpan terpisah (`memori_video`) dan baru diunduh saat diputar, jadi daftar kenangan tetap ringan.
+
+## Fitur baru: kalender, statistik, album Memori, pengingat kas
+- **Kalender Kelas**: Admin menambah/mengubah/menghapus acara (judul, tanggal, jam, tempat, keterangan). Ulang tahun tampil dari tanggal lahir yang diisi Admin di menu Anggota. Acara dan ulang tahun terdekat tampil ringkas di Beranda. Siswa hanya melihat.
+- **Statistik Kelas**: grafik kehadiran dan kas masuk per bulan (6 bulan terakhir) dari data absensi dan kas. Akun yang disetujui bisa melihat.
+- **Memori Kelas**: kenangan punya album (Kunjungan, Lomba, Ulang Tahun, Lainnya, atau album baru buatan Admin), bisa dicari, difilter album dan foto/video, diurutkan terbaru/terlama. Admin bisa mengubah kenangan tanpa menghapus hati/komentar, dan upload banyak foto sekaligus (maksimal 10 foto; video tetap satu per kenangan, maksimal 30 detik dan 6 MB).
+- **Pengingat kas WhatsApp**: di halaman Uang Kas, Admin melihat yang belum/kurang bayar minggu ini, bisa kirim WhatsApp per siswa (nomor diisi Admin di menu Anggota) atau salin pesan untuk grup.
+- Semua data fitur ini memakai jalur data kelas yang sama (`kencana_biru`, kalender di `kencana_biru_kalender`): hanya akun disetujui yang bisa membaca, hanya Admin disetujui/admin utama yang bisa menulis. Reaksi/komentar tetap di jalur `sosial_memori` yang aman.
+- **Cukup Publish `database.rules.json` terbaru ini sekali** di Firebase Console → Realtime Database → Rules. Publish yang sama ini sekaligus mengaktifkan persetujuan akun, hati/komentar, dan semua fitur baru di atas. Tidak ada jadwal piket.

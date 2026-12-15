@@ -33,3 +33,11 @@ File website ini memakai **Realtime Database** (bukan Firestore), jadi file atur
 - **Pengingat kas WhatsApp**: di halaman Uang Kas, Admin melihat yang belum/kurang bayar minggu ini, bisa kirim WhatsApp per siswa (nomor diisi Admin di menu Anggota) atau salin pesan untuk grup.
 - Semua data fitur ini memakai jalur data kelas yang sama (`kencana_biru`, kalender di `kencana_biru_kalender`): hanya akun disetujui yang bisa membaca, hanya Admin disetujui/admin utama yang bisa menulis. Reaksi/komentar tetap di jalur `sosial_memori` yang aman.
 - **Cukup Publish `database.rules.json` terbaru ini sekali** di Firebase Console → Realtime Database → Rules. Publish yang sama ini sekaligus mengaktifkan persetujuan akun, hati/komentar, dan semua fitur baru di atas. Tidak ada jadwal piket.
+
+## Notifikasi suara pemberitahuan (MP3 + suara AI)
+- Saat Admin membuat pemberitahuan baru, siswa yang sudah disetujui dan sedang membuka website mendengar bunyi MP3, lalu suara AI bahasa Indonesia membacakan judul dan isinya. Kartu notifikasi melayang tampil dengan tombol Lihat dan Tutup, plus penanda Baru di tab Info.
+- Di **Pengaturan → Notifikasi Suara Pemberitahuan** tiap perangkat bisa memilih Aktif/Nonaktif, Bunyi saja atau Bunyi + suara AI, dan Tes suara. Browser baru mengizinkan suara setelah layar diketuk sekali; ada tombol Aktifkan suara bila belum.
+- MP3 lonceng bawaan tertanam di file website. Admin utama bisa mengunggah MP3 sendiri di Pengaturan (maksimal 512 KB dan 10 detik) atau kembali ke MP3 bawaan; MP3 pilihan tersimpan bersama di `kencana_biru/notif_mp3`, jadi semua siswa mendengar bunyi yang sama.
+- Pemberitahuan lama tidak dibacakan ulang saat login/refresh, hanya ditandai Baru. Admin tidak dibacakan pemberitahuan buatannya sendiri. Akun menunggu/ditolak tidak menerima isi pemberitahuan.
+- Notifikasi saat tab di latar belakang memakai izin Notification browser. Push saat aplikasi tertutup total belum ada karena itu butuh Firebase Cloud Messaging/server tambahan.
+- Fitur ini memakai jalur data kelas yang sudah aman, jadi **tidak perlu Publish rules lagi**.

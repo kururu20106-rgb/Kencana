@@ -1363,6 +1363,53 @@ main.wrap{padding-bottom:calc(var(--nav-h) + 46px)}
   .page.active,.feedback.show{animation:none}
   .btn{transition:none}
 }
+
+/* ===== Notifikasi suara pemberitahuan (MP3 + suara AI) ===== */
+.stu-tab{position:relative}
+.notif-badge{position:absolute;top:2px;right:calc(50% - 24px);min-width:20px;height:20px;padding:0 5px;
+  border-radius:999px;background:var(--bad);color:#fff;font-size:11px;font-weight:950;
+  display:grid;place-items:center;box-shadow:0 3px 8px rgba(0,0,0,.25);pointer-events:none}
+.notif-badge.hidden{display:none!important}
+.chip.new-chip{background:var(--bad);color:#fff}
+.notif-card{position:fixed;left:50%;bottom:calc(var(--nav-h) + 14px);transform:translate(-50%,24px);
+  z-index:150;width:min(92vw,480px);padding:16px 16px 14px;border-radius:26px;
+  background:linear-gradient(155deg,var(--surface2),var(--surface));border:1.5px solid var(--line);
+  box-shadow:14px 18px 36px color-mix(in srgb,var(--blue) 30%,transparent),inset 0 1.5px 0 var(--glass-line);
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,transform .3s cubic-bezier(.22,1,.36,1),visibility .3s}
+.notif-card.show{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
+.notif-card-head{display:flex;align-items:center;gap:10px}
+.notif-bell{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:21px;
+  background:linear-gradient(145deg,var(--sky),var(--blue));box-shadow:var(--shadow-sm)}
+.notif-card.show .notif-bell{animation:notifRing .7s ease}
+@keyframes notifRing{0%,100%{transform:rotate(0)}20%{transform:rotate(16deg)}45%{transform:rotate(-13deg)}70%{transform:rotate(8deg)}}
+.notif-card-title{font-weight:950;font-size:16.5px;line-height:1.25;overflow-wrap:anywhere}
+.notif-card-body{margin-top:8px;color:var(--muted);font-weight:700;line-height:1.5;overflow-wrap:anywhere;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.notif-card-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+.notif-card-actions .btn{min-height:54px}
+.notif-settings{margin-top:16px}
+.notif-settings .btn{min-height:54px}
+.notif-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:7px;border-radius:22px;
+  background:var(--surface);box-shadow:var(--inset)}
+.notif-seg button{min-height:52px;border:none;border-radius:16px;background:transparent;font-weight:950;
+  color:var(--muted);padding:6px 8px;transition:transform .16s ease,background .2s ease,color .2s ease}
+.notif-seg button.on{color:#fff;background:linear-gradient(145deg,var(--sky),var(--blue));
+  box-shadow:5px 7px 16px color-mix(in srgb,var(--blue) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.55)}
+html[data-theme="dark"] .notif-seg button.on{color:#0c1420}
+.notif-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.notif-switch{flex:none;width:68px;height:40px;border:none;border-radius:999px;position:relative;
+  background:var(--surface);box-shadow:var(--inset);transition:background .2s ease}
+.notif-switch::after{content:"";position:absolute;top:4px;left:4px;width:32px;height:32px;border-radius:50%;
+  background:var(--surface2);box-shadow:var(--shadow-sm);transition:transform .2s cubic-bezier(.22,1,.36,1)}
+.notif-switch.on{background:linear-gradient(145deg,var(--sky),var(--blue))}
+.notif-switch.on::after{transform:translateX(28px)}
+.notif-status{font-size:13.5px;font-weight:800;color:var(--muted);line-height:1.5}
+.notif-admin-mp3{border-top:2px dashed var(--line);padding-top:14px;display:grid;gap:11px}
+@media(prefers-reduced-motion:reduce){
+  .notif-card{transition:none}
+  .notif-card.show .notif-bell{animation:none}
+}
+
 </style>
 </head>
 <body>
@@ -1755,6 +1802,36 @@ main.wrap{padding-bottom:calc(var(--nav-h) + 46px)}
         </div>
         <button type="button" class="btn danger" id="logoutBtn">Keluar akun</button>
       </div>
+      <div class="card grid notif-settings" id="notifSettingsCard">
+        <h3>🔔 Notifikasi Suara Pemberitahuan</h3>
+        <div class="notif-toggle-row">
+          <div><div class="name" style="font-weight:950">Suara notifikasi</div>
+          <div class="sub muted" style="font-size:13px;font-weight:700">Bunyi MP3 saat ada pemberitahuan baru dari admin.</div></div>
+          <button type="button" class="notif-switch on" id="notifToggle" role="switch" aria-checked="true" aria-label="Suara notifikasi aktif atau nonaktif"></button>
+        </div>
+        <div class="notif-seg" role="group" aria-label="Mode suara notifikasi">
+          <button type="button" id="notifModeBell">🔔 Bunyi saja</button>
+          <button type="button" id="notifModeVoice" class="on">🗣️ Bunyi + suara AI</button>
+        </div>
+        <div class="row" style="flex-wrap:wrap">
+          <button type="button" class="btn primary" id="notifTestBtn">▶ Tes suara</button>
+          <button type="button" class="btn hidden" id="notifUnlockBtn">Aktifkan suara</button>
+        </div>
+        <button type="button" class="btn" id="notifPermBtn">Izinkan notifikasi saat tab di latar belakang</button>
+        <p class="notif-status" id="notifStatus">Memeriksa suara…</p>
+        <div class="notif-admin-mp3 hidden" id="notifAdminMp3">
+          <h3>🎵 MP3 Notifikasi Kelas</h3>
+          <p class="notif-status" id="notifMp3Info">Sekarang memakai MP3 lonceng bawaan.</p>
+          <div class="field"><label for="notifMp3File">Unggah MP3 sendiri (maks 512 KB, maks 10 detik)</label>
+            <input id="notifMp3File" type="file" accept="audio/mpeg,audio/mp3,.mp3"></div>
+          <div class="feedback" id="notifMp3Feedback" role="alert"></div>
+          <div class="row" style="flex-wrap:wrap">
+            <button type="button" class="btn primary" id="notifMp3SaveBtn">Simpan MP3 untuk semua siswa</button>
+            <button type="button" class="btn" id="notifMp3ResetBtn">Kembali ke MP3 bawaan</button>
+          </div>
+        </div>
+      </div>
+
       <div id="accountTools">
         <div id="roleTools">
           <div class="section-head"><h2 class="split-title">Persetujuan Akun Baru</h2>
@@ -1796,7 +1873,7 @@ main.wrap{padding-bottom:calc(var(--nav-h) + 46px)}
       <button type="button" class="stu-tab" data-stu-tab="jadwal"><i aria-hidden="true">📚</i>Jadwal</button>
       <button type="button" class="stu-tab" data-stu-tab="absensi"><i aria-hidden="true">✅</i>Absen</button>
       <button type="button" class="stu-tab" data-stu-tab="kas"><i aria-hidden="true">💰</i>Kas</button>
-      <button type="button" class="stu-tab" data-stu-tab="pemberitahuan"><i aria-hidden="true">📣</i>Info</button>
+      <button type="button" class="stu-tab" data-stu-tab="pemberitahuan"><i aria-hidden="true">📣</i>Info<span class="notif-badge hidden" id="notifBadge" aria-label="Pemberitahuan baru">0</span></button>
       <button type="button" class="nav-side" id="navCurrentBtn">Beranda</button>
       <button type="button" class="orbit-open-btn" id="orbitOpenBtn" aria-haspopup="dialog" aria-expanded="false" aria-label="Buka menu gelembung orbit">
         <span class="dots-icon" aria-hidden="true">•••</span><span>Menu</span>
@@ -1873,6 +1950,22 @@ main.wrap{padding-bottom:calc(var(--nav-h) + 46px)}
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="notif-card" id="notifCard" role="alertdialog" aria-label="Pemberitahuan baru">
+  <div class="notif-card-head">
+    <span class="notif-bell" aria-hidden="true">🔔</span>
+    <div class="grow" style="flex:1;min-width:0">
+      <div class="stat-label">Pemberitahuan baru</div>
+      <div class="notif-card-title" id="notifCardTitle"></div>
+    </div>
+    <span class="chip new-chip" id="notifCardCount">Baru</span>
+  </div>
+  <p class="notif-card-body" id="notifCardBody"></p>
+  <div class="notif-card-actions">
+    <button type="button" class="btn primary" id="notifCardView">Lihat</button>
+    <button type="button" class="btn" id="notifCardClose">Tutup</button>
+  </div>
+</div>
+
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
@@ -1932,7 +2025,7 @@ function normalizeAnnouncements(raw){
   return raw.filter(a=>a&&typeof a==="object"&&String(a.title||"").trim()&&String(a.body||"").trim())
     .map(a=>({id:String(a.id||uid()),title:String(a.title).slice(0,90),body:String(a.body).slice(0,1200),
       date:/^\d{4}-\d{2}-\d{2}$/.test(String(a.date||""))?String(a.date):todayISO(),
-      createdAt:Number(a.createdAt)||0}))
+      createdAt:Number(a.createdAt)||0,dibuatOleh:String(a.dibuatOleh||"")}))
     .sort((a,b)=>b.date.localeCompare(a.date)||b.createdAt-a.createdAt);
 }
 function normalizeEvents(raw){
@@ -2840,7 +2933,9 @@ $("#scheduleList").addEventListener("click",e=>{
 function announcementHTML(a,compact){
   return '<article class="list-item announcement-item"><span class="rank-num" aria-hidden="true">📣</span>'
     +'<div class="grow"><div class="row between" style="align-items:flex-start;gap:10px">'
-    +'<div class="name">'+esc(a.title)+'</div><span class="chip">'+esc(fmtShort(a.date))+'</span></div>'
+    +'<div class="name">'+esc(a.title)+'</div><span class="row" style="gap:6px">'
+    +(window.__kbBelumDibaca&&window.__kbBelumDibaca.has(a.id)?'<span class="chip new-chip">Baru</span>':'')
+    +'<span class="chip">'+esc(fmtShort(a.date))+'</span></span></div>'
     +'<div class="announcement-body">'+esc(a.body)+'</div>'
     +(!compact&&isAdmin()
       ?'<div class="announcement-actions"><button type="button" class="btn small" data-edit-announcement="'+a.id+'">Ubah</button>'
@@ -2981,7 +3076,10 @@ function saveAnnouncementFromForm(){
     if(item){item.title=title;item.body=body;item.date=date;}
     toast("Pemberitahuan diperbarui.");
   }else{
-    announcements.unshift({id:uid(),title,body,date,createdAt:Date.now()});
+    const baru={id:uid(),title,body,date,createdAt:Date.now(),
+      dibuatOleh:(window.kbMe&&window.kbMe()&&window.kbMe().uid)||"admin-lokal"};
+    announcements.unshift(baru);
+    if(window.__kbTandaiBuatanSendiri)window.__kbTandaiBuatanSendiri(baru.id);
     toast("Pemberitahuan ditambahkan.");
   }
   saveAnnouncements();resetAnnouncementForm();renderAnnouncements();
@@ -3013,7 +3111,7 @@ $("#announcementList").addEventListener("click",e=>{
   }
 });
 document.addEventListener("click",e=>{
-  const btn=e.target.closest("[data-open-page]");if(!btn)return;
+  const btn=e.target.closest?e.target.closest("[data-open-page]"):null;if(!btn)return;
   showPage(btn.dataset.openPage);
 });
 window.KencanaBiru={todayScheduleInfo};
@@ -3936,7 +4034,7 @@ let memRippleTimer=null,memRippleStart=null;
 function cancelMemRipple(){clearTimeout(memRippleTimer);memRippleTimer=null;memRippleStart=null;}
 document.addEventListener("pointerdown",e=>{
   if(reducedMotion.matches)return;
-  const target=e.target.closest("#memoryList .mem-photo-btn,#homeMemoryCard .mem-photo-btn,#memoryList .mem-delete,#memLightClose,#memLightPrev,#memLightNext,.mem-heart-btn,.mem-comment-btn,.mem-comment-close,.mem-comment-del,#memCommentSend");
+  const target=e.target.closest&&e.target.closest("#memoryList .mem-photo-btn,#homeMemoryCard .mem-photo-btn,#memoryList .mem-delete,#memLightClose,#memLightPrev,#memLightNext,.mem-heart-btn,.mem-comment-btn,.mem-comment-close,.mem-comment-del,#memCommentSend");
   if(!target)return;
   cancelMemRipple();
   memRippleStart={x:e.clientX,y:e.clientY};
@@ -4205,9 +4303,9 @@ function deleteMemComment(cid,btn){
   }else{saveMemSocialLocal();toast("Komentar dihapus.");}
 }
 document.addEventListener("click",e=>{
-  const heart=e.target.closest("[data-mem-heart]");
+  const heart=e.target.closest&&e.target.closest("[data-mem-heart]");
   if(heart){toggleMemHeart(heart.dataset.memHeart,heart);return;}
-  const com=e.target.closest("[data-mem-comments]");
+  const com=e.target.closest&&e.target.closest("[data-mem-comments]");
   if(com){openMemComments(com.dataset.memComments);return;}
 });
 $("#memCommentClose").addEventListener("click",closeMemComments);
@@ -4229,7 +4327,7 @@ document.addEventListener("keydown",e=>{
 
 $("#homeMemoryCard").addEventListener("click",e=>{
   if(homeMemSuppressClick){e.preventDefault();e.stopPropagation();return;}
-  const card=e.target.closest("[data-home-mem-index]");
+  const card=e.target.closest&&e.target.closest("[data-home-mem-index]");
   const cards=$$("#homeMemArc .home-mem-card"),n=cards.length;
   if(card&&n>1){
     const idx=Number(card.dataset.homeMemIndex);
@@ -4239,11 +4337,11 @@ $("#homeMemoryCard").addEventListener("click",e=>{
       homeMemTarget=homeMemPos+Math.round(dist);animateHomeMemory();return;
     }
   }
-  const openBtn=e.target.closest("[data-open-mem]");
+  const openBtn=e.target.closest&&e.target.closest("[data-open-mem]");
   if(openBtn){e.preventDefault();openMemLightbox(openBtn.dataset.openMem,openBtn);}
 },true);
 $("#homeMemoryCard").addEventListener("pointerdown",e=>{
-  const wrap=e.target.closest("#homeMemArc");if(!wrap)return;
+  const wrap=e.target.closest&&e.target.closest("#homeMemArc");if(!wrap)return;
   const cards=$$("#homeMemArc .home-mem-card");if(cards.length<2)return;
   cancelAnimationFrame(homeMemRAF);
   homeMemDrag={id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,lastT:performance.now(),
@@ -4375,14 +4473,14 @@ function setupHoverMotion(){
   if(reducedMotion.matches)return;
   if(!window.matchMedia("(hover:hover) and (pointer:fine)").matches)return;
   document.addEventListener("pointerover",e=>{
-    const card=e.target.closest(".card,.list-item,.orbit-bubble");
+    const card=e.target.closest&&e.target.closest(".card,.list-item,.orbit-bubble");
     if(!card||card.dataset.hovering)return;
     card.dataset.hovering="1";
     if(window.Motion&&typeof Motion.animate==="function")
       Motion.animate(card,{y:-4,scale:1.012},{duration:.28,easing:[.22,1,.36,1]});
   });
   document.addEventListener("pointerout",e=>{
-    const card=e.target.closest(".card,.list-item,.orbit-bubble");
+    const card=e.target.closest&&e.target.closest(".card,.list-item,.orbit-bubble");
     if(!card||card.contains(e.relatedTarget))return;
     delete card.dataset.hovering;
     if(window.Motion&&typeof Motion.animate==="function")
@@ -4438,7 +4536,7 @@ function setupClickFx(){
     }
   }
   document.addEventListener("click",e=>{
-    const btn=e.target.closest("button");
+    const btn=e.target.closest&&e.target.closest("button");
     if(!btn||btn.disabled||btn.getAttribute("aria-disabled")==="true")return;
     /* Seretan orbit yang dibatalkan tidak ikut meletup seperti klik menu. */
     if(btn.classList.contains("orbit-bubble")&&orbitSuppressClick)return;
@@ -5083,6 +5181,338 @@ function renderFiturBaru(){
 }
 renderFiturBaru();
 </script>
+
+<script>
+"use strict";
+/* ===== Notifikasi suara pemberitahuan: MP3 + suara AI =====
+   MP3 bawaan tertanam di file ini. Admin utama bisa mengganti MP3;
+   MP3 pilihan tersimpan bersama di kencana_biru/notif_mp3 (jalur data
+   kelas yang sudah aman: hanya Admin menulis, akun disetujui membaca),
+   jadi tidak perlu Publish rules lagi. */
+(function(){
+const MP3_BAWAAN="data:audio/mpeg;base64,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";
+const MAX_MP3_BYTES=512*1024, MAX_MP3_DETIK=10;
+const PREF_KEY="kencana_biru_notif_suara", SEEN_KEY="kencana_biru_notif_dilihat",
+      UNREAD_KEY="kencana_biru_notif_belum", MP3_CACHE_KEY="kencana_biru_notif_mp3_cache";
+let prefs={aktif:true,mode:"bunyi-suara"};
+try{const p=JSON.parse(localStorage.getItem(PREF_KEY)||"null");
+  if(p&&typeof p==="object")prefs={aktif:p.aktif!==false,mode:p.mode==="bunyi"?"bunyi":"bunyi-suara"};}catch(e){}
+const loadSet=k=>{try{const v=JSON.parse(localStorage.getItem(k)||"[]");
+  return new Set(Array.isArray(v)?v.map(String):[]);}catch(e){return new Set();}};
+const saveSet=(k,set)=>{try{localStorage.setItem(k,JSON.stringify([...set].slice(-300)));}catch(e){}};
+let seen=loadSet(SEEN_KEY), unread=loadSet(UNREAD_KEY);
+window.__kbBelumDibaca=unread;
+let knownIds=null, authSince=0, unlocked=false, audioCtx=null, currentAudio=null,
+    speaking=false, queue=[], showingId=null, ownIds=new Set(),
+    customMp3=null, customInfo=null, lastMp3Fetch=0, mp3Fetching=false;
+try{const c=JSON.parse(localStorage.getItem(MP3_CACHE_KEY)||"null");
+  if(c&&typeof c.v==="string"&&c.v.indexOf("data:audio/")===0){customMp3=c.v;customInfo=c;}}catch(e){}
+window.__kbTandaiBuatanSendiri=id=>{ownIds.add(String(id));seen.add(String(id));saveSet(SEEN_KEY,seen);};
+
+const $id=id=>document.getElementById(id);
+const meCloud=()=>{try{return window.kbMe?window.kbMe():null;}catch(e){return null;}};
+const approvedIn=()=>{
+  if(document.documentElement.dataset.auth!=="in"||!currentAccount)return false;
+  const me=meCloud();
+  if(me&&me.status&&me.status!=="disetujui")return false;
+  return true;
+};
+const isUtama=()=>{const me=meCloud();
+  return Boolean((me&&me.utama)||(currentAccount&&currentAccount.role==="Admin utama"));};
+const mp3Src=()=>customMp3||MP3_BAWAAN;
+
+function setStatus(msg){const el=$id("notifStatus");if(el)el.textContent=msg;}
+function renderSettings(){
+  const t=$id("notifToggle");
+  if(t){t.classList.toggle("on",prefs.aktif);t.setAttribute("aria-checked",prefs.aktif?"true":"false");}
+  const b=$id("notifModeBell"),v=$id("notifModeVoice");
+  if(b)b.classList.toggle("on",prefs.mode==="bunyi");
+  if(v)v.classList.toggle("on",prefs.mode==="bunyi-suara");
+  const un=$id("notifUnlockBtn");
+  if(un)un.classList.toggle("hidden",unlocked||!prefs.aktif);
+  const perm=$id("notifPermBtn");
+  if(perm){
+    if(!("Notification" in window)){perm.disabled=true;perm.textContent="Notifikasi latar tidak didukung browser ini";}
+    else if(Notification.permission==="granted"){perm.disabled=true;perm.textContent="✓ Notifikasi latar belakang sudah diizinkan";}
+    else if(Notification.permission==="denied"){perm.disabled=true;perm.textContent="Notifikasi latar diblokir di pengaturan browser";}
+    else{perm.disabled=false;perm.textContent="Izinkan notifikasi saat tab di latar belakang";}
+  }
+  const adm=$id("notifAdminMp3");
+  if(adm)adm.classList.toggle("hidden",!isUtama());
+  const info=$id("notifMp3Info");
+  if(info)info.textContent=customMp3
+    ?"Sekarang memakai MP3 pilihan Admin utama"+(customInfo&&customInfo.nama?": "+customInfo.nama:"")+". Semua siswa mendengar bunyi yang sama."
+    :"Sekarang memakai MP3 lonceng bawaan.";
+  if(!prefs.aktif)setStatus("Suara notifikasi nonaktif di perangkat ini. Penanda Baru tetap tampil.");
+  else if(!unlocked)setStatus("Ketuk layar sekali atau tombol Aktifkan suara, supaya browser mengizinkan bunyi MP3 dan suara AI.");
+  else setStatus(prefs.mode==="bunyi"
+    ?"Aktif: bunyi MP3 saja saat ada pemberitahuan baru."
+    :"Aktif: bunyi MP3, lalu suara AI membacakan pemberitahuannya.");
+}
+function savePrefs(){try{localStorage.setItem(PREF_KEY,JSON.stringify(prefs));}catch(e){}renderSettings();}
+function renderBadge(){
+  const badge=$id("notifBadge");if(!badge)return;
+  const n=approvedIn()?unread.size:0;
+  badge.textContent=n>9?"9+":String(n);
+  badge.classList.toggle("hidden",n===0);
+}
+function markAllSeen(){
+  if(!unread.size)return;
+  unread.forEach(id=>seen.add(id));unread.clear();
+  saveSet(SEEN_KEY,seen);saveSet(UNREAD_KEY,unread);
+  renderBadge();if(typeof renderAnnouncements==="function")renderAnnouncements();
+}
+
+/* --- bunyi --- */
+function unlockAudio(){
+  if(unlocked)return;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(AC){audioCtx=audioCtx||new AC();if(audioCtx.state==="suspended")audioCtx.resume();}
+  }catch(e){}
+  unlocked=true;renderSettings();
+}
+document.addEventListener("pointerdown",unlockAudio,{passive:true});
+document.addEventListener("keydown",unlockAudio);
+function fallbackBell(){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+    audioCtx=audioCtx||new AC();if(audioCtx.state==="suspended")audioCtx.resume();
+    [1318.5,987.8].forEach((f,i)=>{
+      const t0=audioCtx.currentTime+i*0.45,o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type="sine";o.frequency.value=f;
+      g.gain.setValueAtTime(0.0001,t0);
+      g.gain.exponentialRampToValueAtTime(0.32,t0+0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001,t0+1.1);
+      o.connect(g).connect(audioCtx.destination);o.start(t0);o.stop(t0+1.15);
+    });
+  }catch(e){}
+}
+function stopSound(){
+  if(currentAudio){try{currentAudio.pause();currentAudio.currentTime=0;}catch(e){}currentAudio=null;}
+  if("speechSynthesis" in window){try{speechSynthesis.cancel();}catch(e){}}
+  speaking=false;
+}
+function playMp3(){
+  return new Promise(resolve=>{
+    let done=false;const finish=ok=>{if(!done){done=true;resolve(ok);}};
+    try{
+      const a=new Audio(mp3Src());currentAudio=a;a.preload="auto";
+      a.addEventListener("ended",()=>finish(true));
+      a.addEventListener("error",()=>finish(false));
+      a.addEventListener("loadedmetadata",()=>{
+        if(isFinite(a.duration)&&a.duration>0)
+          setTimeout(()=>finish(true),a.duration*1000+800);
+      });
+      const p=a.play();
+      if(p&&p.catch)p.catch(()=>finish(false));
+      setTimeout(()=>finish(true),12000);
+    }catch(e){finish(false);}
+  });
+}
+function speak(text){
+  if(!("speechSynthesis" in window))return;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang="id-ID";u.rate=0.95;u.pitch=1;
+    try{const voice=speechSynthesis.getVoices().find(v=>/^id/i.test(v.lang||""));
+      if(voice)u.voice=voice;}catch(e){}
+    speaking=true;
+    u.onend=u.onerror=()=>{speaking=false;};
+    speechSynthesis.speak(u);
+  }catch(e){speaking=false;}
+}
+async function playNotifSound(item,isTest){
+  if(!prefs.aktif&&!isTest)return;
+  stopSound();
+  const ok=await playMp3();
+  if(!ok){
+    setStatus("MP3 gagal dimuat, memakai bunyi lonceng cadangan.");
+    toast("MP3 notifikasi gagal dimuat, memakai lonceng cadangan.");
+    fallbackBell();
+    await new Promise(r=>setTimeout(r,1100));
+  }
+  if(prefs.mode==="bunyi-suara"){
+    const text=isTest
+      ?"Tes suara. Pemberitahuan baru akan dibacakan seperti ini."
+      :"Pemberitahuan baru. "+item.title+". "+String(item.body||"").slice(0,500);
+    speak(text);
+  }
+}
+
+/* --- kartu melayang --- */
+function showCard(item){
+  showingId=item.id;
+  $id("notifCardTitle").textContent=item.title;
+  $id("notifCardBody").textContent=item.body;
+  $id("notifCardCount").textContent=queue.length?"Baru · +"+queue.length+" lagi":"Baru";
+  $id("notifCard").classList.add("show");
+}
+function hideCard(){$id("notifCard").classList.remove("show");showingId=null;}
+function nextInQueue(){
+  if(queue.length){const item=queue.shift();showCard(item);playNotifSound(item,false);}
+  else hideCard();
+}
+function notify(item){
+  if(document.hidden&&"Notification" in window&&Notification.permission==="granted"){
+    try{
+      const n=new Notification("Pemberitahuan baru: "+item.title,
+        {body:String(item.body||"").slice(0,160),icon:"icon-192.png",tag:"kca-info-"+item.id});
+      n.onclick=()=>{window.focus();markAllSeen();showPage("pemberitahuan");n.close();};
+    }catch(e){}
+  }
+  if(showingId){queue.push(item);
+    $id("notifCardCount").textContent="Baru · +"+queue.length+" lagi";return;}
+  showCard(item);
+  playNotifSound(item,false);
+}
+$id("notifCardClose").addEventListener("click",()=>{stopSound();nextInQueue();});
+$id("notifCardView").addEventListener("click",()=>{
+  stopSound();queue=[];hideCard();markAllSeen();showPage("pemberitahuan");
+});
+
+/* --- pengaturan --- */
+$id("notifToggle").addEventListener("click",()=>{
+  prefs.aktif=!prefs.aktif;if(!prefs.aktif)stopSound();savePrefs();
+  toast(prefs.aktif?"Suara notifikasi aktif.":"Suara notifikasi nonaktif.");
+});
+$id("notifModeBell").addEventListener("click",()=>{prefs.mode="bunyi";savePrefs();});
+$id("notifModeVoice").addEventListener("click",()=>{prefs.mode="bunyi-suara";savePrefs();});
+$id("notifUnlockBtn").addEventListener("click",()=>{
+  unlockAudio();playNotifSound(null,true);
+});
+$id("notifTestBtn").addEventListener("click",()=>{
+  unlockAudio();
+  if(!prefs.aktif){toast("Suara notifikasi sedang nonaktif. Aktifkan dulu ya.");return;}
+  playNotifSound(null,true);
+});
+$id("notifPermBtn").addEventListener("click",async()=>{
+  if(!("Notification" in window))return;
+  try{
+    const r=await Notification.requestPermission();
+    toast(r==="granted"?"Notifikasi latar belakang diizinkan."
+      :"Izin notifikasi belum diberikan. Suara di dalam website tetap jalan.");
+  }catch(e){toast("Izin notifikasi belum bisa diminta di browser ini.");}
+  renderSettings();
+});
+
+/* --- MP3 bersama dari cloud --- */
+function applyCustomMp3(data){
+  if(data&&typeof data.v==="string"&&data.v.indexOf("data:audio/")===0&&data.v.length<900000){
+    customMp3=data.v;customInfo=data;
+    try{localStorage.setItem(MP3_CACHE_KEY,JSON.stringify(data));}catch(e){}
+  }else{
+    customMp3=null;customInfo=null;
+    try{localStorage.removeItem(MP3_CACHE_KEY);}catch(e){}
+  }
+  renderSettings();
+}
+function fetchSharedMp3(force){
+  if(mp3Fetching||!approvedIn()||!window.kbReady||!window.kbReady()||!window.kbApi)return;
+  const now=Date.now();
+  if(!force&&now-lastMp3Fetch<20000)return;
+  lastMp3Fetch=now;mp3Fetching=true;
+  window.kbApi("notif_mp3").then(d=>{applyCustomMp3(d);})
+    .catch(()=>{}).then(()=>{mp3Fetching=false;});
+}
+function mp3Duration(file){
+  return new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(file),a=new Audio();
+    a.preload="metadata";
+    a.onloadedmetadata=()=>{const d=a.duration;URL.revokeObjectURL(url);resolve(d);};
+    a.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("bukan mp3"));};
+    a.src=url;
+  });
+}
+let mp3Saving=false;
+$id("notifMp3SaveBtn").addEventListener("click",async()=>{
+  if(mp3Saving)return;
+  const fb=$id("notifMp3Feedback"),input=$id("notifMp3File"),file=input.files&&input.files[0];
+  if(!isUtama()){feedback(fb,"Hanya Admin utama yang bisa mengganti MP3 notifikasi.","error");return;}
+  if(!file){feedback(fb,"Pilih file MP3 dulu ya.","error");return;}
+  if(!/\.mp3$/i.test(file.name)&&!/audio\/(mpeg|mp3)/.test(file.type||"")){
+    feedback(fb,"File harus MP3.","error");return;}
+  if(file.size>MAX_MP3_BYTES){
+    feedback(fb,"MP3 terlalu besar ("+Math.round(file.size/1024)+" KB). Maksimal 512 KB supaya database tidak berat.","error");return;}
+  mp3Saving=true;const btn=$id("notifMp3SaveBtn");btn.disabled=true;btn.textContent="Menyimpan MP3…";
+  try{
+    const dur=await mp3Duration(file);
+    if(!isFinite(dur)||dur>MAX_MP3_DETIK)
+      throw new Error("MP3 terlalu panjang ("+(isFinite(dur)?dur.toFixed(1):"?")+" detik). Maksimal 10 detik.");
+    const dataUrl=await new Promise((res,rej)=>{
+      const r=new FileReader();r.onload=()=>res(String(r.result));r.onerror=rej;r.readAsDataURL(file);});
+    const payload={v:dataUrl,t:Date.now(),nama:file.name.slice(0,80),
+      durasi:Math.round(dur*10)/10,ukuran:file.size};
+    if(window.kbReady&&window.kbReady()&&window.kbApi){
+      await window.kbApi("notif_mp3","PUT",payload);
+      applyCustomMp3(payload);
+      feedback(fb,"MP3 tersimpan bersama. Semua siswa mendengar bunyi yang sama.","ok");
+    }else{
+      applyCustomMp3(payload);
+      feedback(fb,"MP3 tersimpan di perangkat ini saja karena cloud belum tersambung.","ok");
+    }
+    input.value="";
+  }catch(e){
+    feedback(fb,e&&e.message?e.message:"MP3 belum tersimpan. Cek file dan koneksi.","error");
+  }finally{mp3Saving=false;btn.disabled=false;btn.textContent="Simpan MP3 untuk semua siswa";}
+});
+$id("notifMp3ResetBtn").addEventListener("click",async()=>{
+  if(!isUtama())return;
+  const fb=$id("notifMp3Feedback");
+  try{
+    if(window.kbReady&&window.kbReady()&&window.kbApi)await window.kbApi("notif_mp3","DELETE");
+    applyCustomMp3(null);
+    feedback(fb,"Kembali ke MP3 lonceng bawaan untuk semua siswa.","ok");
+  }catch(e){feedback(fb,"Belum bisa kembali ke bawaan. Cek koneksi.","error");}
+});
+
+/* --- deteksi pemberitahuan baru --- */
+function scan(){
+  if(!approvedIn()){
+    if(knownIds!==null){knownIds=null;authSince=0;queue=[];hideCard();stopSound();renderBadge();}
+    return;
+  }
+  if(knownIds===null){
+    knownIds=new Set(announcements.map(a=>String(a.id)));
+    authSince=Date.now();
+    /* Pemberitahuan lama yang belum pernah dilihat: tandai Baru saja,
+       jangan dibacakan semuanya saat login/refresh. */
+    let changed=false;
+    announcements.forEach(a=>{
+      const id=String(a.id);
+      if(!seen.has(id)&&!unread.has(id)){unread.add(id);changed=true;}
+    });
+    if(changed){saveSet(UNREAD_KEY,unread);
+      if(typeof renderAnnouncements==="function")renderAnnouncements();}
+    renderBadge();renderSettings();fetchSharedMp3(true);
+    return;
+  }
+  const me=meCloud(),myUid=me&&me.uid?String(me.uid):"";
+  announcements.forEach(a=>{
+    const id=String(a.id);
+    if(knownIds.has(id))return;
+    knownIds.add(id);
+    const own=ownIds.has(id)||(myUid&&String(a.dibuatOleh||"")===myUid);
+    if(own||seen.has(id)){seen.add(id);saveSet(SEEN_KEY,seen);return;}
+    unread.add(id);saveSet(UNREAD_KEY,unread);renderBadge();
+    if(typeof renderAnnouncements==="function")renderAnnouncements();
+    /* Hanya yang benar-benar baru setelah website terbuka yang berbunyi.
+       Data lama yang baru terunduh dari cloud tidak dibacakan. */
+    const fresh=Number(a.createdAt)>authSince-120000;
+    if(fresh&&Date.now()-authSince>3000)notify(a);
+  });
+  if(currentPage==="pemberitahuan")markAllSeen();
+  fetchSharedMp3(false);
+}
+setInterval(scan,1000);
+renderSettings();renderBadge();
+window.__kbNotif={scan,notify,playNotifSound,stopSound,markAllSeen,
+  get unread(){return unread;},get prefs(){return prefs;},
+  get customMp3(){return customMp3;},MP3_BAWAAN};
+})();
+</script>
+
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
 <script>

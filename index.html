@@ -4493,17 +4493,17 @@ function answerAssistant(question,ctx){
   if(!ctx.approved||!ctx.account)
     return"Asisten KCA hanya bisa dipakai akun yang sudah disetujui admin utama. Setelah disetujui, kamu bisa tanya kas, jadwal, absensi, ranking, dan info kelas.";
   if(!q)return"Tanya info kelas aja, contoh: “Siapa belum bayar kas?”, “Jadwal besok apa?”, atau “Saldo kas berapa?”";
-  if(/email|nomor\s*(wa|whatsapp|hp|telepon)|log perubahan|riwayat perubahan|akun.*menunggu|password|sandi|kode akses/.test(low))
+  if(/\bemail\b|\bnomor\s*(wa|whatsapp|hp|telepon)\b|\blog\s+perubahan\b|\briwayat\s+perubahan\b|\bakun\b.*\bmenunggu\b|\bpassword\b|\bsandi\b|\bkode\s+akses\b/.test(low))
     return"Maaf, itu data pribadi/rahasia, jadi tidak aku tampilkan di Asisten KCA. Aku bisa bantu info kelas yang memang tampil di website, seperti kas, jadwal, absensi, ranking, dan pemberitahuan.";
-  if(/^(halo|hai|hei|assalamualaikum|pagi|siang|sore|malam)\b/.test(low))
+  if(/^(halo|hai|hei|assalamualaikum)\b/.test(low)||/^selamat\s+(pagi|siang|sore|malam)\b/.test(low)||/^(pagi|siang|sore|malam)[!. ]*$/.test(low))
     return"Halo! Aku Asisten KCA. Tanya aja soal kas, jadwal, absensi, ranking, pengeluaran, acara, atau pemberitahuan terbaru.";
-  if(/pengingat admin|ingatkan admin|prioritas.*pengingat|pengingat pintar/.test(low)){
+  if(/\bpengingat\s+admin\b|\bingatkan\s+admin\b|\bprioritas\b.*\bpengingat\b|\bpengingat\s+pintar\b/.test(low)){
     if(!ctx.isAdmin)return"Pengingat pintar khusus admin. Kamu bisa melihat target tabungan, inventaris, dan voting di menu Fitur Kelas.";
     const rows=(typeof smartReminders==="function")?smartReminders():[];
     return rows.length?"Pengingat admin sekarang:\n"+rows.map(r=>"• "+r.title+" — "+r.sub).join("\n")
       :"Tidak ada pengingat mendesak. Kas, absensi, acara, target, barang, dan voting terlihat aman.";
   }
-  if(/target tabungan|tabungan kelas|target.*(beli|tercapai|progress|progres)/.test(low)){
+  if(/\btarget\s+tabungan\b|\btabungan\s+kelas\b|\bprogress\s+target\b|\bprogres\s+target\b/.test(low)){
     const targets=((ctx.classFeatures||{}).targets||[]).filter(t=>t.status==="aktif");
     if(!targets.length)return"Belum ada target tabungan kelas yang aktif."+(ctx.isAdmin?" Buat di Fitur Kelas → Target Tabungan.":"");
     return"Target tabungan kelas:\n"+targets.map(t=>{
@@ -4512,10 +4512,10 @@ function answerAssistant(question,ctx){
         +(pr.remaining?", perkiraan "+pr.weeks+" minggu lagi":"")+".";
     }).join("\n");
   }
-  if(/barang.*dipinjam|inventaris|barang kelas/.test(low)){
+  if(/\bbarang\b.*\bdipinjam\b|\binventaris(?:nya)?\b|\bbarang\s+kelas\b/.test(low)){
     const items=(ctx.classFeatures||{}).inventory||[];
     const borrowed=items.filter(i=>i.status==="dipinjam");
-    if(/dipinjam|pinjam/.test(low)){
+    if(/\bdipinjam\b|\bpinjam\b/.test(low)){
       if(!borrowed.length)return"Tidak ada barang kelas yang sedang dipinjam.";
       return"Barang kelas yang dipinjam:\n"+borrowed.map(i=>{
         const m=(ctx.members||[]).find(x=>x.id===i.borrowerId);
@@ -4527,7 +4527,7 @@ function answerAssistant(question,ctx){
     return"Inventaris kelas: "+items.reduce((sum,i)=>sum+(Number(i.qty)||0),0)+" barang, "
       +borrowed.length+" jenis dipinjam, "+damaged.length+" rusak/hilang. Detailnya ada di Fitur Kelas → Inventaris.";
   }
-  if(/voting|pemilihan kelas/.test(low)){
+  if(/\bvoting(?:nya)?\b|\bpemilihan\s+kelas\b/.test(low)){
     const polls=((ctx.classFeatures||{}).polls||[]).filter(p=>pollIsOpen(p));
     if(!polls.length)return"Belum ada voting kelas yang sedang buka.";
     return"Voting aktif:\n"+polls.map(p=>{
@@ -4536,20 +4536,20 @@ function answerAssistant(question,ctx){
         +(p.closeDate?", tutup "+fmtShort(p.closeDate):"")+". Pilihan: "+p.options.join(", ")+".";
     }).join("\n")+"\nBuka Fitur Kelas → Voting untuk memilih.";
   }
-  if(/laporan.*pdf|pdf.*kas|cetak.*kas/.test(low)){
+  if(/\blaporan\b.*\bpdf\b|\bpdf\b.*\bkas\b|\bcetak\b.*\bkas\b/.test(low)){
     return ctx.isAdmin?"Buka Rekap atau Fitur Kelas → Laporan PDF, pilih bulan, lalu tekan Buat Laporan Kas PDF. Di pratinjau cetak pilih Simpan sebagai PDF."
       :"Laporan Kas PDF khusus admin. Kamu tetap bisa melihat ringkasan kas dan pengeluaran di website.";
   }
-  if(/struk|pengeluaran.*(cara|upload|foto)|cara.*pengeluaran/.test(low)&&!/terbaru|terakhir|bulan ini|total/.test(low)){
+  if(/\bstruk(?:nya)?\b|\bpengeluaran(?:nya)?\b.*\b(cara|upload|foto)\b|\bcara\b.*\bpengeluaran(?:nya)?\b/.test(low)&&!/\bterbaru\b|\bterakhir\b|\bbulan\s+ini\b|\btotal\b/.test(low)){
     return ctx.isAdmin
       ?"Untuk struk pengeluaran: buka Uang Kas → AI Struk Pengeluaran → pilih/potret foto struk. AI membaca total, tanggal, dan toko di HP admin. Cek hasilnya, pilih kategori, lalu tekan Simpan Pengeluaran. Saldo dan laporan langsung berkurang/tercatat."
       :"Fitur upload struk pengeluaran khusus admin. Kamu bisa melihat hasilnya di Uang Kas → Laporan Pengeluaran, termasuk foto struknya.";
   }
-  if(/memori|album|foto kelas|video kelas/.test(low)&&/cara|gimana|bagaimana|upload|tambah/.test(low))
+  if(/\bmemori(?:nya)?\b|\balbum\s+kelas\b|\bfoto\s+kelas\b|\bvideo\s+kelas\b/.test(low)&&/\bcara\b|\bgimana\b|\bbagaimana\b|\bupload\b|\btambah\b/.test(low))
     return"Memori Kelas ada di menu Memori. Admin bisa menambah foto, banyak foto, atau video pendek maksimal 30 detik/6 MB. Siswa yang disetujui bisa melihat, memberi hati, dan berkomentar.";
-  if(/notifikasi|bunyi|suara pemberitahuan|push/.test(low)&&/cara|gimana|bagaimana|aktif|nyala/.test(low))
+  if(/\bnotifikasi(?:nya)?\b|\bsuara\s+pemberitahuan\b|\bbunyi\s+(notifikasi|pemberitahuan)\b|\bpush\s+notification\b/.test(low)&&/\bcara\b|\bgimana\b|\bbagaimana\b|\baktif\b|\bnyala\b|\baktifkan\b|\bnyalakan\b/.test(low))
     return"Buka Pengaturan → Notifikasi Suara Pemberitahuan. Di sana bisa aktif/nonaktif, pilih Bunyi saja atau Bunyi + suara AI, atur volume, dan Tes suara. Untuk notifikasi saat aplikasi tertutup, tekan Aktifkan notifikasi bila tombolnya tersedia.";
-  if(/pengeluaran|kas keluar|belanja kelas/.test(low)){
+  if(/\bpengeluaran(?:nya)?\b|\bkas\s+keluar\b|\bbelanja\s+kelas\b/.test(low)){
     const rows=(ctx.transactions||[]).filter(t=>t.type==="keluar")
       .sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.id).localeCompare(String(a.id)));
     const month=ctx.today.slice(0,7);
@@ -4561,13 +4561,13 @@ function answerAssistant(question,ctx){
       +(t.category?" ("+t.category+")":"")).join("\n")
       +"\nTotal pengeluaran bulan ini: "+rupiah(totalMonth)+".";
   }
-  if(/saldo|total kas|kas.*berapa|uang kas.*berapa/.test(low)&&!/minggu ini|terkumpul/.test(low)){
+  if(/\bsaldo(?:ku|mu|nya)?\b|\btotal\s+kas\b|\bkas\b.*\bberapa\b|\buang\s+kas\b.*\bberapa\b/.test(low)&&!/\bminggu\s+ini\b|\bterkumpul\b/.test(low)){
     const balance=(ctx.transactions||[]).reduce((s,t)=>s+(t.type==="masuk"?1:-1)*(Number(t.amount)||0),0);
     const week=assistantWeek(ctx);
     return"Saldo kas sekarang "+rupiah(balance)+". Minggu ini terkumpul "+rupiah(week.total)
       +" dari target "+rupiah(CLASS_SIZE*DUES)+".";
   }
-  if(/kas.*(saya|ku)|status kas|aku.*bayar|saya.*bayar|riwayat kas/.test(low)){
+  if(/\bkas(?:ku|mu|nya)\b|\bkas\b.*\b(saya|aku)\b|\bstatus\s+kas\b|\briwayat\s+kas\b|\b(aku|saya)\b.*\b(bayar|membayar)\b.*\bkas\b|\bkas\b.*\b(aku|saya)\b.*\b(bayar|membayar)\b/.test(low)){
     if(ctx.isAdmin&&!ctx.ownMemberId)
       return"Kamu masuk sebagai admin, jadi tidak ada status kas pribadi. Tanya “Siapa belum bayar kas minggu ini?” untuk ringkasan kelas.";
     const me=(ctx.members||[]).find(m=>m.id===ctx.ownMemberId);
@@ -4580,10 +4580,10 @@ function answerAssistant(question,ctx){
       +(paid<DUES?", kurang "+rupiah(DUES-paid):"")+"."
       +(history.length?"\nSetoran terakhir:\n"+history.map(t=>"• "+fmtShort(t.date)+" — "+rupiah(t.amount)).join("\n"):"\nBelum ada riwayat setoran.");
   }
-  if(/belum bayar|sudah bayar|siapa.*bayar|kas minggu ini|terkumpul/.test(low)){
+  if(/\bbelum\s+bayar\b|\bsudah\s+bayar\b|\bsiapa\b.*\bbayar\b|\bkas\s+minggu\s+ini\b|\bterkumpul\b|\bkas\b/.test(low)){
     const week=assistantWeek(ctx);
     if(!(ctx.members||[]).length)return"Daftar anggota belum diisi admin, jadi status kas minggu ini belum bisa dicek.";
-    if(/sudah bayar/.test(low)&&!/belum/.test(low)){
+    if(/\bsudah\s+bayar\b/.test(low)&&!/\bbelum\b/.test(low)){
       const rows=week.sudah.concat(week.cicil);
       return rows.length
         ?"Yang sudah bayar/cicil minggu ini ("+rows.length+" siswa):\n"
@@ -4596,13 +4596,13 @@ function answerAssistant(question,ctx){
       +(week.belum.length?"\nBelum bayar:\n"+week.belum.map(r=>"• "+r.member.name).join("\n"):"\nSemua anggota yang terdaftar sudah bayar.")
       +(week.cicil.length?"\nMasih cicil:\n"+week.cicil.map(r=>"• "+r.member.name+" — "+rupiah(r.paid)+", kurang "+rupiah(DUES-r.paid)).join("\n"):"");
   }
-  if(/jadwal|pelajaran|pakaian|seragam|besok/.test(low)){
-    const offset=/besok/.test(low)?1:0;
-    return assistantSchedule(ctx,offset,/pakaian|seragam|pakai apa/.test(low));
+  if(/\bjadwal(?:ku|mu|nya)?\b|\bpelajaran(?:nya)?\b|\bpakaian(?:nya)?\b|\bseragam(?:nya)?\b|\b(besok|hari\s+ini)\b.*\b(sekolah|libur|pakai\s+apa)\b/.test(low)){
+    const offset=/\bbesok\b/.test(low)?1:0;
+    return assistantSchedule(ctx,offset,/\bpakaian(?:nya)?\b|\bseragam(?:nya)?\b|\bpakai\s+apa\b/.test(low));
   }
-  if(/absensi|kehadiran|hadir/.test(low)){
+  if(/\babsensi(?:ku|mu|nya)?\b|\bkehadiran(?:ku|mu|nya)?\b|\bpersen\s+hadir\b|\bsiapa\b.*\bhadir\b/.test(low)){
     const month=ctx.today.slice(0,7);
-    if(ctx.isAdmin&&/kelas|semua|hari ini/.test(low)&&!/absensiku|kehadiranku/.test(low)){
+    if(ctx.isAdmin&&/\bkelas\b|\bsemua\b|\bhari\s+ini\b/.test(low)&&!/\babsensiku\b|\bkehadiranku\b/.test(low)){
       const day=(ctx.attendance||{})[ctx.today]||{};
       const counts={H:0,I:0,S:0,A:0};
       (ctx.members||[]).forEach(m=>{if(counts[day[m.id]]!==undefined)counts[day[m.id]]++;});
@@ -4619,7 +4619,7 @@ function answerAssistant(question,ctx){
       +", Izin "+att.counts.I+", Sakit "+att.counts.S+", Alpa "+att.counts.A
       +" dari "+att.days+" hari sekolah yang tercatat.";
   }
-  if(/ranking|peringkat|juara|posisi/.test(low)){
+  if(/\branking(?:ku|mu|nya)?\b|\bperingkat(?:ku|mu|nya)?\b|\bjuara\b|\bposisi(?:ku|mu|nya)?\b/.test(low)){
     const rows=assistantRanking(ctx);
     if(!rows.length)return"Ranking belum bisa dihitung karena daftar anggota belum diisi.";
     let text="Ranking bulan ini:\n"+rows.slice(0,5).map((r,i)=>
@@ -4629,12 +4629,12 @@ function answerAssistant(question,ctx){
     if(pos>=0)text+="\nPosisimu sekarang peringkat "+(pos+1)+" dari "+rows.length+" siswa.";
     return text;
   }
-  if(/pemberitahuan|pengumuman|info terbaru|info kelas/.test(low)){
+  if(/\bpemberitahuan(?:nya)?\b|\bpengumuman(?:nya)?\b|\binfo\s+terbaru\b|\binfo\s+kelas\b/.test(low)){
     const rows=(ctx.announcements||[]).slice(0,3);
     if(!rows.length)return"Belum ada pemberitahuan kelas.";
     return"Pemberitahuan terbaru:\n"+rows.map(a=>"• "+a.title+" ("+fmtShort(a.date)+")\n  "+String(a.body||"").slice(0,240)).join("\n");
   }
-  if(/acara|kalender|ulang tahun|ultah/.test(low)){
+  if(/\bacara(?:nya)?\b|\bkalender(?:nya)?\b|\bulang\s+tahun\b|\bultah(?:nya)?\b/.test(low)){
     const upcoming=(ctx.events||[]).filter(e=>e.date>=ctx.today)
       .sort((a,b)=>String(a.date).localeCompare(String(b.date))).slice(0,3);
     const birthdays=(ctx.members||[]).filter(m=>/^\d{4}-\d{2}-\d{2}$/.test(m.birthday||""))
@@ -4651,7 +4651,7 @@ function answerAssistant(question,ctx){
       +birthdays.map(b=>"• "+fmtShort(b.next)+" — "+b.name).join("\n");
     return text;
   }
-  if(/cara|gimana|bagaimana|fitur|bisa apa|bantu apa|kegunaan|kemampuan/.test(low))
+  if(/\b(kamu|kau|anda)?\s*(bisa|dapat|mampu)\s+(apa|ngapain)\b|\b(fitur|kegunaan|kemampuan)(mu|\s+kamu)?\b|\bcara\s+(pakai|memakai|menggunakan)\s+(website|asisten|fitur|kca)\b|\bfitur\s+(website|kca|asisten)\b/.test(low))
     return"Aku bisa bantu cek kas minggu ini, status kasmu, saldo, pengeluaran, jadwal hari ini/besok, pakaian, absensi, ranking, pemberitahuan, acara, dan ulang tahun dari data kelas. Aku juga bisa bantu belajar dan pertanyaan umum, misalnya “Jelaskan fotosintesis” atau “Kirim aku soal MTQ yang mudah”. Coba tanya salah satunya ya.";
   return"Maaf, aku Asisten KCA yang fokus membantu info kelas dari website ini, bukan AI umum. Coba tanya: “Siapa belum bayar kas?”, “Jadwal besok apa?”, “Absensiku berapa persen?”, atau “Saldo kas berapa?”";
 }
@@ -4685,17 +4685,22 @@ function rememberAssistantChat(role,content){
 }
 function isLocalAssistantQuestion(q){
   const low=String(q||"").toLocaleLowerCase("id-ID");
-  return /^(halo|hai|hei|assalamualaikum|pagi|siang|sore|malam)\b/.test(low)
-    ||/email|nomor\s*(wa|whatsapp|hp|telepon)|log perubahan|riwayat perubahan|akun.*menunggu|password|sandi|kode akses/.test(low)
-    ||/pengingat admin|target tabungan|barang.*dipinjam|inventaris|barang kelas|voting|pemilihan kelas|laporan.*pdf|pdf.*kas/.test(low)
-    ||/saldo|total kas|kas minggu ini|belum bayar|sudah bayar|siapa.*bayar|status kas|kas.*(saya|ku)|riwayat kas|pengeluaran|kas keluar|belanja kelas/.test(low)
-    ||/jadwal|pelajaran|pakaian|seragam|absensi|kehadiran|ranking|peringkat|juara|posisi/.test(low)
-    ||/pemberitahuan|pengumuman|info terbaru|info kelas|acara|kalender|ulang tahun|ultah/.test(low)
-    ||/(struk|memori|album|notifikasi|bunyi|suara pemberitahuan|push).*(cara|gimana|bagaimana|upload|tambah|aktif|nyala)/.test(low)
-    ||/^(cara|gimana|bagaimana|fitur|bisa apa|bantu apa)\b/.test(low)
-    ||/\b(kamu|kau|anda)?\s*(bisa|dapat|mampu)\s+(apa|ngapain|bantu apa|membantu apa)\b/.test(low)
-    ||/\b(fitur|kegunaan|kemampuan)\s+(kamu|mu)\b/.test(low)
-    ||/^(fitur|kegunaan|kemampuan)(mu| kamu)?\b/.test(low);
+  /* Semua pola memakai batas kata: "kasih", "bekas", dan "kelas" tidak boleh
+     memicu kas, dan "acara" tidak boleh memicu cara. Kata "kelas" sendiri
+     juga bukan pemicu lokal; hanya frasa kelas yang spesifik di bawah. */
+  return /^(halo|hai|hei|assalamualaikum)\b/.test(low)
+    ||/^selamat\s+(pagi|siang|sore|malam)\b/.test(low)
+    ||/^(pagi|siang|sore|malam)[!. ]*$/.test(low)
+    ||/\bemail\b|\bnomor\s*(wa|whatsapp|hp|telepon)\b|\blog\s+perubahan\b|\briwayat\s+perubahan\b|\bakun\b.*\bmenunggu\b|\bpassword\b|\bsandi\b|\bkode\s+akses\b/.test(low)
+    ||/\bpengingat\s+admin\b|\bingatkan\s+admin\b|\bpengingat\s+pintar\b|\btarget\s+tabungan\b|\btabungan\s+kelas\b|\bbarang\b.*\bdipinjam\b|\binventaris(?:nya)?\b|\bbarang\s+kelas\b|\bvoting(?:nya)?\b|\bpemilihan\s+kelas\b|\blaporan\b.*\bpdf\b|\bpdf\b.*\bkas\b|\bcetak\b.*\bkas\b/.test(low)
+    ||/\bsaldo(?:ku|mu|nya)?\b|\bkas(?:ku|mu|nya)?\b|\bbelum\s+bayar\b|\bsudah\s+bayar\b|\bsiapa\b.*\bbayar\b|\bterkumpul\b|\bpengeluaran(?:nya)?\b|\bbelanja\s+kelas\b/.test(low)
+    ||/\bjadwal(?:ku|mu|nya)?\b|\bpelajaran(?:nya)?\b|\bpakaian(?:nya)?\b|\bseragam(?:nya)?\b|\babsensi(?:ku|mu|nya)?\b|\bkehadiran(?:ku|mu|nya)?\b|\bpersen\s+hadir\b|\bsiapa\b.*\bhadir\b|\branking(?:ku|mu|nya)?\b|\bperingkat(?:ku|mu|nya)?\b|\bjuara\b|\bposisi(?:ku|mu|nya)?\b/.test(low)
+    ||/\bpemberitahuan(?:nya)?\b|\bpengumuman(?:nya)?\b|\binfo\s+terbaru\b|\binfo\s+kelas\b|\bacara(?:nya)?\b|\bkalender(?:nya)?\b|\bulang\s+tahun\b|\bultah(?:nya)?\b/.test(low)
+    ||/\bstruk(?:nya)?\b/.test(low)
+    ||/\b(memori(?:nya)?|album\s+kelas|foto\s+kelas|video\s+kelas)\b.*\b(cara|gimana|bagaimana|upload|tambah)\b|\b(cara|gimana|bagaimana|upload|tambah)\b.*\b(memori(?:nya)?|album\s+kelas|foto\s+kelas|video\s+kelas)\b/.test(low)
+    ||/\b(notifikasi(?:nya)?|suara\s+pemberitahuan|bunyi\s+(notifikasi|pemberitahuan)|push\s+notification)\b.*\b(cara|gimana|bagaimana|aktif|nyala|aktifkan|nyalakan)\b|\b(cara|gimana|bagaimana|aktif|nyala|aktifkan|nyalakan)\b.*\b(notifikasi(?:nya)?|suara\s+pemberitahuan|push\s+notification)\b/.test(low)
+    ||/\b(kamu|kau|anda)?\s*(bisa|dapat|mampu)\s+(apa|ngapain|bantu\s+apa|membantu\s+apa)\b/.test(low)
+    ||/\b(fitur|kegunaan|kemampuan)(mu|\s+kamu)?\b|\bcara\s+(pakai|memakai|menggunakan)\s+(website|asisten|fitur|kca)\b|\bfitur\s+(website|kca|asisten)\b/.test(low);
 }
 function assistantClassContext(){
   const ctx=assistantContext();
@@ -4732,11 +4737,22 @@ function assistantThinking(){
   box.appendChild(div);box.scrollTop=box.scrollHeight;
   return div;
 }
+function assistantAiErrorCode(error){
+  /* Kode diagnosis aman untuk screenshot: hanya kode pendek yang dikenal,
+     tidak pernah token, email, atau data pribadi. */
+  if(error&&error.name==="AbortError")return"timeout";
+  const raw=String(error&&error.message||"").trim().toLowerCase();
+  if(/^[a-z][a-z0-9_]{1,39}$/.test(raw))return raw;
+  if(/^http_\d{3}$/.test(raw))return raw;
+  if(error&&error.name==="TypeError")return"network";
+  return"unknown";
+}
 async function askGeneralAi(q,fromVoice){
   const endpoint=assistantAiEndpoint();
   if(!endpoint){
     const local=answerAssistant(q);
-    const reply=local+"\n\nAI umum belum disambungkan, jadi sekarang aku masih mode lokal dari data kelas.";
+    const reply=(local&&!/fokus membantu info kelas/.test(local)?local+"\n\n":"")
+      +"AI umum belum disambungkan, jadi sekarang aku masih mode lokal dari data kelas.\n(kode: ai_not_configured)";
     rememberAssistantChat("assistant",reply);
     assistantReply(reply,fromVoice);
     return;
@@ -4752,6 +4768,7 @@ async function askGeneralAi(q,fromVoice){
   try{
     if(typeof window.kbIdToken!=="function")throw new Error("login_required");
     const token=await window.kbIdToken();
+    if(!token)throw new Error("login_required");
     const controller=("AbortController" in window)?new AbortController():null;
     const timer=controller?setTimeout(()=>controller.abort(),45000):0;
     let response;
@@ -4766,6 +4783,10 @@ async function askGeneralAi(q,fromVoice){
         }),
         signal:controller?controller.signal:undefined
       });
+    }catch(fetchError){
+      if(fetchError&&fetchError.name==="AbortError")throw new Error("timeout");
+      if(fetchError&&fetchError.name==="TypeError")throw new Error("network");
+      throw fetchError;
     }finally{if(timer)clearTimeout(timer);}
     const data=await response.json().catch(()=>({}));
     if(!response.ok||!data.reply)throw new Error(data.error||("http_"+response.status));
@@ -4775,18 +4796,27 @@ async function askGeneralAi(q,fromVoice){
     assistantReply(reply,fromVoice);
   }catch(e){
     thinking.remove();
-    const code=String(e&&e.message||"");
+    const code=assistantAiErrorCode(e);
     const local=answerAssistant(q);
-    const fallback=/quota|rate_limited|429/.test(code)
+    const fallback=/^(quota_exhausted|rate_limited)$/.test(code)
       ?"Kuota AI gratis hari ini lagi habis atau terlalu banyak pertanyaan. Asisten lokal tetap bisa bantu info kelas, dan AI umum aktif lagi setelah kuota reset."
-      :/not_approved|login_required|invalid_token/.test(code)
+      :/^(not_approved|login_required|invalid_token)$/.test(code)
         ?"AI umum hanya untuk akun KCA yang sudah disetujui. Asisten lokal tetap bisa bantu info kelas yang boleh kamu lihat."
-        :/ai_empty_reply/.test(code)
+        :code==="ai_empty_reply"
           ?"AI umum lagi kosong jawabannya. Coba tanya lagi sebentar ya, asisten lokal tetap bisa bantu info kelas."
-          :"AI umum sedang tidak bisa dihubungi. Asisten lokal tetap jalan ya.";
-    /* Jawaban lokal yang memang cukup ditampilkan sendiri, tanpa ditempeli
-       pesan AI umum tidak bisa dihubungi. */
-    const reply=local&&!/fokus membantu info kelas/.test(local)?local:fallback;
+          :code==="ai_binding_missing"
+            ?"Binding AI di Worker belum aktif, jadi AI umum belum bisa menjawab. Asisten lokal tetap jalan ya."
+            :code==="timeout"
+              ?"AI umum kelamaan menjawab, jadi permintaannya dihentikan. Coba tanya lagi sebentar ya, asisten lokal tetap jalan."
+              :code==="network"
+                ?"Jaringan ke AI umum lagi gagal. Cek koneksi lalu coba lagi ya, asisten lokal tetap jalan."
+                :"AI umum sedang tidak bisa dihubungi. Asisten lokal tetap jalan ya.";
+    /* Jawaban lokal yang memang cukup ditampilkan sendiri. Bila tidak cukup,
+       pesan fallback selalu membawa kode aman agar screenshot berikutnya
+       langsung menunjukkan penyebabnya. */
+    const reply=local&&!/fokus membantu info kelas/.test(local)
+      ?local
+      :fallback+"\n(kode: "+code+")";
     rememberAssistantChat("assistant",reply);
     assistantReply(reply,fromVoice);
   }finally{
@@ -4916,8 +4946,8 @@ function parseKasCommand(question,ctx){
   ctx=ctx||assistantContext();
   const raw=String(question||"").trim();
   const low=raw.toLocaleLowerCase("id-ID");
-  if(!/(bayar|setor|catat).*(kas|iuran)|(kas|iuran).*(bayar|setor)/.test(low))return null;
-  if(/siapa|belum|sudah bayar kas minggu|status/.test(low)&&!/catat/.test(low))return null;
+  if(!/\b(bayar|membayar|setor|menyetor|catat|catatkan)\b.*\b(kas|iuran)\b|\b(kas|iuran)\b.*\b(bayar|membayar|setor|menyetor)\b/.test(low))return null;
+  if(/\bsiapa\b|\bbelum\b|\bsudah\s+bayar\s+kas\s+minggu\b|\bstatus\b/.test(low)&&!/\bcatat\b|\bcatatkan\b/.test(low))return null;
   let date=ctx.today,dateText="";
   const months={januari:1,jan:1,februari:2,feb:2,maret:3,mar:3,april:4,apr:4,mei:5,juni:6,jun:6,
     juli:7,jul:7,agustus:8,agu:8,ags:8,september:9,sep:9,sept:9,oktober:10,okt:10,
@@ -5335,7 +5365,7 @@ function buildShoppingList(budget,goal){
 function adminAdvisorAnswer(question,ctx){
   ctx=ctx||assistantContext();
   const low=String(question||"").toLocaleLowerCase("id-ID");
-  const isAdvisor=/beli apa|rekomendasi|daftar belanja|budget|anggaran|prioritas|pengeluaran.*(bagus|prioritas)|barang.*(murah|bagus)|arahan|langkah admin|kerja admin|cek apa dulu/.test(low);
+  const isAdvisor=/\bbeli\s+apa\b|\brekomendasi\b|\bdaftar\s+belanja\b|\bbudget\b|\banggaran\b|\bprioritas\b|\bpengeluaran(?:nya)?\b.*\b(bagus|prioritas)\b|\bbarang\b.*\b(murah|bagus)\b|\barahan\s+(admin|belanja|kelas)\b|\blangkah\s+admin\b|\bkerja\s+admin\b|\bcek\s+apa\s+dulu\b/.test(low);
   if(!isAdvisor)return null;
   if(!ctx.isAdmin)
     return"Mode Penasihat Admin khusus admin, jadi arahan belanja dan pengelolaan kas tidak aku tampilkan ke siswa. Kamu bisa tanya status kas, jadwal, absensi, ranking, atau info kelas.";
@@ -5344,7 +5374,7 @@ function adminAdvisorAnswer(question,ctx){
   const month=ctx.today.slice(0,7);
   const expenseMonth=(ctx.transactions||[]).filter(t=>t.type==="keluar"&&String(t.date).startsWith(month))
     .reduce((s,t)=>s+(Number(t.amount)||0),0);
-  if(/prioritas|langkah admin|kerja admin|cek apa dulu|minggu ini apa|bulan ini apa/.test(low)&&!/beli|belanja|budget/.test(low)){
+  if(/\bprioritas\b|\blangkah\s+admin\b|\bkerja\s+admin\b|\bcek\s+apa\s+dulu\b|\bminggu\s+ini\s+apa\b|\bbulan\s+ini\s+apa\b/.test(low)&&!/\bbeli\b|\bbelanja\b|\bbudget\b/.test(low)){
     const day=(ctx.attendance||{})[ctx.today]||{};
     const marked=(ctx.members||[]).filter(m=>["H","I","S","A"].includes(day[m.id])).length;
     return"Prioritas admin sekarang:\n"
@@ -5354,11 +5384,11 @@ function adminAdvisorAnswer(question,ctx){
       +"4. Catat pengeluaran pakai AI Struk Pengeluaran supaya ada bukti foto.\n"
       +"5. Cek pemberitahuan terbaru dan buat info baru bila ada pengumuman penting.";
   }
-  if(/cara|langkah/.test(low)&&/kas belum|cek kas/.test(low))
+  if(/\bcara\b|\blangkah\b/.test(low)&&/\bkas\s+belum\b|\bcek\s+kas\b/.test(low))
     return"Cek kas belum bayar: buka Uang Kas → lihat Minggu Ini → yang statusnya Belum bayar/cicil. Untuk pengingat, pakai Pengingat Kas WhatsApp di halaman yang sama.";
-  if(/cara|langkah/.test(low)&&/pemberitahuan|pengumuman/.test(low))
+  if(/\bcara\b|\blangkah\b/.test(low)&&/\bpemberitahuan(?:nya)?\b|\bpengumuman(?:nya)?\b/.test(low))
     return"Buat pemberitahuan: buka menu Pemberitahuan → isi judul dan isi → Simpan. Siswa yang disetujui akan melihatnya, dan suara notifikasi berbunyi bila mereka mengaktifkannya.";
-  if(/cara|langkah/.test(low)&&/absensi/.test(low))
+  if(/\bcara\b|\blangkah\b/.test(low)&&/\babsensi(?:ku|mu|nya)?\b/.test(low))
     return"Cek absensi: buka Absensi → pilih tanggal → tandai H/I/S/A tiap siswa. Persen hadir dan ranking ikut terupdate.";
   const parsed=parseAdminBudget(question,ctx);
   let budget=parsed.budget;
@@ -5387,7 +5417,7 @@ function adminAdvisorAnswer(question,ctx){
   return text;
 }
 
-window.__kbAiTest={parseReceiptText,answerAssistant,receiptDuplicate,parseKasCommand,matchKasMember,indonesianWordAmount,parseAdminBudget,buildShoppingList,adminAdvisorAnswer};
+window.__kbAiTest={parseReceiptText,answerAssistant,isLocalAssistantQuestion,assistantAiErrorCode,receiptDuplicate,parseKasCommand,matchKasMember,indonesianWordAmount,parseAdminBudget,buildShoppingList,adminAdvisorAnswer};
 
 /* ---------- rekap bulanan ---------- */
 function renderRecap(){

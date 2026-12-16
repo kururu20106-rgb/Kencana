@@ -4,7 +4,9 @@
  * - Tidak ada API key di browser/GitHub. Model dipanggil lewat binding AI
  *   milik akun Cloudflare pemilik Worker.
  * - Hanya origin website KCA dan localhost uji yang boleh memakai CORS.
- * - Wajib Firebase ID token valid + akun KCA berstatus disetujui.
+ * - GET health dari origin yang diizinkan hanya melaporkan binding/model,
+ *   tanpa auth, rahasia, atau data pengguna.
+ * - POST wajib Firebase ID token valid + akun KCA berstatus disetujui.
  * - Isi chat dan data pribadi tidak ditulis ke log oleh kode ini.
  */
 
@@ -59,7 +61,7 @@ function isAllowedOrigin(origin) {
 function corsHeaders(origin) {
   return {
     "Access-Control-Allow-Origin": origin,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Authorization, Content-Type",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
@@ -374,6 +376,16 @@ async function handleRequest(request, env, fetchImpl = fetch) {
   }
   if (request.method === "OPTIONS") {
     return new Response(null, { status: 204, headers: corsHeaders(origin) });
+  }
+  if (request.method === "GET") {
+    // Health aman untuk diagnosis dari luar: hanya status binding dan nama
+    // model publik. Tidak ada auth, rahasia, token, atau data pengguna.
+    return jsonResponse(origin, 200, {
+      ok: true,
+      ai_binding: Boolean(env && env.AI && typeof env.AI.run === "function"),
+      model: (env && env.AI_MODEL) || DEFAULT_MODEL,
+      fallback_model: (env && env.AI_FALLBACK_MODEL) || FALLBACK_MODEL,
+    });
   }
   if (request.method !== "POST") {
     return jsonResponse(origin, 405, { error: "method_not_allowed" });

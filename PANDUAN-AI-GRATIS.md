@@ -112,3 +112,22 @@ akun Cloudflare perlu menempel ulang kodenya sendiri:
 7. Binding `AI` tidak perlu dibuat ulang.
 8. Buka website KCA, login akun yang sudah disetujui, lalu coba tanya
    “Kirim aku soal MTQ yang mudah”.
+
+## Kode error dan cek health Worker
+
+Bila AI umum gagal, pesan di Asisten KCA sekarang menampilkan kode aman,
+misalnya `(kode: ai_model_error)`. Kode itu aman dikirim lewat screenshot;
+isinya bukan token atau data pribadi. Arti kode yang umum:
+
+- `ai_binding_missing`: binding Workers AI bernama `AI` belum aktif.
+- `ai_model_error`: model utama dan cadangan error.
+- `ai_empty_reply`: model utama dan cadangan sama-sama menjawab kosong.
+- `quota_exhausted`: kuota AI gratis hari itu habis.
+- `timeout`: AI kelamaan menjawab.
+- `network`: jaringan browser gagal menghubungi Worker.
+- `http_502` dan sejenisnya: Worker menjawab dengan status HTTP itu.
+
+Worker juga punya cek health aman: permintaan `GET` dari origin website KCA
+mengembalikan JSON berisi `ok`, `ai_binding`, `model`, dan `fallback_model`,
+tanpa login dan tanpa rahasia. Origin lain tetap ditolak, dan pertanyaan AI
+lewat `POST` tetap wajib login akun yang sudah disetujui.

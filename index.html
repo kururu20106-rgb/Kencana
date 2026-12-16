@@ -4651,8 +4651,8 @@ function answerAssistant(question,ctx){
       +birthdays.map(b=>"• "+fmtShort(b.next)+" — "+b.name).join("\n");
     return text;
   }
-  if(/cara|gimana|bagaimana|fitur|bisa apa|bantu apa/.test(low))
-    return"Aku bisa bantu cek kas minggu ini, status kasmu, saldo, pengeluaran, jadwal hari ini/besok, pakaian, absensi, ranking, pemberitahuan, acara, dan ulang tahun. Coba tanya salah satunya ya.";
+  if(/cara|gimana|bagaimana|fitur|bisa apa|bantu apa|kegunaan|kemampuan/.test(low))
+    return"Aku bisa bantu cek kas minggu ini, status kasmu, saldo, pengeluaran, jadwal hari ini/besok, pakaian, absensi, ranking, pemberitahuan, acara, dan ulang tahun dari data kelas. Aku juga bisa bantu belajar dan pertanyaan umum, misalnya “Jelaskan fotosintesis” atau “Kirim aku soal MTQ yang mudah”. Coba tanya salah satunya ya.";
   return"Maaf, aku Asisten KCA yang fokus membantu info kelas dari website ini, bukan AI umum. Coba tanya: “Siapa belum bayar kas?”, “Jadwal besok apa?”, “Absensiku berapa persen?”, atau “Saldo kas berapa?”";
 }
 let assistantWelcomed=false;
@@ -4692,7 +4692,10 @@ function isLocalAssistantQuestion(q){
     ||/jadwal|pelajaran|pakaian|seragam|absensi|kehadiran|ranking|peringkat|juara|posisi/.test(low)
     ||/pemberitahuan|pengumuman|info terbaru|info kelas|acara|kalender|ulang tahun|ultah/.test(low)
     ||/(struk|memori|album|notifikasi|bunyi|suara pemberitahuan|push).*(cara|gimana|bagaimana|upload|tambah|aktif|nyala)/.test(low)
-    ||/^(cara|gimana|bagaimana|fitur|bisa apa|bantu apa)\b/.test(low);
+    ||/^(cara|gimana|bagaimana|fitur|bisa apa|bantu apa)\b/.test(low)
+    ||/\b(kamu|kau|anda)?\s*(bisa|dapat|mampu)\s+(apa|ngapain|bantu apa|membantu apa)\b/.test(low)
+    ||/\b(fitur|kegunaan|kemampuan)\s+(kamu|mu)\b/.test(low)
+    ||/^(fitur|kegunaan|kemampuan)(mu| kamu)?\b/.test(low);
 }
 function assistantClassContext(){
   const ctx=assistantContext();
@@ -4778,8 +4781,12 @@ async function askGeneralAi(q,fromVoice){
       ?"Kuota AI gratis hari ini lagi habis atau terlalu banyak pertanyaan. Asisten lokal tetap bisa bantu info kelas, dan AI umum aktif lagi setelah kuota reset."
       :/not_approved|login_required|invalid_token/.test(code)
         ?"AI umum hanya untuk akun KCA yang sudah disetujui. Asisten lokal tetap bisa bantu info kelas yang boleh kamu lihat."
-        :"AI umum sedang tidak bisa dihubungi. Asisten lokal tetap jalan ya.";
-    const reply=local&&!/fokus membantu info kelas/.test(local)?local+"\n\n"+fallback:fallback;
+        :/ai_empty_reply/.test(code)
+          ?"AI umum lagi kosong jawabannya. Coba tanya lagi sebentar ya, asisten lokal tetap bisa bantu info kelas."
+          :"AI umum sedang tidak bisa dihubungi. Asisten lokal tetap jalan ya.";
+    /* Jawaban lokal yang memang cukup ditampilkan sendiri, tanpa ditempeli
+       pesan AI umum tidak bisa dihubungi. */
+    const reply=local&&!/fokus membantu info kelas/.test(local)?local:fallback;
     rememberAssistantChat("assistant",reply);
     assistantReply(reply,fromVoice);
   }finally{

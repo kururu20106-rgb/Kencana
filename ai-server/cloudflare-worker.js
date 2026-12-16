@@ -9,6 +9,9 @@
  */
 
 const DEFAULT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
+// Model cadangan gratis bila model utama menjawab kosong atau error
+// (bukan karena kuota habis). Hanya dicoba satu kali.
+const FALLBACK_MODEL = "@cf/google/gemma-3-12b-it";
 const FIREBASE_PROJECT_ID = "kencana-7b568";
 const FIREBASE_DB_URL =
   "https://kencana-7b568-default-rtdb.asia-southeast1.firebasedatabase.app";
@@ -20,7 +23,7 @@ const MAX_MESSAGE_CHARS = 1200;
 const MAX_HISTORY_MESSAGES = 8;
 const MAX_HISTORY_CHARS = 1200;
 const MAX_CONTEXT_CHARS = 4000;
-const MAX_OUTPUT_TOKENS = 500;
+const MAX_OUTPUT_TOKENS = 700;
 const RATE_LIMIT_PER_MINUTE = 12;
 const RATE_LIMIT_PER_DAY = 160;
 
@@ -277,21 +280,91 @@ function sanitizeHistory(rawHistory) {
     .filter(Boolean);
 }
 
+function stripThinking(text) {
+  return String(text || "")
+    .replace(/<think>[\s\S]*?<\/think>/gi, "")
+    .replace(/<\|channel\|?>thought[\s\S]*?<\|channel\|?>final/gi, "")
+    .trim();
+}
+
 function extractAiText(result) {
   if (!result) return "";
-  if (typeof result === "string") return result.trim();
-  if (typeof result.response === "string") return result.response.trim();
-  const choice = result.choices && result.choices[0];
-  if (choice && choice.message && typeof choice.message.content === "string") {
-    return choice.message.content.trim();
+  if (typeof result === "string") return stripThinking(result);
+  if (typeof result.response === "string") return stripThinking(result.response);
+  if (result.result && typeof result.result.response === "string") {
+    return stripThinking(result.result.response);
   }
-  if (choice && typeof choice.text === "string") return choice.text.trim();
+  if (typeof result.output_text === "string") return stripThinking(result.output_text);
+  if (typeof result.text === "string") return stripThinking(result.text);
+  const choice = result.choices && result.choices[0];
+  if (choice && choice.message) {
+    const content = choice.message.content;
+    if (typeof content === "string") return stripThinking(content);
+    if (Array.isArray(content)) {
+      return stripThinking(
+        content
+          .map((part) =>
+            typeof part === "string"
+              ? part
+              : part && typeof part.text === "string"
+                ? part.text
+                : "",
+          )
+          .join(""),
+      );
+    }
+  }
+  if (choice && typeof choice.text === "string") return stripThinking(choice.text);
   return "";
 }
 
 function isQuotaError(error) {
   const text = String((error && error.message) || error || "").toLowerCase();
   return /quota|neuron|rate limit|too many|429|daily.*limit|limit.*exceed/.test(text);
+}
+
+async function runAiModel(env, model, messages) {
+  const params = {
+    messages,
+    max_tokens: MAX_OUTPUT_TOKENS,
+    temperature: 0.7,
+  };
+  // Gemma 4 adalah reasoning model: tanpa mematikan thinking, token bisa
+  // habis untuk berpikir dan jawaban akhirnya kosong (empty_ai_reply).
+  // Dokumentasi Cloudflare memakai chat_template_kwargs enable_thinking:false.
+  if (/gemma-4/i.test(model)) {
+    params.chat_template_kwargs = { enable_thinking: false };
+  }
+  const result = await env.AI.run(model, params);
+  return extractAiText(result);
+}
+
+// Coba model utama; bila kosong/error non-kuota, coba model cadangan sekali.
+// Kuota habis tidak diulang agar tidak membakar sisa kuota percuma.
+// Melempar Error dengan message kode aman: quota_exhausted, ai_empty_reply,
+// atau ai_model_error. Tidak ada token/data pengguna di kode error.
+async function runAiWithFallback(env, messages) {
+  const primary = env.AI_MODEL || DEFAULT_MODEL;
+  const fallback = env.AI_FALLBACK_MODEL || FALLBACK_MODEL;
+  let primaryError = null;
+  try {
+    const reply = await runAiModel(env, primary, messages);
+    if (reply) return { reply, model: primary };
+    primaryError = new Error("ai_empty_reply");
+  } catch (error) {
+    if (isQuotaError(error)) throw new Error("quota_exhausted");
+    primaryError = error;
+  }
+  if (!fallback || fallback === primary) throw primaryError;
+  try {
+    const reply = await runAiModel(env, fallback, messages);
+    if (reply) return { reply, model: fallback };
+    throw new Error("ai_empty_reply");
+  } catch (error) {
+    if (isQuotaError(error)) throw new Error("quota_exhausted");
+    if (error && error.message === "ai_empty_reply") throw error;
+    throw new Error("ai_model_error");
+  }
 }
 
 async function handleRequest(request, env, fetchImpl = fetch) {
@@ -374,32 +447,29 @@ async function handleRequest(request, env, fetchImpl = fetch) {
       : "\nTidak ada konteks kelas tambahan.");
 
   try {
-    const result = await env.AI.run(env.AI_MODEL || DEFAULT_MODEL, {
-      messages: [
-        { role: "system", content: system },
-        ...history,
-        { role: "user", content: message },
-      ],
-      max_tokens: MAX_OUTPUT_TOKENS,
-      temperature: 0.7,
-    });
-    const reply = extractAiText(result);
-    if (!reply) throw new Error("empty_ai_reply");
+    const { reply, model } = await runAiWithFallback(env, [
+      { role: "system", content: system },
+      ...history,
+      { role: "user", content: message },
+    ]);
     return jsonResponse(origin, 200, {
       reply: reply.slice(0, 6000),
-      model: env.AI_MODEL || DEFAULT_MODEL,
+      model,
       role: account.role,
     });
   } catch (error) {
-    if (isQuotaError(error)) {
+    const code = error && error.message;
+    if (code === "quota_exhausted") {
       return jsonResponse(origin, 429, {
         error: "quota_exhausted",
         message:
           "Kuota AI gratis hari ini habis. Asisten lokal tetap bisa dipakai, AI umum aktif lagi setelah kuota reset.",
       });
     }
+    // Kode spesifik yang aman untuk diagnosis: ai_empty_reply (model utama
+    // dan cadangan sama-sama kosong) atau ai_model_error (model error).
     return jsonResponse(origin, 502, {
-      error: "ai_unavailable",
+      error: code === "ai_empty_reply" ? "ai_empty_reply" : "ai_model_error",
       message: "AI umum sedang tidak bisa dihubungi. Asisten lokal tetap bisa dipakai.",
     });
   }
@@ -417,6 +487,10 @@ export const __test = {
   verifyFirebaseIdToken,
   sanitizeContext,
   sanitizeHistory,
+  extractAiText,
+  runAiWithFallback,
+  DEFAULT_MODEL,
+  FALLBACK_MODEL,
   resetRateLimit() {
     rateBuckets.clear();
   },

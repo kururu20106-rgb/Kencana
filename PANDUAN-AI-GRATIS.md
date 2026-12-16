@@ -7,7 +7,10 @@ bisa memakai Asisten KCA lokal sebelum langkah ini selesai.
 
 - Paket Free Workers AI memberi alokasi **10.000 Neurons per hari**.
 - Kuota reset setiap hari pukul **00.00 UTC**, yaitu **07.00 WIB**.
-- Model yang dipakai: `@cf/google/gemma-4-26b-a4b-it`.
+- Model utama: `@cf/google/gemma-4-26b-a4b-it` dengan thinking dimatikan
+  (`enable_thinking: false`) agar jawabannya tidak kosong. Bila model utama
+  kosong atau error, Worker mencoba model cadangan gratis
+  `@cf/google/gemma-3-12b-it` satu kali.
 - Pertanyaan data kelas yang pasti, misalnya saldo kas dan jadwal, tetap
   dijawab lokal oleh website agar akurat dan hemat kuota.
 - Kalau kuota gratis habis, AI umum berhenti sementara sampai reset.
@@ -91,3 +94,21 @@ Jangan kirim:
 3. Cek kuota Workers AI hari itu belum habis.
 4. Coba pertanyaan data kelas, misalnya “Saldo kas berapa?” untuk memastikan
    asisten lokal tetap jalan.
+
+## Memperbarui kode Worker yang sudah jalan
+
+Kode Worker di GitHub **tidak** otomatis mengubah Worker yang live di
+Cloudflare. Setiap ada perbaikan `ai-server/cloudflare-worker.js`, pemilik
+akun Cloudflare perlu menempel ulang kodenya sendiri:
+
+1. Buka https://dash.cloudflare.com/ lalu login.
+2. Buka **Workers & Pages** → Worker `kca-ai-gratis`.
+3. Pilih **Edit code**.
+4. Hapus semua kode lama di editor (di HP: putar mendatar, pakai menu
+   **Command Palette** → `>Select All`, lalu hapus).
+5. Salin seluruh isi terbaru `ai-server/cloudflare-worker.js` dari repo
+   Kencana, lalu tempel ke editor.
+6. Tekan **Deploy** dan tunggu sampai selesai.
+7. Binding `AI` tidak perlu dibuat ulang.
+8. Buka website KCA, login akun yang sudah disetujui, lalu coba tanya
+   “Kirim aku soal MTQ yang mudah”.

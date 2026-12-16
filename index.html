@@ -1526,6 +1526,136 @@ html[data-theme="dark"] .assistant-mic{color:#0c1420}
 .assistant-voice-actions{display:flex;gap:8px;flex-wrap:wrap}
 .assistant-voice-actions .btn{flex:1 1 130px;min-height:50px}
 .assistant-voice-note{margin:0;color:var(--muted);font-size:12.5px;line-height:1.45;font-weight:750}
+
+
+/* ===== Asisten KCA lega: lembar hampir penuh layar di HP ===== */
+.assistant-panel{
+  --assistant-vv-height:100dvh;--assistant-vv-top:0px;
+  right:16px;bottom:calc(var(--nav-h) + 16px);
+  width:min(540px,calc(100vw - 32px));
+  height:min(780px,calc(var(--assistant-vv-height) - var(--nav-h) - 32px));
+  min-height:min(520px,calc(var(--assistant-vv-height) - 24px));
+  border-radius:32px;
+}
+html.assistant-open .assistant-fab{display:none!important}
+.assistant-top{flex:none;gap:11px;padding:13px 15px}
+.assistant-avatar{width:44px;height:44px;border-radius:15px;font-size:23px}
+.assistant-top>div{min-width:0;flex:1}
+.assistant-top h3{font-size:19px;line-height:1.15}
+.assistant-top p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.assistant-close{width:48px;height:48px}
+.assistant-quick{flex:none;gap:8px;padding:11px 14px 10px;overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
+.assistant-quick button{scroll-snap-align:start;min-height:44px;padding:9px 15px;font-size:13.5px;white-space:nowrap}
+.assistant-messages{flex:1 1 auto;min-height:0;padding:16px;gap:12px;scroll-padding-bottom:18px}
+.assistant-msg{max-width:90%;padding:14px 16px;border-radius:21px;line-height:1.62;font-size:15px}
+.assistant-msg.bot{width:fit-content;max-width:94%}
+.assistant-msg.user{max-width:86%}
+.assistant-confirm{padding:17px;border-radius:23px;line-height:1.62}
+.assistant-confirm-actions{gap:10px;margin-top:15px}
+.assistant-confirm-actions .btn{min-height:58px}
+.assistant-voice-row{flex:none;gap:10px;padding:9px 14px 0;align-items:center}
+.assistant-voice-toggle{flex:none;min-height:46px;padding:9px 14px}
+.assistant-voice-status{font-size:12.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.assistant-voice-settings{flex:none;margin:9px 14px 0;border-radius:19px}
+.assistant-voice-settings summary{min-height:46px;padding:9px 14px}
+.assistant-voice-settings[open] .assistant-voice-body{max-height:min(300px,36dvh);overflow-y:auto;overscroll-behavior:contain}
+.assistant-voice-body{gap:13px;padding:4px 14px 15px}
+.assistant-form{flex:none;display:grid;grid-template-columns:58px minmax(0,1fr) 78px;align-items:end;gap:10px;
+  padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px))}
+.assistant-form textarea{width:100%;height:58px;min-height:58px;max-height:104px;overflow-y:auto;padding:14px 15px;border-radius:19px;font-size:16px;line-height:1.45}
+.assistant-mic{width:58px;height:58px;min-height:58px;border-radius:19px}
+.assistant-send{min-width:78px;min-height:58px;border-radius:19px;padding-inline:12px}
+@media(max-width:700px),(max-width:1100px) and (min-height:1400px) and (orientation:portrait){
+  .assistant-panel{
+    left:8px;right:8px;width:auto;
+    top:calc(var(--assistant-vv-top) + max(8px,env(safe-area-inset-top,0px)));
+    bottom:auto;
+    height:calc(var(--assistant-vv-height) - max(8px,env(safe-area-inset-top,0px)) - max(8px,env(safe-area-inset-bottom,0px)));
+    min-height:0;border-radius:28px;
+  }
+  .assistant-top{padding:11px 13px}
+  .assistant-avatar{width:42px;height:42px}
+  .assistant-quick{padding:10px 12px 9px}
+  .assistant-messages{padding:14px 12px}
+  .assistant-msg{font-size:15px;padding:13px 15px}
+  .assistant-msg.bot{max-width:96%}
+  .assistant-msg.user{max-width:88%}
+  .assistant-voice-row{padding-inline:12px}
+  .assistant-voice-settings{margin-inline:12px}
+  .assistant-form{grid-template-columns:56px minmax(0,1fr) 72px;gap:9px;padding-inline:12px}
+  .assistant-mic{width:56px;height:58px}
+  .assistant-send{min-width:72px}
+  .assistant-fab{right:12px;bottom:calc(var(--nav-h) + 12px)}
+}
+@media(max-width:380px){
+  .assistant-top p{display:none}
+  .assistant-voice-status{display:none}
+  .assistant-voice-toggle{width:100%}
+  .assistant-form{grid-template-columns:54px minmax(0,1fr) 68px}
+  .assistant-mic{width:54px}
+  .assistant-send{min-width:68px;padding-inline:8px}
+}
+
+/* ===== Fitur bermanfaat: target, inventaris, voting, PDF, pengingat ===== */
+.feature-home-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.feature-home-card{min-height:132px;border:1px solid var(--line);border-radius:24px;padding:16px;text-align:left;
+  background:linear-gradient(150deg,var(--surface2),var(--surface));box-shadow:var(--shadow-sm);color:var(--ink)}
+.feature-home-card i{display:block;font-size:28px;font-style:normal;margin-bottom:8px}
+.feature-home-card b{display:block;font-size:16px;line-height:1.25}
+.feature-home-card small{display:block;margin-top:5px;color:var(--muted);font-weight:700;line-height:1.35}
+.smart-reminders{margin-top:18px;padding:18px}
+.smart-reminders>.row.between{align-items:flex-start}
+.smart-reminders>.row.between>div{min-width:0;flex:1}
+.smart-reminders>.row.between>.chip{flex:none;white-space:nowrap}
+.smart-reminder-list{display:grid;gap:10px;margin-top:12px}
+.smart-reminder{width:100%;display:flex;gap:12px;align-items:center;text-align:left;border:1px solid var(--line);
+  border-radius:18px;padding:13px 14px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm)}
+.smart-reminder .ico{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:var(--info-bg);font-size:21px}
+.smart-reminder b{display:block}.smart-reminder small{display:block;color:var(--muted);font-weight:700;margin-top:2px;line-height:1.35}
+.feature-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.feature-tabs::-webkit-scrollbar{display:none}
+.feature-tabs button{flex:none;min-height:50px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;
+  background:var(--surface);color:var(--ink);font-weight:950;box-shadow:var(--shadow-sm)}
+.feature-section{scroll-margin-top:96px;scroll-margin-bottom:calc(var(--nav-h) + 90px)}
+.feature-form{position:relative;z-index:2;scroll-margin-bottom:calc(var(--nav-h) + 96px)}
+.feature-form .btn.primary{width:100%;min-height:60px;font-size:16px;pointer-events:auto!important;touch-action:manipulation}
+.feature-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.feature-actions .btn{min-height:48px}
+.target-card,.inventory-card,.poll-card{align-items:flex-start}
+.target-main,.inventory-main,.poll-main{flex:1;min-width:0}
+.feature-meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.feature-progress{margin-top:12px}
+.feature-photo{flex:none;width:72px;height:72px;border-radius:18px;object-fit:cover;background:var(--info-bg);border:1px solid var(--line)}
+.inventory-tools{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:10px;margin-bottom:14px}
+.inventory-tools input,.inventory-tools select{width:100%;min-height:54px}
+.poll-options{display:grid;gap:10px;margin-top:14px}
+.poll-choice{width:100%;min-height:58px;display:flex;align-items:center;gap:11px;text-align:left;border:1.5px solid var(--line);
+  border-radius:18px;padding:12px 14px;background:var(--surface);color:var(--ink);font-weight:900}
+.poll-choice.selected{border-color:var(--blue);background:var(--info-bg);box-shadow:inset 0 0 0 1px var(--blue)}
+.poll-choice:disabled{opacity:.72}
+.poll-choice .grow{flex:1;min-width:0}.poll-result-bar{height:9px;border-radius:999px;background:var(--surface);box-shadow:var(--inset);overflow:hidden;margin-top:7px}
+.poll-result-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sky),var(--blue));border-radius:999px}
+.pdf-report{display:none}
+@media(max-width:640px){
+  .feature-home-grid{grid-template-columns:1fr}.feature-home-card{min-height:104px}
+  .inventory-tools{grid-template-columns:1fr}.feature-actions{width:100%;justify-content:flex-start}
+  .target-card,.inventory-card,.poll-card{flex-wrap:wrap}.feature-photo{width:64px;height:64px}
+}
+@media print{
+  @page{size:A4;margin:14mm}
+  body{background:#fff!important;color:#10233f!important}
+  .topbar,.bottom-nav,.assistant-fab,.assistant-panel,.orbit-overlay,.toast,.notif-card,.welcome-overlay,.login-view,main.wrap{display:none!important}
+  .pdf-report{display:block!important;color:#10233f;font-family:Arial,sans-serif;font-size:12px;line-height:1.45}
+  .pdf-report h1{font-size:24px;margin:0 0 4px}.pdf-report h2{font-size:16px;margin:20px 0 8px}
+  .pdf-report table{width:100%;border-collapse:collapse;margin:8px 0 14px}
+  .pdf-report th,.pdf-report td{border:1px solid #b8c7dc;padding:6px 7px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+  .pdf-report th{background:#e3efff}.pdf-report .num{text-align:right;white-space:nowrap}
+  .pdf-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+  .pdf-summary div{border:1px solid #b8c7dc;border-radius:10px;padding:9px;background:#f4f8ff}
+  .pdf-summary b{display:block;font-size:15px}.pdf-thumb{width:72px;height:72px;object-fit:cover;border-radius:8px}
+  .pdf-report tr{break-inside:avoid}.pdf-note{color:#52657d}
+}
 </style>
 </head>
 <body>
@@ -1634,6 +1764,8 @@ html[data-theme="dark"] .assistant-mic{color:#0c1420}
     <section class="page" id="page-beranda" aria-label="Beranda">
       <div id="stuHome"></div>
       <div id="admHome"></div>
+      <div id="smartReminderHome"></div>
+      <div id="featureHomeCards"></div>
       <div class="hero">
         <h2 class="split-title" id="heroTitle">Halo, KCA 10,2</h2>
         <p id="heroText">Ringkasan kelas hari ini: saldo kas, kehadiran, dan siapa yang sudah bayar kas minggu ini.</p>
@@ -1834,8 +1966,10 @@ html[data-theme="dark"] .assistant-mic{color:#0c1420}
     <!-- REKAP BULANAN -->
     <section class="page" id="page-rekap" aria-label="Rekap bulanan">
       <div class="section-head"><h2 class="split-title">Rekap Bulanan</h2><p>Rekap uang kas dan absensi dalam satu bulan.</p></div>
-      <div class="card">
+      <div class="card grid">
         <div class="field"><label for="recapMonth">Pilih bulan</label><input id="recapMonth" type="month"></div>
+        <button type="button" class="btn primary hidden" id="kasPdfBtn">🧾 Buat Laporan Kas PDF</button>
+        <p class="muted" id="kasPdfHint" style="font-weight:700">Khusus admin. PDF dibuat dari data bulan yang dipilih.</p>
       </div>
       <div class="section-head"><h2 class="split-title">Rekap Uang Kas</h2><p id="recapKasLabel">—</p></div>
       <div class="grid stats" id="recapKasStats"></div>
@@ -1955,6 +2089,121 @@ html[data-theme="dark"] .assistant-mic{color:#0c1420}
       <div class="card stat-cardbox" id="statAttChart"></div>
       <div class="section-head"><h2 class="split-title">Uang Kas per Bulan</h2><p>Total kas masuk tiap bulan.</p></div>
       <div class="card stat-cardbox" id="statKasChart"></div>
+    </section>
+
+
+    <!-- FITUR KELAS -->
+    <section class="page" id="page-fitur" aria-label="Fitur kelas">
+      <div class="section-head"><h2 class="split-title">Fitur Kelas</h2><p>Target tabungan, inventaris barang, voting, laporan PDF, dan pengingat pintar dalam satu tempat.</p></div>
+      <div class="feature-tabs" aria-label="Pilih fitur kelas">
+        <button type="button" data-feature-anchor="targetSection">🎯 Target</button>
+        <button type="button" data-feature-anchor="inventorySection">📦 Inventaris</button>
+        <button type="button" data-feature-anchor="votingSection">🗳️ Voting</button>
+        <button type="button" data-feature-anchor="pdfSection">🧾 Laporan PDF</button>
+        <button type="button" data-feature-anchor="smartSection">🔔 Pengingat</button>
+      </div>
+
+      <div class="feature-section" id="smartSection">
+        <div class="section-head"><h2 class="split-title">Pengingat Pintar</h2><p id="smartReminderHint">Khusus admin, berdasarkan data kelas terbaru.</p></div>
+        <div id="smartReminderPanel"></div>
+      </div>
+
+      <div class="feature-section" id="targetSection">
+        <div class="section-head"><h2 class="split-title">Target Tabungan Kelas</h2><p>Progress dihitung dari dana yang dialokasikan admin, atau saldo kas saat ini bila alokasi belum diisi.</p></div>
+        <div id="targetAdminTools" class="hidden">
+          <form class="card grid feature-form" id="targetForm" novalidate>
+            <h3 id="targetFormTitle">Buat target tabungan</h3>
+            <div class="field"><label for="targetName">Nama tujuan</label><input id="targetName" type="text" maxlength="80" placeholder="Contoh: Beli kipas kelas"></div>
+            <div class="grid two">
+              <div class="field"><label for="targetAmount">Nominal target (Rp)</label><input id="targetAmount" type="text" inputmode="numeric" placeholder="Contoh: 500000"></div>
+              <div class="field"><label for="targetAllocated">Dana dialokasikan (Rp, opsional)</label><input id="targetAllocated" type="text" inputmode="numeric" placeholder="Kosongkan untuk memakai saldo kas"></div>
+            </div>
+            <div class="grid two">
+              <div class="field"><label for="targetDate">Tanggal target (opsional)</label><input id="targetDate" type="date"></div>
+              <div class="field"><label for="targetStatus">Status</label><select id="targetStatus"><option value="aktif">Aktif</option><option value="selesai">Selesai</option></select></div>
+            </div>
+            <div class="field"><label for="targetNote">Catatan</label><textarea id="targetNote" maxlength="400" placeholder="Catatan target, opsional"></textarea></div>
+            <div class="feedback" id="targetFeedback" role="alert"></div>
+            <button type="button" class="btn primary" id="targetSaveBtn">Simpan Target</button>
+            <button type="button" class="btn hidden" id="targetCancelBtn">Batal ubah target</button>
+          </form>
+        </div>
+        <div class="list" id="targetList" style="margin-top:16px"></div>
+      </div>
+
+      <div class="feature-section" id="inventorySection">
+        <div class="section-head"><h2 class="split-title">Inventaris Barang Kelas</h2><p>Barang milik kelas, kondisinya, lokasi, dan status pinjamnya.</p></div>
+        <div class="grid stats" id="inventoryStats"></div>
+        <div id="inventoryAdminTools" class="hidden" style="margin-top:16px">
+          <form class="card grid feature-form" id="inventoryForm" novalidate>
+            <h3 id="inventoryFormTitle">Tambah barang kelas</h3>
+            <div class="grid two">
+              <div class="field"><label for="inventoryName">Nama barang</label><input id="inventoryName" type="text" maxlength="80" placeholder="Contoh: Sapu kelas"></div>
+              <div class="field"><label for="inventoryQty">Jumlah</label><input id="inventoryQty" type="number" min="1" max="999" step="1" value="1"></div>
+            </div>
+            <div class="grid two">
+              <div class="field"><label for="inventoryCondition">Kondisi</label><select id="inventoryCondition"><option>Baik</option><option>Rusak ringan</option><option>Rusak berat</option><option>Hilang</option></select></div>
+              <div class="field"><label for="inventoryLocation">Lokasi</label><input id="inventoryLocation" type="text" maxlength="80" placeholder="Contoh: Lemari kelas"></div>
+            </div>
+            <div class="grid two">
+              <div class="field"><label for="inventoryStatus">Status pinjam</label><select id="inventoryStatus"><option value="tersedia">Tersedia</option><option value="dipinjam">Dipinjam</option></select></div>
+              <div class="field"><label for="inventoryBorrower">Peminjam</label><select id="inventoryBorrower"><option value="">Belum dipilih</option></select></div>
+            </div>
+            <div class="grid two">
+              <div class="field"><label for="inventoryBorrowDate">Tanggal pinjam</label><input id="inventoryBorrowDate" type="date"></div>
+              <div class="field"><label for="inventoryReturnDate">Tanggal kembali (opsional)</label><input id="inventoryReturnDate" type="date"></div>
+            </div>
+            <div class="field"><label for="inventoryPhoto">Foto barang (opsional)</label><input id="inventoryPhoto" type="file" accept="image/*"></div>
+            <img class="receipt-preview" id="inventoryPreview" alt="Pratinjau foto barang kelas">
+            <div class="field"><label for="inventoryNote">Catatan</label><textarea id="inventoryNote" maxlength="400" placeholder="Catatan barang, opsional"></textarea></div>
+            <div class="feedback" id="inventoryFeedback" role="alert"></div>
+            <button type="button" class="btn primary" id="inventorySaveBtn">Simpan Barang</button>
+            <button type="button" class="btn hidden" id="inventoryCancelBtn">Batal ubah barang</button>
+          </form>
+        </div>
+        <div class="inventory-tools" style="margin-top:16px">
+          <input id="inventorySearch" type="search" placeholder="🔎 Cari barang atau lokasi" aria-label="Cari inventaris">
+          <select id="inventoryFilterCondition" aria-label="Filter kondisi barang"><option value="">Semua kondisi</option><option>Baik</option><option>Rusak ringan</option><option>Rusak berat</option><option>Hilang</option></select>
+          <select id="inventoryFilterStatus" aria-label="Filter status pinjam"><option value="">Semua status</option><option value="tersedia">Tersedia</option><option value="dipinjam">Dipinjam</option></select>
+        </div>
+        <div class="list" id="inventoryList"></div>
+      </div>
+
+      <div class="feature-section" id="votingSection">
+        <div class="section-head"><h2 class="split-title">Voting Kelas</h2><p>Satu akun satu suara. Pilihanmu bisa diganti selama voting masih buka.</p></div>
+        <div id="pollAdminTools" class="hidden">
+          <form class="card grid feature-form" id="pollForm" novalidate>
+            <h3>Buat voting baru</h3>
+            <div class="field"><label for="pollTitle">Judul voting</label><input id="pollTitle" type="text" maxlength="90" placeholder="Contoh: Pilih tema dekorasi kelas"></div>
+            <div class="field"><label for="pollDesc">Keterangan</label><textarea id="pollDesc" maxlength="500" placeholder="Keterangan voting, opsional"></textarea></div>
+            <div class="grid two">
+              <div class="field"><label for="pollOption1">Pilihan 1</label><input id="pollOption1" type="text" maxlength="70"></div>
+              <div class="field"><label for="pollOption2">Pilihan 2</label><input id="pollOption2" type="text" maxlength="70"></div>
+              <div class="field"><label for="pollOption3">Pilihan 3 (opsional)</label><input id="pollOption3" type="text" maxlength="70"></div>
+              <div class="field"><label for="pollOption4">Pilihan 4 (opsional)</label><input id="pollOption4" type="text" maxlength="70"></div>
+              <div class="field"><label for="pollOption5">Pilihan 5 (opsional)</label><input id="pollOption5" type="text" maxlength="70"></div>
+              <div class="field"><label for="pollOption6">Pilihan 6 (opsional)</label><input id="pollOption6" type="text" maxlength="70"></div>
+            </div>
+            <div class="grid two">
+              <div class="field"><label for="pollCloseDate">Tanggal tutup (opsional)</label><input id="pollCloseDate" type="date"></div>
+              <div class="field"><label for="pollShowResults">Hasil voting</label><select id="pollShowResults"><option value="langsung">Tampilkan langsung</option><option value="setelah-tutup">Tampilkan setelah tutup</option></select></div>
+            </div>
+            <div class="feedback" id="pollFeedback" role="alert"></div>
+            <button type="button" class="btn primary" id="pollSaveBtn">Simpan Voting</button>
+          </form>
+        </div>
+        <div class="list" id="pollList" style="margin-top:16px"></div>
+      </div>
+
+      <div class="feature-section" id="pdfSection">
+        <div class="section-head"><h2 class="split-title">Laporan Kas PDF</h2><p>Khusus admin. Laporan bulanan siap dicetak atau disimpan sebagai PDF.</p></div>
+        <div class="card grid feature-form">
+          <div class="field"><label for="pdfMonth">Bulan laporan</label><input id="pdfMonth" type="month"></div>
+          <div class="feedback" id="pdfFeedback" role="alert"></div>
+          <button type="button" class="btn primary" id="featurePdfBtn">🧾 Buat Laporan Kas PDF</button>
+          <p class="muted" style="font-weight:700">Setelah pratinjau cetak terbuka, pilih “Simpan sebagai PDF”.</p>
+        </div>
+      </div>
     </section>
 
     <!-- PENGATURAN / AKUN -->
@@ -2166,7 +2415,7 @@ html[data-theme="dark"] .assistant-mic{color:#0c1420}
 <section class="assistant-panel" id="assistantPanel" role="dialog" aria-modal="false" aria-labelledby="assistantTitle" hidden>
   <div class="assistant-top">
     <span class="assistant-avatar" aria-hidden="true">🤖</span>
-    <div><h3 id="assistantTitle">Asisten KCA</h3><p>Menjawab dari data kelas di website ini</p></div>
+    <div><h3 id="assistantTitle">Asisten KCA</h3><p>Dari data kelas website ini</p></div>
     <button type="button" class="assistant-close" id="assistantClose" aria-label="Tutup Asisten KCA">×</button>
   </div>
   <div class="assistant-quick" aria-label="Pertanyaan cepat">
@@ -2179,10 +2428,15 @@ html[data-theme="dark"] .assistant-mic{color:#0c1420}
     <button type="button" class="hidden" data-admin-q="Beli apa yang murah?">Beli apa yang murah?</button>
     <button type="button" class="hidden" data-admin-q="Buat daftar belanja 50 ribu">Daftar belanja 50 ribu</button>
     <button type="button" class="hidden" data-admin-q="Prioritas admin minggu ini apa?">Prioritas admin</button>
+    <button type="button" class="hidden" data-admin-q="Pengingat admin apa?">Pengingat admin</button>
+    <button type="button" data-assistant-q="Target tabungan gimana?">Target tabungan</button>
+    <button type="button" data-assistant-q="Barang kelas apa yang dipinjam?">Barang dipinjam</button>
+    <button type="button" data-assistant-q="Voting aktif apa?">Voting aktif</button>
   </div>
+  <div class="assistant-messages" id="assistantMessages" aria-live="polite"></div>
   <div class="assistant-voice-row">
     <button type="button" class="assistant-voice-toggle" id="assistantVoiceToggle" aria-pressed="true">🔊 Suara balasan</button>
-    <div class="assistant-voice-status" id="assistantVoiceStatus">Ketuk mikrofon untuk bicara. Pengenalan suara mengikuti browser/HP; rekaman tidak disimpan.</div>
+    <div class="assistant-voice-status" id="assistantVoiceStatus">Ketuk mikrofon untuk bicara. Rekaman tidak disimpan.</div>
   </div>
   <details class="assistant-voice-settings" id="assistantVoiceSettings">
     <summary>🎚️ Pengaturan suara asisten</summary>
@@ -2206,10 +2460,9 @@ html[data-theme="dark"] .assistant-mic{color:#0c1420}
       <p class="assistant-voice-note">Suara yang tersedia tergantung HP/browser. Pilihan tersimpan di perangkat ini dan hanya mengubah suara Asisten KCA, bukan suara notifikasi pemberitahuan.</p>
     </div>
   </details>
-  <div class="assistant-messages" id="assistantMessages" aria-live="polite"></div>
   <form class="assistant-form" id="assistantForm">
     <button type="button" class="assistant-mic" id="assistantMic" aria-label="Bicara ke Asisten KCA" aria-pressed="false">🎙️</button>
-    <textarea id="assistantInput" rows="2" maxlength="300" placeholder="Tanya atau perintah: Andi bayar kas 3000" aria-label="Tulis pertanyaan untuk Asisten KCA"></textarea>
+    <textarea id="assistantInput" rows="1" maxlength="300" placeholder="Tanya Asisten KCA…" aria-label="Tulis pertanyaan untuk Asisten KCA"></textarea>
     <button type="submit" class="btn primary assistant-send" id="assistantSend">Kirim</button>
   </form>
 </section>
@@ -2224,6 +2477,7 @@ html[data-theme="dark"] .assistant-mic{color:#0c1420}
   </figure>
 </div>
 
+<section class="pdf-report" id="printReport" aria-hidden="true"></section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="notif-card" id="notifCard" role="alertdialog" aria-label="Pemberitahuan baru">
   <div class="notif-card-head">
@@ -2263,7 +2517,7 @@ const KEYS={
   schedule:"kencana_biru_jadwal", announcements:"kencana_biru_pemberitahuan",
   welcomeAccount:"kencana_biru_pernah_login",
   memories:"kencana_biru_memori", memSocial:"kencana_biru_memori_sosial",
-  events:"kencana_biru_kalender"
+  events:"kencana_biru_kalender", classFeatures:"kencana_biru_fitur_kelas"
 };
 const store={
   get(k,f){try{const v=localStorage.getItem(k);return v===null?f:JSON.parse(v);}catch(e){return f;}},
@@ -2313,8 +2567,45 @@ function normalizeEvents(raw){
       createdAt:Number(e.createdAt)||0}))
     .sort((a,b)=>a.date.localeCompare(b.date));
 }
+function normalizeClassFeatures(raw){
+  const cleanDate=v=>/^\d{4}-\d{2}-\d{2}$/.test(String(v||""))?String(v):"";
+  const targets=Array.isArray(raw&&raw.targets)?raw.targets.filter(x=>x&&typeof x.id==="string").map(x=>({
+    id:x.id,name:String(x.name||"Target tabungan").slice(0,80),
+    amount:Math.max(0,Math.round(Number(x.amount)||0)),
+    allocated:Math.max(0,Math.round(Number(x.allocated)||0)),
+    date:cleanDate(x.date),note:String(x.note||"").slice(0,400),
+    status:x.status==="selesai"?"selesai":"aktif",
+    createdAt:Number(x.createdAt)||Date.now(),updatedAt:Number(x.updatedAt)||Date.now()
+  })).filter(x=>x.amount>0):[];
+  const conditions=["Baik","Rusak ringan","Rusak berat","Hilang"];
+  const inventory=Array.isArray(raw&&raw.inventory)?raw.inventory.filter(x=>x&&typeof x.id==="string").map(x=>({
+    id:x.id,name:String(x.name||"Barang kelas").slice(0,80),
+    qty:Math.max(1,Math.min(999,Math.round(Number(x.qty)||1))),
+    condition:conditions.includes(x.condition)?x.condition:"Baik",
+    location:String(x.location||"").slice(0,80),note:String(x.note||"").slice(0,400),
+    photo:typeof x.photo==="string"&&x.photo.startsWith("data:image/")?x.photo:"",
+    status:x.status==="dipinjam"?"dipinjam":"tersedia",
+    borrowerId:String(x.borrowerId||""),borrowDate:cleanDate(x.borrowDate),returnDate:cleanDate(x.returnDate),
+    createdAt:Number(x.createdAt)||Date.now(),updatedAt:Number(x.updatedAt)||Date.now()
+  })):[];
+  const polls=Array.isArray(raw&&raw.polls)?raw.polls.filter(x=>x&&typeof x.id==="string").map(x=>({
+    id:x.id,title:String(x.title||"Voting kelas").slice(0,90),
+    desc:String(x.desc||"").slice(0,500),
+    options:(Array.isArray(x.options)?x.options:[]).map(o=>String(o||"").trim().slice(0,70)).filter(Boolean).slice(0,6),
+    closeDate:cleanDate(x.closeDate),status:x.status==="tutup"?"tutup":"buka",
+    showResults:x.showResults==="setelah-tutup"?"setelah-tutup":"langsung",
+    createdAt:Number(x.createdAt)||Date.now(),updatedAt:Number(x.updatedAt)||Date.now()
+  })).filter(x=>x.options.length>=2):[];
+  return {targets,inventory,polls};
+}
 let events=normalizeEvents(store.get(KEYS.events,[]));
+let classFeatures=normalizeClassFeatures(store.get(KEYS.classFeatures,null));
+let votingVotes={};
+let votingVotesLoadedAt=0;
+let votingVotesLoading=false;
+let votingVotesError="";
 const saveEvents=()=>store.set(KEYS.events,events);
+const saveClassFeatures=()=>store.set(KEYS.classFeatures,classFeatures);
 let schedule=normalizeSchedule(store.get(KEYS.schedule,{}));
 let announcements=normalizeAnnouncements(store.get(KEYS.announcements,[]));
 const saveSchedule=()=>store.set(KEYS.schedule,schedule);
@@ -2877,6 +3168,7 @@ const MENUS_ADMIN=[
   {page:"memori",label:"Memori",icon:"📸",size:70},
   {page:"kalender",label:"Kalender",icon:"🗓️",size:68},
   {page:"statistik",label:"Statistik",icon:"📊",size:68},
+  {page:"fitur",label:"Fitur Kelas",shortLabel:"Fitur",icon:"✨",size:66},
   {page:"pengaturan",label:"Akun",icon:"⚙️",size:66}
 ];
 const MENUS_SISWA=[
@@ -2890,6 +3182,7 @@ const MENUS_SISWA=[
   {page:"memori",label:"Memori",icon:"📸",size:70},
   {page:"kalender",label:"Kalender",icon:"🗓️",size:70},
   {page:"statistik",label:"Statistik",icon:"📊",size:70},
+  {page:"fitur",label:"Fitur Kelas",shortLabel:"Fitur",icon:"✨",size:68},
   {page:"pengaturan",label:"Pengaturan",icon:"⚙️",size:72}
 ];
 let currentPage="beranda";
@@ -3009,6 +3302,7 @@ function showPage(page,instant){
   $("#navCurrentBtn").textContent=menu?menu.icon+" "+(menu.shortLabel||menu.label):"Beranda";
   markOrbitActive();
   if(page==="memori")loadMemoriesRemote();
+  if(page==="fitur"&&typeof loadVotingVotes==="function")loadVotingVotes(true);
   $$("[data-stu-tab]").forEach(b=>b.classList.toggle("on",b.dataset.stuTab===page));
   if(window.__lenis)window.__lenis.scrollTo(0,{immediate:true});
   else window.scrollTo({top:0,behavior:instant||reducedMotion.matches?"auto":"smooth"});
@@ -4128,7 +4422,7 @@ $("#receiptDate").value=todayISO();
 function assistantContext(){
   const me=ownMember();
   return{isAdmin:isAdmin(),account:currentAccount,members,transactions,attendance,
-    schedule,announcements,events,ownMemberId:me?me.id:null,today:todayISO(),
+    schedule,announcements,events,classFeatures,votingVotes,ownMemberId:me?me.id:null,today:todayISO(),
     approved:Boolean(currentAccount&&document.documentElement.dataset.auth==="in")};
 }
 function assistantPaidMap(ctx,from,to){
@@ -4197,6 +4491,49 @@ function answerAssistant(question,ctx){
     return"Maaf, itu data pribadi/rahasia, jadi tidak aku tampilkan di Asisten KCA. Aku bisa bantu info kelas yang memang tampil di website, seperti kas, jadwal, absensi, ranking, dan pemberitahuan.";
   if(/^(halo|hai|hei|assalamualaikum|pagi|siang|sore|malam)\b/.test(low))
     return"Halo! Aku Asisten KCA. Tanya aja soal kas, jadwal, absensi, ranking, pengeluaran, acara, atau pemberitahuan terbaru.";
+  if(/pengingat admin|ingatkan admin|prioritas.*pengingat|pengingat pintar/.test(low)){
+    if(!ctx.isAdmin)return"Pengingat pintar khusus admin. Kamu bisa melihat target tabungan, inventaris, dan voting di menu Fitur Kelas.";
+    const rows=(typeof smartReminders==="function")?smartReminders():[];
+    return rows.length?"Pengingat admin sekarang:\n"+rows.map(r=>"• "+r.title+" — "+r.sub).join("\n")
+      :"Tidak ada pengingat mendesak. Kas, absensi, acara, target, barang, dan voting terlihat aman.";
+  }
+  if(/target tabungan|tabungan kelas|target.*(beli|tercapai|progress|progres)/.test(low)){
+    const targets=((ctx.classFeatures||{}).targets||[]).filter(t=>t.status==="aktif");
+    if(!targets.length)return"Belum ada target tabungan kelas yang aktif."+(ctx.isAdmin?" Buat di Fitur Kelas → Target Tabungan.":"");
+    return"Target tabungan kelas:\n"+targets.map(t=>{
+      const pr=targetProgress(t);
+      return"• "+t.name+": "+rupiah(pr.current)+" dari "+rupiah(t.amount)+" ("+pr.percent+"%), kurang "+rupiah(pr.remaining)
+        +(pr.remaining?", perkiraan "+pr.weeks+" minggu lagi":"")+".";
+    }).join("\n");
+  }
+  if(/barang.*dipinjam|inventaris|barang kelas/.test(low)){
+    const items=(ctx.classFeatures||{}).inventory||[];
+    const borrowed=items.filter(i=>i.status==="dipinjam");
+    if(/dipinjam|pinjam/.test(low)){
+      if(!borrowed.length)return"Tidak ada barang kelas yang sedang dipinjam.";
+      return"Barang kelas yang dipinjam:\n"+borrowed.map(i=>{
+        const m=(ctx.members||[]).find(x=>x.id===i.borrowerId);
+        return"• "+i.name+" — oleh "+(m?m.name:"belum dipilih")
+          +(i.returnDate?", kembali "+fmtShort(i.returnDate):"")+".";
+      }).join("\n");
+    }
+    const damaged=items.filter(i=>i.condition!=="Baik");
+    return"Inventaris kelas: "+items.reduce((sum,i)=>sum+(Number(i.qty)||0),0)+" barang, "
+      +borrowed.length+" jenis dipinjam, "+damaged.length+" rusak/hilang. Detailnya ada di Fitur Kelas → Inventaris.";
+  }
+  if(/voting|pemilihan kelas/.test(low)){
+    const polls=((ctx.classFeatures||{}).polls||[]).filter(p=>pollIsOpen(p));
+    if(!polls.length)return"Belum ada voting kelas yang sedang buka.";
+    return"Voting aktif:\n"+polls.map(p=>{
+      const c=pollCounts(p);
+      return"• "+p.title+" — "+c.total+" akun sudah memilih"
+        +(p.closeDate?", tutup "+fmtShort(p.closeDate):"")+". Pilihan: "+p.options.join(", ")+".";
+    }).join("\n")+"\nBuka Fitur Kelas → Voting untuk memilih.";
+  }
+  if(/laporan.*pdf|pdf.*kas|cetak.*kas/.test(low)){
+    return ctx.isAdmin?"Buka Rekap atau Fitur Kelas → Laporan PDF, pilih bulan, lalu tekan Buat Laporan Kas PDF. Di pratinjau cetak pilih Simpan sebagai PDF."
+      :"Laporan Kas PDF khusus admin. Kamu tetap bisa melihat ringkasan kas dan pengeluaran di website.";
+  }
   if(/struk|pengeluaran.*(cara|upload|foto)|cara.*pengeluaran/.test(low)&&!/terbaru|terakhir|bulan ini|total/.test(low)){
     return ctx.isAdmin
       ?"Untuk struk pengeluaran: buka Uang Kas → AI Struk Pengeluaran → pilih/potret foto struk. AI membaca total, tanggal, dan toko di HP admin. Cek hasilnya, pilih kategori, lalu tekan Simpan Pengeluaran. Saldo dan laporan langsung berkurang/tercatat."
@@ -4338,7 +4675,9 @@ function setAssistantOpen(open){
     toast("Asisten KCA hanya untuk akun yang sudah disetujui.");return;
   }
   panel.hidden=!open;
+  document.documentElement.classList.toggle("assistant-open",open);
   fab.setAttribute("aria-expanded",String(open));
+  if(typeof fitAssistantPanel==="function")fitAssistantPanel();
   $$("[data-admin-q]").forEach(b=>b.classList.toggle("hidden",!isAdmin()));
   if(!open){
     if(typeof stopAssistantListening==="function")stopAssistantListening();
@@ -4349,7 +4688,8 @@ function setAssistantOpen(open){
       assistantWelcomed=true;
       assistantAddMessage("Halo! Aku Asisten KCA. Tanya soal kas, jadwal, absensi, ranking, pengeluaran, atau info kelas ya.","bot");
     }
-    setTimeout(()=>$("#assistantInput").focus({preventScroll:true}),60);
+    if(window.matchMedia("(min-width:701px) and (pointer:fine)").matches)
+      setTimeout(()=>$("#assistantInput").focus({preventScroll:true}),60);
   }
 }
 $("#assistantFab").addEventListener("click",()=>setAssistantOpen($("#assistantPanel").hidden));
@@ -4371,19 +4711,25 @@ $("#assistantInput").addEventListener("keydown",e=>{
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"&&!$("#assistantPanel").hidden)setAssistantOpen(false);
 });
-if(window.visualViewport){
-  const fitAssistant=()=>{
-    const panel=$("#assistantPanel");
-    if(panel.hidden)return;
-    const vv=window.visualViewport;
-    const keyboard=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);
-    panel.style.bottom="calc(var(--nav-h) + "+(86+keyboard)+"px)";
-    panel.style.height="min(650px, calc(100dvh - var(--nav-h) - "+(104+keyboard)+"px))";
-  };
-  window.visualViewport.addEventListener("resize",fitAssistant);
-  window.visualViewport.addEventListener("scroll",fitAssistant);
-  $("#assistantFab").addEventListener("click",()=>setTimeout(fitAssistant,80));
+function fitAssistantPanel(){
+  const panel=$("#assistantPanel");
+  if(!panel)return;
+  const vv=window.visualViewport;
+  const height=vv?vv.height:window.innerHeight;
+  const top=vv?vv.offsetTop:0;
+  panel.style.setProperty("--assistant-vv-height",Math.round(height)+"px");
+  panel.style.setProperty("--assistant-vv-top",Math.round(top)+"px");
+  panel.style.removeProperty("bottom");
+  panel.style.removeProperty("height");
 }
+if(window.visualViewport){
+  window.visualViewport.addEventListener("resize",fitAssistantPanel);
+  window.visualViewport.addEventListener("scroll",fitAssistantPanel);
+}
+window.addEventListener("resize",fitAssistantPanel);
+window.addEventListener("orientationchange",()=>setTimeout(fitAssistantPanel,120));
+$("#assistantInput").addEventListener("focus",()=>setTimeout(fitAssistantPanel,80));
+fitAssistantPanel();
 
 /* ---------- Voice chat + perintah catat kas khusus admin ---------- */
 let assistantVoiceReply=true,assistantRecognition=null,assistantListening=false;
@@ -4895,6 +5241,8 @@ window.__kbAiTest={parseReceiptText,answerAssistant,receiptDuplicate,parseKasCom
 /* ---------- rekap bulanan ---------- */
 function renderRecap(){
   const month=$("#recapMonth").value||todayISO().slice(0,7);
+  const pdfBtn=$("#kasPdfBtn");if(pdfBtn)pdfBtn.classList.toggle("hidden",!isAdmin());
+  const pdfHint=$("#kasPdfHint");if(pdfHint)pdfHint.textContent=isAdmin()?"PDF dibuat dari data bulan yang dipilih.":"Laporan PDF khusus admin.";
   const monthName=new Date(month+"-01T00:00:00").toLocaleDateString("id-ID",{month:"long",year:"numeric"});
   const inMonth=transactions.filter(t=>t.date.startsWith(month));
   const masuk=inMonth.filter(t=>t.type==="masuk").reduce((s,t)=>s+(Number(t.amount)||0),0);
@@ -5086,7 +5434,7 @@ $("#accountList").addEventListener("click",e=>{
 $("#backupExportBtn").addEventListener("click",()=>{
   if(!isAdmin())return;
   const data={app:"kencana-10-2-biru",version:1,exportedAt:new Date().toISOString(),
-    members,attendance,transactions,accounts:createdAccounts(),schedule,announcements,events};
+    members,attendance,transactions,accounts:createdAccounts(),schedule,announcements,events,classFeatures};
   const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
   const a=document.createElement("a");
   a.href=URL.createObjectURL(blob);
@@ -5113,7 +5461,8 @@ $("#backupImportFile").addEventListener("change",e=>{
     if(data.schedule)schedule=normalizeSchedule(data.schedule);
     if(Array.isArray(data.announcements))announcements=normalizeAnnouncements(data.announcements);
     if(Array.isArray(data.events))events=normalizeEvents(data.events);
-    saveMembers();saveAttendance();saveTransactions();saveSchedule();saveAnnouncements();saveEvents();
+    if(data.classFeatures)classFeatures=normalizeClassFeatures(data.classFeatures);
+    saveMembers();saveAttendance();saveTransactions();saveSchedule();saveAnnouncements();saveEvents();saveClassFeatures();
     renderAll();
     feedback(fb,"Cadangan berhasil dipulihkan.","ok");
   }).catch(()=>feedback(fb,"File cadangan tidak bisa dibaca.","error"));
@@ -5891,9 +6240,573 @@ function renderAdminHome(){
     +'<div class="section-head"><h2 class="split-title">Aksi cepat</h2></div><div class="quick">'+tiles+"</div>";
 }
 
+
+/* ===== Fitur bermanfaat: target tabungan, inventaris, voting, PDF, pengingat ===== */
+let editingTargetId="",editingInventoryId="",inventoryPhotoData="",featureSaving=false;
+const parseMoneyInput=v=>Math.max(0,Math.round(Number(String(v||"").replace(/[^\d]/g,""))||0));
+const daysBetween=(a,b)=>Math.round((new Date(b+"T00:00:00")-new Date(a+"T00:00:00"))/86400000);
+function targetProgress(t){
+  const balance=totalBalance();
+  const basis=t.allocated>0?t.allocated:balance;
+  const current=Math.max(0,basis);
+  const percent=t.amount?Math.min(100,Math.round(current/t.amount*100)):0;
+  const remaining=Math.max(0,t.amount-current);
+  const since=addDays(todayISO(),-55);
+  const recentIncome=transactions.filter(x=>x.type==="masuk"&&x.date>=since&&x.date<=todayISO())
+    .reduce((s,x)=>s+(Number(x.amount)||0),0);
+  const avgWeekly=recentIncome>0?recentIncome/8:0;
+  const weeklyRate=avgWeekly>=10000?avgWeekly:CLASS_SIZE*DUES;
+  const weeks=remaining?Math.max(1,Math.ceil(remaining/weeklyRate)):0;
+  return{balance,basis,current,percent,remaining,avgWeekly,weeklyRate,weeks,
+    estimateDate:weeks?addDays(todayISO(),weeks*7):todayISO(),
+    basisLabel:t.allocated>0?"dana yang dialokasikan admin":"saldo kas saat ini"};
+}
+function pollIsOpen(p){return p.status==="buka"&&(!p.closeDate||todayISO()<=p.closeDate);}
+function voteIdentity(){
+  try{const me=window.kbMe&&window.kbMe();if(me&&me.uid)return String(me.uid);}catch(e){}
+  return currentAccount?"lokal-"+normalizeName(currentAccount.name).replace(/[^a-z0-9]+/g,"-"):"";
+}
+function normalizeVotingVotes(raw){
+  const out={};
+  if(!raw||typeof raw!=="object")return out;
+  Object.keys(raw).forEach(pollId=>{
+    const suara=raw[pollId]&&raw[pollId].suara;
+    if(!suara||typeof suara!=="object")return;
+    out[pollId]={};
+    Object.keys(suara).forEach(uid=>{
+      const v=suara[uid];
+      if(v&&Number.isInteger(Number(v.pilihan))&&Number(v.pilihan)>=0&&Number(v.pilihan)<=5)
+        out[pollId][uid]={pilihan:Number(v.pilihan),t:Number(v.t)||0};
+    });
+  });
+  return out;
+}
+function loadVotingVotes(force){
+  if(!currentAccount||document.documentElement.dataset.auth!=="in")return Promise.resolve(votingVotes);
+  if(votingVotesLoading)return Promise.resolve(votingVotes);
+  if(!force&&Date.now()-votingVotesLoadedAt<20000)return Promise.resolve(votingVotes);
+  votingVotesLoading=true;
+  const cloudMe=(()=>{try{return window.kbMe&&window.kbMe();}catch(e){return null;}})();
+  const job=(cloudMe&&cloudMe.uid&&window.kbRootApi)
+    ?window.kbRootApi("voting_kelas")
+    :Promise.resolve(store.get("kencana_biru_voting_suara_lokal",{}));
+  return job.then(raw=>{
+    votingVotes=normalizeVotingVotes(raw);votingVotesError="";votingVotesLoadedAt=Date.now();
+    renderPolls();renderFeatureHome();
+    return votingVotes;
+  }).catch(()=>{
+    votingVotesError="Suara voting belum bisa dimuat. Admin utama perlu Publish database.rules.json terbaru sekali, lalu coba lagi.";
+    votingVotesLoadedAt=Date.now();renderPolls();
+    return votingVotes;
+  }).finally(()=>{votingVotesLoading=false;});
+}
+function pollCounts(p){
+  const counts=p.options.map(()=>0),suara=votingVotes[p.id]||{};
+  Object.values(suara).forEach(v=>{if(counts[v.pilihan]!==undefined)counts[v.pilihan]++;});
+  return{counts,total:Object.keys(suara).length};
+}
+function ownVote(p){
+  const id=voteIdentity(),suara=votingVotes[p.id]||{};
+  return id&&suara[id]?suara[id].pilihan:null;
+}
+async function castVote(pollId,choice,btn){
+  const poll=classFeatures.polls.find(p=>p.id===pollId);
+  if(!poll||!currentAccount||document.documentElement.dataset.auth!=="in"){toast("Masuk dengan akun yang sudah disetujui dulu.");return;}
+  if(!pollIsOpen(poll)){toast("Voting ini sudah tutup.");renderPolls();return;}
+  if(!Number.isInteger(choice)||choice<0||choice>=poll.options.length)return;
+  if(btn){if(btn.disabled)return;btn.disabled=true;btn.textContent="Menyimpan suara…";}
+  const id=voteIdentity(),payload={pilihan:choice,t:Date.now()};
+  try{
+    const cloudMe=window.kbMe&&window.kbMe();
+    if(cloudMe&&cloudMe.uid&&window.kbRootApi){
+      await window.kbRootApi("voting_kelas/"+encodeURIComponent(pollId)+"/suara/"+encodeURIComponent(cloudMe.uid),"PUT",payload);
+    }else{
+      const local=normalizeVotingVotes(store.get("kencana_biru_voting_suara_lokal",{}));
+      if(!local[pollId])local[pollId]={};
+      local[pollId][id]=payload;
+      const raw={};Object.keys(local).forEach(k=>raw[k]={suara:local[k]});
+      if(!store.set("kencana_biru_voting_suara_lokal",raw))throw new Error("Penyimpanan browser penuh.");
+    }
+    if(!votingVotes[pollId])votingVotes[pollId]={};
+    votingVotes[pollId][id]=payload;votingVotesError="";
+    toast("Suara tersimpan. Kamu bisa menggantinya selama voting buka.");
+    renderPolls();renderFeatureHome();
+  }catch(e){
+    votingVotesError="Suara belum tersimpan. Admin utama perlu Publish database.rules.json terbaru sekali, lalu coba lagi.";
+    toast("Suara belum tersimpan. Coba lagi setelah rules voting dipublish.");
+    renderPolls();
+  }
+}
+function nextBirthday(member){
+  if(!member||!/^\d{4}-\d{2}-\d{2}$/.test(String(member.birthday||"")))return null;
+  const today=todayISO(),md=member.birthday.slice(5);
+  let year=Number(today.slice(0,4)),iso=year+"-"+md;
+  if(iso<today){year++;iso=year+"-"+md;}
+  return{member,iso,days:daysBetween(today,iso)};
+}
+function smartReminders(){
+  if(!isAdmin())return[];
+  const out=[],today=todayISO(),week=weekInfo();
+  const unpaid=week.rows.filter(r=>r.paid<DUES);
+  if(members.length&&unpaid.length)out.push({icon:"💰",title:unpaid.length+" siswa belum lunas kas minggu ini",
+    sub:"Terkumpul "+rupiah(week.total)+" dari "+rupiah(week.target)+". Ketuk untuk membuka Uang Kas.",page:"kas"});
+  const wd=new Date(today+"T00:00:00").getDay();
+  if(members.length&&wd>=1&&wd<=5){
+    const att=attendanceOn(today);
+    if(att.marked<members.length)out.push({icon:"✅",title:"Absensi hari ini belum lengkap",
+      sub:"Baru "+att.marked+" dari "+members.length+" siswa ditandai. Ketuk untuk membuka Absensi.",page:"absensi"});
+  }
+  events.filter(e=>e.date>=today&&daysBetween(today,e.date)<=7).slice(0,3).forEach(e=>{
+    const d=daysBetween(today,e.date);
+    out.push({icon:"🗓️",title:(d===0?"Acara hari ini: ":d===1?"Acara besok: ":"Acara dekat: ")+e.title,
+      sub:fmtDate(e.date)+(e.time?" · "+e.time:"")+(e.place?" · "+e.place:""),page:"kalender"});
+  });
+  members.map(nextBirthday).filter(x=>x&&x.days<=7).sort((a,b)=>a.days-b.days).slice(0,3).forEach(b=>{
+    out.push({icon:"🎂",title:(b.days===0?"Ulang tahun hari ini: ":b.days===1?"Ulang tahun besok: ":"Ulang tahun dekat: ")+b.member.name,
+      sub:fmtDate(b.iso),page:"kalender"});
+  });
+  classFeatures.targets.filter(t=>t.status==="aktif").forEach(t=>{
+    const pr=targetProgress(t);
+    if(pr.remaining>0&&t.date&&daysBetween(today,t.date)<=14)
+      out.push({icon:"🎯",title:"Target “"+t.name+"” "+(t.date<today?"sudah lewat tenggat":"mendekati tenggat"),
+        sub:"Progress "+pr.percent+"%, kurang "+rupiah(pr.remaining)+", tenggat "+fmtShort(t.date)+".",
+        page:"fitur",anchor:"targetSection"});
+  });
+  const overdue=classFeatures.inventory.filter(i=>i.status==="dipinjam"&&
+    ((i.returnDate&&i.returnDate<today)||(!i.returnDate&&i.borrowDate&&daysBetween(i.borrowDate,today)>14)));
+  if(overdue.length)out.push({icon:"📦",title:overdue.length+" barang dipinjam terlalu lama",
+    sub:overdue.slice(0,4).map(i=>i.name).join(", ")+(overdue.length>4?", dan lainnya":"")+".",
+    page:"fitur",anchor:"inventorySection"});
+  const damaged=classFeatures.inventory.filter(i=>i.condition!=="Baik");
+  if(damaged.length)out.push({icon:"🛠️",title:damaged.length+" barang rusak/hilang",
+    sub:damaged.slice(0,4).map(i=>i.name+" ("+i.condition.toLowerCase()+")").join(", ")+".",
+    page:"fitur",anchor:"inventorySection"});
+  classFeatures.polls.filter(p=>pollIsOpen(p)&&p.closeDate&&daysBetween(today,p.closeDate)<=3).forEach(p=>{
+    const d=daysBetween(today,p.closeDate),c=pollCounts(p);
+    out.push({icon:"🗳️",title:"Voting “"+p.title+"” "+(d===0?"tutup hari ini":"tutup "+d+" hari lagi"),
+      sub:c.total+" akun sudah memilih. Ketuk untuk melihat voting.",page:"fitur",anchor:"votingSection"});
+  });
+  const month=today.slice(0,7),monthTx=transactions.filter(t=>String(t.date).startsWith(month));
+  const income=monthTx.filter(t=>t.type==="masuk").reduce((s,t)=>s+(Number(t.amount)||0),0);
+  const expense=monthTx.filter(t=>t.type==="keluar").reduce((s,t)=>s+(Number(t.amount)||0),0);
+  if(expense>=150000||(expense>=50000&&income>0&&expense>income*0.5))
+    out.push({icon:"🧾",title:"Pengeluaran bulan ini cukup besar",
+      sub:"Keluar "+rupiah(expense)+" dari pemasukan "+rupiah(income)+" bulan ini. Cek Rekap/PDF.",
+      page:"fitur",anchor:"pdfSection"});
+  return out.slice(0,10);
+}
+function smartReminderHTML(compact){
+  const rows=smartReminders();
+  if(!isAdmin())return"";
+  return '<div class="card smart-reminders"><div class="row between"><div><h3>🔔 Pengingat Pintar Admin</h3>'
+    +'<p class="muted" style="font-weight:700;margin-top:4px">Tidak mengirim WhatsApp/push otomatis. Ketuk pengingat untuk membuka halaman terkait.</p></div>'
+    +'<span class="chip">'+rows.length+' pengingat</span></div>'
+    +(rows.length?'<div class="smart-reminder-list">'+rows.slice(0,compact?5:10).map(r=>
+      '<button type="button" class="smart-reminder" data-reminder-page="'+esc(r.page)+'" data-reminder-anchor="'+esc(r.anchor||"")+'">'
+      +'<span class="ico" aria-hidden="true">'+r.icon+'</span><span><b>'+esc(r.title)+'</b><small>'+esc(r.sub)+'</small></span></button>').join("")+'</div>'
+      :'<div class="empty" style="margin-top:12px">Tidak ada pengingat mendesak. Kas, absensi, acara, target, barang, dan voting terlihat aman.</div>')
+    +'</div>';
+}
+function renderFeatureHome(){
+  const box=$("#featureHomeCards");if(!box)return;
+  const activeTarget=classFeatures.targets.find(t=>t.status==="aktif");
+  const borrowed=classFeatures.inventory.filter(i=>i.status==="dipinjam").length;
+  const activePolls=classFeatures.polls.filter(pollIsOpen);
+  const targetText=activeTarget?activeTarget.name+" · "+targetProgress(activeTarget).percent+"%":"Belum ada target aktif";
+  box.innerHTML='<div class="section-head"><h2 class="split-title">Fitur Kelas</h2><p>Target, barang, dan voting kelas.</p></div>'
+    +'<div class="feature-home-grid">'
+    +'<button type="button" class="feature-home-card" data-reminder-page="fitur" data-reminder-anchor="targetSection"><i>🎯</i><b>Target Tabungan</b><small>'+esc(targetText)+'</small></button>'
+    +'<button type="button" class="feature-home-card" data-reminder-page="fitur" data-reminder-anchor="inventorySection"><i>📦</i><b>Inventaris Barang</b><small>'+classFeatures.inventory.length+' barang tercatat · '+borrowed+' dipinjam</small></button>'
+    +'<button type="button" class="feature-home-card" data-reminder-page="fitur" data-reminder-anchor="votingSection"><i>🗳️</i><b>Voting Kelas</b><small>'+(activePolls.length?activePolls.length+' voting sedang buka':'Belum ada voting buka')+'</small></button>'
+    +'</div>';
+  const smart=$("#smartReminderHome");if(smart)smart.innerHTML=smartReminderHTML(true);
+}
+function renderTargets(){
+  const box=$("#targetList");if(!box)return;
+  $("#targetAdminTools").classList.toggle("hidden",!isAdmin());
+  const rows=classFeatures.targets.slice().sort((a,b)=>(a.status===b.status?b.updatedAt-a.updatedAt:a.status==="aktif"?-1:1));
+  box.innerHTML=rows.length?rows.map(t=>{
+    const pr=targetProgress(t);
+    return '<article class="list-item target-card"><span class="rank-num" aria-hidden="true">🎯</span><div class="target-main">'
+      +'<div class="name">'+esc(t.name)+' <span class="chip">'+(t.status==="selesai"?"Selesai":"Aktif")+'</span></div>'
+      +'<div class="sub">Terkumpul '+rupiah(pr.current)+' dari '+rupiah(t.amount)+' · kurang '+rupiah(pr.remaining)+'</div>'
+      +'<div class="progress feature-progress" aria-label="Progress '+pr.percent+' persen"><i style="width:'+pr.percent+'%"></i></div>'
+      +'<div class="feature-meta"><span class="chip">'+pr.percent+'%</span><span class="chip">Berdasarkan '+esc(pr.basisLabel)+'</span>'
+      +(t.date?'<span class="chip">Tenggat '+esc(fmtShort(t.date))+'</span>':"")
+      +(pr.remaining?'<span class="chip">Perkiraan '+pr.weeks+' minggu lagi</span>':'<span class="chip">Target tercapai</span>')+'</div>'
+      +'<div class="sub" style="margin-top:8px">Perkiraan memakai '+(pr.avgWeekly>=10000?"rata-rata pemasukan kas 8 minggu terakhir ("+rupiah(pr.weeklyRate)+"/minggu)":"target kas penuh 43 × Rp3.000 = "+rupiah(CLASS_SIZE*DUES)+"/minggu")
+      +(pr.remaining?", sekitar "+fmtShort(pr.estimateDate):"")+'. Ini perkiraan, bukan janji.</div>'
+      +(t.note?'<div class="sub" style="margin-top:6px">'+esc(t.note)+'</div>':"")
+      +'</div>'+(isAdmin()?'<div class="feature-actions"><button type="button" class="btn small" data-target-edit="'+esc(t.id)+'">Ubah</button>'
+        +'<button type="button" class="btn small" data-target-toggle="'+esc(t.id)+'">'+(t.status==="selesai"?"Aktifkan":"Selesaikan")+'</button>'
+        +'<button type="button" class="btn small danger" data-target-delete="'+esc(t.id)+'">Hapus</button></div>':"")+'</article>';
+  }).join(""):'<div class="empty">'+(isAdmin()?"Belum ada target tabungan. Buat target pertama di form atas.":"Admin belum membuat target tabungan kelas.")+'</div>';
+}
+function resetTargetForm(){
+  editingTargetId="";
+  ["targetName","targetAmount","targetAllocated","targetDate","targetNote"].forEach(id=>$("#"+id).value="");
+  $("#targetStatus").value="aktif";$("#targetFormTitle").textContent="Buat target tabungan";
+  $("#targetSaveBtn").textContent="Simpan Target";$("#targetCancelBtn").classList.add("hidden");
+  feedback($("#targetFeedback"),"");
+}
+function saveTargetFromForm(){
+  if(featureSaving)return;
+  const fb=$("#targetFeedback");
+  if(!isAdmin()){feedback(fb,"Hanya admin yang bisa mengubah target tabungan.","error");return;}
+  const name=$("#targetName").value.trim(),amount=parseMoneyInput($("#targetAmount").value);
+  const allocated=parseMoneyInput($("#targetAllocated").value);
+  if(!name){feedback(fb,"Nama tujuan belum diisi.","error");$("#targetName").focus();return;}
+  if(amount<=0){feedback(fb,"Nominal target harus lebih dari Rp0.","error");$("#targetAmount").focus();return;}
+  if(allocated>amount&&!confirm("Dana dialokasikan lebih besar dari target. Tetap simpan?"))return;
+  featureSaving=true;const btn=$("#targetSaveBtn");btn.disabled=true;btn.textContent="Menyimpan target…";
+  const now=Date.now(),data={name:name.slice(0,80),amount,allocated,date:$("#targetDate").value||"",
+    note:$("#targetNote").value.trim().slice(0,400),status:$("#targetStatus").value,updatedAt:now};
+  if(editingTargetId){
+    const i=classFeatures.targets.findIndex(t=>t.id===editingTargetId);
+    if(i>=0)classFeatures.targets[i]={...classFeatures.targets[i],...data};
+  }else classFeatures.targets.unshift({id:uid(),createdAt:now,...data});
+  const ok=saveClassFeatures();
+  featureSaving=false;btn.disabled=false;
+  if(!ok){feedback(fb,"Penyimpanan browser penuh. Target belum tersimpan.","error");btn.textContent="Simpan Target";return;}
+  resetTargetForm();renderClassFeatures();toast("Target tabungan tersimpan.");
+}
+function renderInventory(){
+  const box=$("#inventoryList");if(!box)return;
+  $("#inventoryAdminTools").classList.toggle("hidden",!isAdmin());
+  const borrower=$("#inventoryBorrower"),selected=borrower.value;
+  borrower.innerHTML='<option value="">Belum dipilih</option>'+members.map(m=>'<option value="'+esc(m.id)+'">'+esc(m.name)+'</option>').join("");
+  borrower.value=selected;
+  const totalQty=classFeatures.inventory.reduce((s,i)=>s+i.qty,0);
+  const borrowed=classFeatures.inventory.filter(i=>i.status==="dipinjam");
+  const damaged=classFeatures.inventory.filter(i=>i.condition!=="Baik");
+  $("#inventoryStats").innerHTML=
+    '<div class="card stat"><div class="stat-num">'+totalQty+'</div><div class="stat-label">Total barang</div></div>'
+    +'<div class="card stat"><div class="stat-num">'+borrowed.length+'</div><div class="stat-label">Jenis dipinjam</div></div>'
+    +'<div class="card stat"><div class="stat-num">'+damaged.length+'</div><div class="stat-label">Rusak / hilang</div></div>';
+  const q=normalizeName($("#inventorySearch").value),fc=$("#inventoryFilterCondition").value,fs=$("#inventoryFilterStatus").value;
+  const rows=classFeatures.inventory.filter(i=>
+    (!q||normalizeName(i.name+" "+i.location+" "+i.note).includes(q))&&(!fc||i.condition===fc)&&(!fs||i.status===fs));
+  box.innerHTML=rows.length?rows.map(i=>{
+    const borrowerMember=memberById(i.borrowerId);
+    const overdue=i.status==="dipinjam"&&i.returnDate&&i.returnDate<todayISO();
+    return '<article class="list-item inventory-card">'
+      +(i.photo?'<img class="feature-photo" src="'+i.photo+'" alt="Foto '+esc(i.name)+'">':'<span class="rank-num" aria-hidden="true">📦</span>')
+      +'<div class="inventory-main"><div class="name">'+esc(i.name)+' <span class="chip">'+i.qty+' buah</span></div>'
+      +'<div class="sub">'+esc(i.condition)+' · '+(i.location?esc(i.location):"Lokasi belum diisi")+'</div>'
+      +'<div class="feature-meta"><span class="chip">'+(i.status==="dipinjam"?"Dipinjam":"Tersedia")+'</span>'
+      +(i.status==="dipinjam"?'<span class="chip">Oleh '+esc(borrowerMember?borrowerMember.name:"belum dipilih")+'</span>':"")
+      +(i.borrowDate?'<span class="chip">Pinjam '+esc(fmtShort(i.borrowDate))+'</span>':"")
+      +(i.returnDate?'<span class="chip">'+(overdue?"Terlambat kembali ":"Kembali ")+esc(fmtShort(i.returnDate))+'</span>':"")+'</div>'
+      +(i.note?'<div class="sub" style="margin-top:7px">'+esc(i.note)+'</div>':"")+'</div>'
+      +(isAdmin()?'<div class="feature-actions"><button type="button" class="btn small" data-inventory-edit="'+esc(i.id)+'">Ubah</button>'
+        +(i.status==="dipinjam"
+          ?'<button type="button" class="btn small primary" data-inventory-return="'+esc(i.id)+'">Tandai kembali</button>'
+          :'<button type="button" class="btn small" data-inventory-borrow="'+esc(i.id)+'">Pinjamkan</button>')
+        +'<button type="button" class="btn small danger" data-inventory-delete="'+esc(i.id)+'">Hapus</button></div>':"")
+      +'</article>';
+  }).join(""):'<div class="empty">'+(classFeatures.inventory.length?"Tidak ada barang yang cocok dengan pencarian/filter.":isAdmin()?"Belum ada barang kelas. Tambah barang pertama di form atas.":"Admin belum mencatat inventaris barang kelas.")+'</div>';
+}
+function resetInventoryForm(){
+  editingInventoryId="";inventoryPhotoData="";
+  ["inventoryName","inventoryLocation","inventoryBorrowDate","inventoryReturnDate","inventoryNote"].forEach(id=>$("#"+id).value="");
+  $("#inventoryQty").value="1";$("#inventoryCondition").value="Baik";$("#inventoryStatus").value="tersedia";
+  $("#inventoryBorrower").value="";$("#inventoryPhoto").value="";
+  const img=$("#inventoryPreview");img.removeAttribute("src");img.classList.remove("show");
+  $("#inventoryFormTitle").textContent="Tambah barang kelas";
+  $("#inventorySaveBtn").textContent="Simpan Barang";$("#inventoryCancelBtn").classList.add("hidden");
+  feedback($("#inventoryFeedback"),"");
+}
+function fillInventoryForm(item,borrowMode){
+  editingInventoryId=item.id;inventoryPhotoData=item.photo||"";
+  $("#inventoryName").value=item.name;$("#inventoryQty").value=item.qty;
+  $("#inventoryCondition").value=item.condition;$("#inventoryLocation").value=item.location;
+  $("#inventoryStatus").value=borrowMode?"dipinjam":item.status;
+  $("#inventoryBorrower").value=borrowMode?"":item.borrowerId;
+  $("#inventoryBorrowDate").value=borrowMode?todayISO():item.borrowDate;
+  $("#inventoryReturnDate").value=borrowMode?"":item.returnDate;
+  $("#inventoryNote").value=item.note;
+  const img=$("#inventoryPreview");
+  if(inventoryPhotoData){img.src=inventoryPhotoData;img.classList.add("show");}
+  else{img.removeAttribute("src");img.classList.remove("show");}
+  $("#inventoryFormTitle").textContent=borrowMode?"Pinjamkan "+item.name:"Ubah barang kelas";
+  $("#inventorySaveBtn").textContent=borrowMode?"Simpan Peminjaman":"Simpan Perubahan Barang";
+  $("#inventoryCancelBtn").classList.remove("hidden");
+  $("#inventoryForm").scrollIntoView({behavior:reducedMotion.matches?"auto":"smooth",block:"start"});
+  setTimeout(()=>$(borrowMode?"#inventoryBorrower":"#inventoryName").focus(),350);
+}
+function saveInventoryFromForm(){
+  if(featureSaving)return;
+  const fb=$("#inventoryFeedback");
+  if(!isAdmin()){feedback(fb,"Hanya admin yang bisa mengubah inventaris.","error");return;}
+  const name=$("#inventoryName").value.trim();
+  const qty=Math.max(1,Math.min(999,Math.round(Number($("#inventoryQty").value)||0)));
+  const status=$("#inventoryStatus").value,borrowerId=$("#inventoryBorrower").value;
+  const borrowDate=$("#inventoryBorrowDate").value||"",returnDate=$("#inventoryReturnDate").value||"";
+  if(!name){feedback(fb,"Nama barang belum diisi.","error");$("#inventoryName").focus();return;}
+  if(status==="dipinjam"&&!borrowerId){feedback(fb,"Pilih nama peminjam dulu.","error");$("#inventoryBorrower").focus();return;}
+  if(status==="dipinjam"&&!borrowDate){feedback(fb,"Tanggal pinjam belum diisi.","error");$("#inventoryBorrowDate").focus();return;}
+  if(returnDate&&borrowDate&&returnDate<borrowDate){feedback(fb,"Tanggal kembali tidak boleh sebelum tanggal pinjam.","error");$("#inventoryReturnDate").focus();return;}
+  featureSaving=true;const btn=$("#inventorySaveBtn");btn.disabled=true;btn.textContent="Menyimpan barang…";
+  const now=Date.now(),data={name:name.slice(0,80),qty,condition:$("#inventoryCondition").value,
+    location:$("#inventoryLocation").value.trim().slice(0,80),note:$("#inventoryNote").value.trim().slice(0,400),
+    photo:inventoryPhotoData,status,borrowerId:status==="dipinjam"?borrowerId:"",
+    borrowDate:status==="dipinjam"?borrowDate:"",returnDate:status==="dipinjam"?returnDate:"",updatedAt:now};
+  if(editingInventoryId){
+    const i=classFeatures.inventory.findIndex(x=>x.id===editingInventoryId);
+    if(i>=0)classFeatures.inventory[i]={...classFeatures.inventory[i],...data};
+  }else classFeatures.inventory.unshift({id:uid(),createdAt:now,...data});
+  const ok=saveClassFeatures();
+  featureSaving=false;btn.disabled=false;
+  if(!ok){feedback(fb,"Penyimpanan browser penuh. Foto mungkin terlalu besar.","error");btn.textContent="Simpan Barang";return;}
+  resetInventoryForm();renderClassFeatures();toast("Inventaris barang tersimpan.");
+}
+function renderPolls(){
+  const box=$("#pollList");if(!box)return;
+  $("#pollAdminTools").classList.toggle("hidden",!isAdmin());
+  const rows=classFeatures.polls.slice().sort((a,b)=>(pollIsOpen(a)===pollIsOpen(b)?b.createdAt-a.createdAt:pollIsOpen(a)?-1:1));
+  box.innerHTML=(votingVotesError?'<div class="feedback show error" style="margin-bottom:12px">'+esc(votingVotesError)+'</div>':"")
+    +(rows.length?rows.map(p=>{
+      const open=pollIsOpen(p),c=pollCounts(p),mine=ownVote(p);
+      const canSeeResults=isAdmin()||p.showResults==="langsung"||!open;
+      return '<article class="list-item poll-card"><span class="rank-num" aria-hidden="true">🗳️</span><div class="poll-main">'
+        +'<div class="name">'+esc(p.title)+' <span class="chip">'+(open?"Buka":"Tutup")+'</span></div>'
+        +(p.desc?'<div class="sub" style="margin-top:5px">'+esc(p.desc)+'</div>':"")
+        +'<div class="feature-meta"><span class="chip">'+c.total+' akun memilih</span>'
+        +(p.closeDate?'<span class="chip">Tutup '+esc(fmtShort(p.closeDate))+'</span>':"")
+        +'<span class="chip">Hasil '+(p.showResults==="langsung"?"langsung tampil":"tampil setelah tutup")+'</span></div>'
+        +'<div class="poll-options">'+p.options.map((opt,i)=>{
+          const pct=c.total?Math.round(c.counts[i]/c.total*100):0;
+          return '<button type="button" class="poll-choice'+(mine===i?" selected":"")+'" data-poll-vote="'+esc(p.id)+'" data-poll-choice="'+i+'" '+(open?"":"disabled")+'>'
+            +'<span aria-hidden="true">'+(mine===i?"✅":"○")+'</span><span class="grow"><b>'+esc(opt)+'</b>'
+            +(canSeeResults?'<span class="poll-result-bar"><i style="width:'+pct+'%"></i></span><small class="muted">'+c.counts[i]+' suara · '+pct+'%</small>'
+              :'<small class="muted" style="display:block">Hasil tampil setelah voting tutup</small>')
+            +'</span>'+(mine===i?'<span class="chip">Pilihanmu</span>':"")+'</button>';
+        }).join("")+'</div>'
+        +'<div class="sub" style="margin-top:9px">'+(open?"Ketuk satu pilihan. Satu akun satu suara; pilihan bisa diganti selama voting buka.":"Voting sudah tutup, pilihan tidak bisa diganti.")+'</div>'
+        +'</div>'+(isAdmin()?'<div class="feature-actions">'
+          +(open?'<button type="button" class="btn small" data-poll-close="'+esc(p.id)+'">Tutup voting</button>'
+                 :'<button type="button" class="btn small" data-poll-open="'+esc(p.id)+'">Buka lagi</button>')
+          +'<button type="button" class="btn small danger" data-poll-delete="'+esc(p.id)+'">Hapus</button></div>':"")
+        +'</article>';
+    }).join(""):'<div class="empty">'+(isAdmin()?"Belum ada voting. Buat voting pertama di form atas.":"Admin belum membuat voting kelas.")+'</div>');
+}
+function savePollFromForm(){
+  if(featureSaving)return;
+  const fb=$("#pollFeedback");
+  if(!isAdmin()){feedback(fb,"Hanya admin yang bisa membuat voting.","error");return;}
+  const title=$("#pollTitle").value.trim();
+  const options=[1,2,3,4,5,6].map(i=>$("#pollOption"+i).value.trim()).filter(Boolean);
+  const unique=[...new Set(options.map(normalizeName))];
+  if(!title){feedback(fb,"Judul voting belum diisi.","error");$("#pollTitle").focus();return;}
+  if(options.length<2){feedback(fb,"Isi minimal 2 pilihan voting.","error");$("#pollOption1").focus();return;}
+  if(unique.length!==options.length){feedback(fb,"Pilihan voting tidak boleh sama.","error");return;}
+  featureSaving=true;const btn=$("#pollSaveBtn");btn.disabled=true;btn.textContent="Menyimpan voting…";
+  const now=Date.now();
+  classFeatures.polls.unshift({id:uid(),title:title.slice(0,90),
+    desc:$("#pollDesc").value.trim().slice(0,500),options:options.slice(0,6),
+    closeDate:$("#pollCloseDate").value||"",status:"buka",
+    showResults:$("#pollShowResults").value,createdAt:now,updatedAt:now});
+  const ok=saveClassFeatures();
+  featureSaving=false;btn.disabled=false;btn.textContent="Simpan Voting";
+  if(!ok){feedback(fb,"Penyimpanan browser penuh. Voting belum tersimpan.","error");return;}
+  $("#pollForm").reset();feedback(fb,"");renderClassFeatures();toast("Voting kelas tersimpan dan dibuka.");
+}
+function monthLabel(month){
+  return new Date(month+"-01T00:00:00").toLocaleDateString("id-ID",{month:"long",year:"numeric"});
+}
+function buildKasPdfReport(month){
+  const rows=transactions.filter(t=>String(t.date).startsWith(month))
+    .slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))||String(a.id).localeCompare(String(b.id)));
+  const before=transactions.filter(t=>String(t.date)<month+"-01")
+    .reduce((s,t)=>s+(t.type==="masuk"?1:-1)*(Number(t.amount)||0),0);
+  const masuk=rows.filter(t=>t.type==="masuk").reduce((s,t)=>s+(Number(t.amount)||0),0);
+  const keluar=rows.filter(t=>t.type==="keluar").reduce((s,t)=>s+(Number(t.amount)||0),0);
+  const akhir=before+masuk-keluar;
+  const weeks=mondaysInMonth(month),due=weeks*DUES,paid=paidByMember(month+"-01",month+"-31");
+  const categories={};
+  rows.filter(t=>t.type==="keluar").forEach(t=>{
+    const cat=t.category||"Lainnya";categories[cat]=(categories[cat]||0)+(Number(t.amount)||0);
+  });
+  const txRows=rows.length?rows.map(t=>{
+    const member=memberById(t.memberId);
+    const label=t.label||(t.type==="masuk"?"Setoran kas":"Kas keluar");
+    const receipt=t.receiptPhoto?'<br><img class="pdf-thumb" src="'+t.receiptPhoto+'" alt="Foto struk"><br><span class="pdf-note">Foto struk terlampir; versi jelas ada di website.</span>':"";
+    return '<tr><td>'+esc(fmtShort(t.date))+'</td><td>'+(t.type==="masuk"?"Masuk":"Keluar")+'</td><td>'
+      +esc(label)+(member?"<br>"+esc(member.name):"")+(t.category?"<br>Kategori: "+esc(t.category):"")+receipt
+      +'</td><td class="num">'+(t.type==="masuk"?"+":"−")+rupiah(t.amount)+'</td></tr>';
+  }).join(""):'<tr><td colspan="4">Belum ada transaksi pada bulan ini.</td></tr>';
+  const studentRows=members.length?members.map((m,i)=>{
+    const p=paid[m.id]||0,status=p>=due?"Lunas":p>0?"Cicil":"Belum bayar";
+    return '<tr><td>'+(i+1)+'</td><td>'+esc(m.name)+'</td><td class="num">'+rupiah(p)+'</td><td class="num">'+rupiah(due)+'</td><td>'+status+'</td></tr>';
+  }).join(""):'<tr><td colspan="5">Daftar anggota belum diisi.</td></tr>';
+  const catRows=Object.keys(categories).length?Object.entries(categories).sort((a,b)=>b[1]-a[1])
+    .map(([cat,total])=>'<tr><td>'+esc(cat)+'</td><td class="num">'+rupiah(total)+'</td></tr>').join("")
+    :'<tr><td colspan="2">Belum ada pengeluaran bulan ini.</td></tr>';
+  return '<h1>Laporan Uang Kas Kencana 10,2</h1><p>Bulan '+esc(monthLabel(month))+' · Dibuat '+esc(fmtDate(todayISO()))+'</p>'
+    +'<div class="pdf-summary"><div>Saldo awal<b>'+rupiah(before)+'</b></div><div>Pemasukan<b>'+rupiah(masuk)+'</b></div>'
+    +'<div>Pengeluaran<b>'+rupiah(keluar)+'</b></div><div>Saldo akhir<b>'+rupiah(akhir)+'</b></div></div>'
+    +'<p>Target kas bulan ini: '+weeks+' minggu × 43 siswa × '+rupiah(DUES)+' = <b>'+rupiah(CLASS_SIZE*due)+'</b>. '
+    +'Per siswa: '+rupiah(due)+'.</p>'
+    +'<h2>Daftar Transaksi</h2><table><thead><tr><th>Tanggal</th><th>Jenis</th><th>Keterangan</th><th class="num">Nominal</th></tr></thead><tbody>'+txRows+'</tbody></table>'
+    +'<h2>Pengeluaran per Kategori</h2><table><thead><tr><th>Kategori</th><th class="num">Total</th></tr></thead><tbody>'+catRows+'</tbody></table>'
+    +'<h2>Status Kas Siswa</h2><table><thead><tr><th>No</th><th>Nama</th><th class="num">Dibayar</th><th class="num">Target bulan</th><th>Status</th></tr></thead><tbody>'+studentRows+'</tbody></table>'
+    +'<p class="pdf-note">Laporan dibuat dari data Uang Kas website Kencana 10,2. Foto struk yang tidak jelas di PDF bisa dilihat di menu Uang Kas/Rekap.</p>';
+}
+function makeKasPdf(month,fb){
+  if(!isAdmin()){if(fb)feedback(fb,"Laporan PDF khusus admin.","error");toast("Laporan PDF khusus admin.");return;}
+  month=month||todayISO().slice(0,7);
+  if(!/^\d{4}-\d{2}$/.test(month)){if(fb)feedback(fb,"Pilih bulan laporan dulu.","error");return;}
+  $("#printReport").innerHTML=buildKasPdfReport(month);
+  const oldTitle=document.title;
+  document.title="Laporan Kas Kencana 10,2 - "+monthLabel(month);
+  if(fb)feedback(fb,"Pratinjau cetak dibuka. Pilih Simpan sebagai PDF.","ok");
+  setTimeout(()=>{window.print();setTimeout(()=>{document.title=oldTitle;},800);},80);
+}
+function renderClassFeatures(){
+  if(!$("#page-fitur"))return;
+  renderFeatureHome();renderTargets();renderInventory();renderPolls();
+  const smart=$("#smartReminderPanel");
+  if(smart)smart.innerHTML=isAdmin()?smartReminderHTML(false)
+    :'<div class="card"><b>Pengingat pintar khusus admin.</b><p class="muted" style="font-weight:700;margin-top:5px">Siswa tetap bisa melihat target, inventaris, dan voting di bawah.</p></div>';
+  const hint=$("#smartReminderHint");
+  if(hint)hint.textContent=isAdmin()?"Berdasarkan kas, absensi, acara, target, barang, voting, dan pengeluaran terbaru.":"Khusus admin.";
+  const pdfMonth=$("#pdfMonth");if(pdfMonth&&!pdfMonth.value)pdfMonth.value=todayISO().slice(0,7);
+  const pdfBtn=$("#featurePdfBtn");
+  if(pdfBtn){pdfBtn.disabled=!isAdmin();pdfBtn.textContent=isAdmin()?"🧾 Buat Laporan Kas PDF":"🧾 Laporan PDF khusus admin";}
+  if(currentPage==="fitur")loadVotingVotes(false);
+}
+function openFeatureAnchor(anchor){
+  showPage("fitur");
+  setTimeout(()=>{
+    const el=anchor&&document.getElementById(anchor);
+    if(el)el.scrollIntoView({behavior:reducedMotion.matches?"auto":"smooth",block:"start"});
+  },90);
+}
+$("#targetSaveBtn").addEventListener("click",saveTargetFromForm);
+$("#targetForm").addEventListener("submit",e=>{e.preventDefault();saveTargetFromForm();});
+$("#targetCancelBtn").addEventListener("click",resetTargetForm);
+$("#targetList").addEventListener("click",e=>{
+  const edit=e.target.closest("[data-target-edit]"),toggle=e.target.closest("[data-target-toggle]"),del=e.target.closest("[data-target-delete]");
+  if(!isAdmin())return;
+  if(edit){
+    const t=classFeatures.targets.find(x=>x.id===edit.dataset.targetEdit);if(!t)return;
+    editingTargetId=t.id;$("#targetName").value=t.name;$("#targetAmount").value=t.amount;
+    $("#targetAllocated").value=t.allocated||"";$("#targetDate").value=t.date;$("#targetNote").value=t.note;
+    $("#targetStatus").value=t.status;$("#targetFormTitle").textContent="Ubah target tabungan";
+    $("#targetSaveBtn").textContent="Simpan Perubahan Target";$("#targetCancelBtn").classList.remove("hidden");
+    $("#targetForm").scrollIntoView({behavior:reducedMotion.matches?"auto":"smooth",block:"start"});
+  }
+  if(toggle){
+    const t=classFeatures.targets.find(x=>x.id===toggle.dataset.targetToggle);if(!t)return;
+    t.status=t.status==="selesai"?"aktif":"selesai";t.updatedAt=Date.now();
+    if(saveClassFeatures()){renderClassFeatures();toast(t.status==="selesai"?"Target ditandai selesai.":"Target diaktifkan lagi.");}
+  }
+  if(del){
+    const t=classFeatures.targets.find(x=>x.id===del.dataset.targetDelete);if(!t)return;
+    if(!confirm("Hapus target “"+t.name+"”?"))return;
+    classFeatures.targets=classFeatures.targets.filter(x=>x.id!==t.id);
+    if(saveClassFeatures()){resetTargetForm();renderClassFeatures();toast("Target dihapus.");}
+  }
+});
+$("#inventorySaveBtn").addEventListener("click",saveInventoryFromForm);
+$("#inventoryForm").addEventListener("submit",e=>{e.preventDefault();saveInventoryFromForm();});
+$("#inventoryCancelBtn").addEventListener("click",resetInventoryForm);
+["inventorySearch","inventoryFilterCondition","inventoryFilterStatus"].forEach(id=>{
+  $("#"+id).addEventListener(id==="inventorySearch"?"input":"change",renderInventory);
+});
+$("#inventoryPhoto").addEventListener("change",e=>{
+  const file=e.target.files&&e.target.files[0],fb=$("#inventoryFeedback");
+  if(!file)return;
+  if(!file.type.startsWith("image/")){feedback(fb,"File foto barang harus gambar.","error");e.target.value="";return;}
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{
+    try{
+      const scale=Math.min(1,900/Math.max(img.naturalWidth,img.naturalHeight));
+      const canvas=document.createElement("canvas");
+      canvas.width=Math.max(1,Math.round(img.naturalWidth*scale));
+      canvas.height=Math.max(1,Math.round(img.naturalHeight*scale));
+      canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+      inventoryPhotoData=canvas.toDataURL("image/jpeg",0.78);
+      const preview=$("#inventoryPreview");preview.src=inventoryPhotoData;preview.classList.add("show");
+      feedback(fb,"Foto barang siap dan sudah dikompresi.","ok");
+    }catch(err){feedback(fb,"Foto barang belum bisa dibaca. Coba foto lain.","error");}
+    URL.revokeObjectURL(url);
+  };
+  img.onerror=()=>{feedback(fb,"Foto barang belum bisa dibaca. Coba foto lain.","error");URL.revokeObjectURL(url);};
+  img.src=url;
+});
+$("#inventoryList").addEventListener("click",e=>{
+  if(!isAdmin())return;
+  const edit=e.target.closest("[data-inventory-edit]"),borrow=e.target.closest("[data-inventory-borrow]"),
+    ret=e.target.closest("[data-inventory-return]"),del=e.target.closest("[data-inventory-delete]");
+  if(edit){const i=classFeatures.inventory.find(x=>x.id===edit.dataset.inventoryEdit);if(i)fillInventoryForm(i,false);}
+  if(borrow){const i=classFeatures.inventory.find(x=>x.id===borrow.dataset.inventoryBorrow);if(i)fillInventoryForm(i,true);}
+  if(ret){
+    const i=classFeatures.inventory.find(x=>x.id===ret.dataset.inventoryReturn);if(!i)return;
+    i.status="tersedia";i.borrowerId="";i.borrowDate="";i.returnDate="";i.updatedAt=Date.now();
+    if(saveClassFeatures()){renderClassFeatures();toast(i.name+" ditandai kembali.");}
+  }
+  if(del){
+    const i=classFeatures.inventory.find(x=>x.id===del.dataset.inventoryDelete);if(!i)return;
+    if(!confirm("Hapus barang “"+i.name+"” dari inventaris?"))return;
+    classFeatures.inventory=classFeatures.inventory.filter(x=>x.id!==i.id);
+    if(saveClassFeatures()){resetInventoryForm();renderClassFeatures();toast("Barang dihapus dari inventaris.");}
+  }
+});
+$("#pollSaveBtn").addEventListener("click",savePollFromForm);
+$("#pollForm").addEventListener("submit",e=>{e.preventDefault();savePollFromForm();});
+$("#pollList").addEventListener("click",async e=>{
+  const vote=e.target.closest("[data-poll-vote]");
+  if(vote){castVote(vote.dataset.pollVote,Number(vote.dataset.pollChoice),vote);return;}
+  if(!isAdmin())return;
+  const close=e.target.closest("[data-poll-close]"),open=e.target.closest("[data-poll-open]"),del=e.target.closest("[data-poll-delete]");
+  if(close||open){
+    const id=(close||open).dataset.pollClose||(close||open).dataset.pollOpen;
+    const p=classFeatures.polls.find(x=>x.id===id);if(!p)return;
+    p.status=close?"tutup":"buka";if(open&&p.closeDate&&p.closeDate<todayISO())p.closeDate="";
+    p.updatedAt=Date.now();
+    if(saveClassFeatures()){renderClassFeatures();toast(close?"Voting ditutup.":"Voting dibuka lagi.");}
+  }
+  if(del){
+    const p=classFeatures.polls.find(x=>x.id===del.dataset.pollDelete);if(!p)return;
+    if(!confirm("Hapus voting “"+p.title+"” beserta suaranya?"))return;
+    del.disabled=true;del.textContent="Menghapus…";
+    try{
+      const cloudMe=window.kbMe&&window.kbMe();
+      if(cloudMe&&cloudMe.uid&&window.kbRootApi)
+        await window.kbRootApi("voting_kelas/"+encodeURIComponent(p.id),"DELETE");
+      else{
+        const local=normalizeVotingVotes(store.get("kencana_biru_voting_suara_lokal",{}));
+        delete local[p.id];
+        const raw={};Object.keys(local).forEach(k=>raw[k]={suara:local[k]});
+        store.set("kencana_biru_voting_suara_lokal",raw);
+      }
+      delete votingVotes[p.id];
+      classFeatures.polls=classFeatures.polls.filter(x=>x.id!==p.id);
+      if(saveClassFeatures()){renderClassFeatures();toast("Voting dihapus.");}
+    }catch(err){
+      del.disabled=false;del.textContent="Hapus";
+      toast("Voting belum terhapus. Publish database.rules.json terbaru dulu.");
+    }
+  }
+});
+$("#featurePdfBtn").addEventListener("click",()=>makeKasPdf($("#pdfMonth").value,$("#pdfFeedback")));
+$("#kasPdfBtn").addEventListener("click",()=>makeKasPdf($("#recapMonth").value,$("#pdfFeedback")));
+document.addEventListener("click",e=>{
+  const anchorBtn=e.target.closest("[data-feature-anchor]");
+  if(anchorBtn){openFeatureAnchor(anchorBtn.dataset.featureAnchor);return;}
+  const reminder=e.target.closest("[data-reminder-page]");
+  if(!reminder)return;
+  if(reminder.dataset.reminderPage==="fitur")openFeatureAnchor(reminder.dataset.reminderAnchor);
+  else showPage(reminder.dataset.reminderPage);
+});
+window.__kbClassFeatures={targetProgress,smartReminders,pollCounts,pollIsOpen,buildKasPdfReport,loadVotingVotes,
+  get classFeatures(){return classFeatures;},get votingVotes(){return votingVotes;}};
+
 function renderAll(){
   renderSchedule();renderAnnouncements();renderDashboard();renderMembers();renderAttendance();
   renderKas();renderRecap();renderRanking();renderAccounts();renderMemories();
+  if(typeof renderClassFeatures==="function")renderClassFeatures();
   if(typeof renderFiturBaru==="function")renderFiturBaru();
 }
 
@@ -6110,6 +7023,7 @@ function reloadFromStorage(){
   schedule=normalizeSchedule(store.get(KEYS.schedule,{}));
   announcements=normalizeAnnouncements(store.get(KEYS.announcements,[]));
   events=normalizeEvents(store.get(KEYS.events,[]));
+  classFeatures=normalizeClassFeatures(store.get(KEYS.classFeatures,null));
   renderAll();
 }
 window.reloadFromStorage=reloadFromStorage;
@@ -7199,7 +8113,7 @@ var FB_CONFIG = {
 };
 var DB = "https://kencana-7b568-default-rtdb.asia-southeast1.firebasedatabase.app";
 var DATA_KEYS = ["kencana_biru_anggota","kencana_biru_absensi","kencana_biru_transaksi",
-  "kencana_biru_jadwal","kencana_biru_pemberitahuan","kencana_biru_kalender"];
+  "kencana_biru_jadwal","kencana_biru_pemberitahuan","kencana_biru_kalender","kencana_biru_fitur_kelas"];
 var auth=null, me={role:"",utama:false,status:"",memberId:""}, started=false, canWrite=false, firstDone=false, pendingTimer=0;
 var timers={}, busy={}, dirty={}, seeded={}, lastWrite={}, pollId=0, tick=0, rt=0, clicked=false;
 function say(m){ try{ window.toast(m); }catch(e){} }

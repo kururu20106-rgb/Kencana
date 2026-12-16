@@ -1,0 +1,93 @@
+# Panduan Asisten AI Gratis KCA 10,2
+
+Asisten AI umum KCA memakai **Cloudflare Workers AI paket Free**. Website tetap
+bisa memakai Asisten KCA lokal sebelum langkah ini selesai.
+
+## Yang perlu diketahui dulu
+
+- Paket Free Workers AI memberi alokasi **10.000 Neurons per hari**.
+- Kuota reset setiap hari pukul **00.00 UTC**, yaitu **07.00 WIB**.
+- Model yang dipakai: `@cf/google/gemma-4-26b-a4b-it`.
+- Pertanyaan data kelas yang pasti, misalnya saldo kas dan jadwal, tetap
+  dijawab lokal oleh website agar akurat dan hemat kuota.
+- Kalau kuota gratis habis, AI umum berhenti sementara sampai reset.
+  Asisten lokal tetap jalan.
+- Tetap di paket **Workers Free** dan jangan aktifkan Workers Paid/billing
+  bila tidak mau ada tagihan. Pada paket Free, permintaan melewati kuota
+  gagal, bukan otomatis ditagih.
+- **Jangan kirim password, token, API key, atau private key ke chat/GitHub.**
+  Yang nanti dikirim ke asisten hanya URL Worker publik.
+
+## Langkah 1 — Buat atau login Cloudflare
+
+1. Buka https://dash.cloudflare.com/
+2. Buat akun gratis atau login.
+3. Pilih paket **Free** bila diminta. Jangan pilih Workers Paid.
+
+## Langkah 2 — Buat Worker
+
+1. Di dashboard Cloudflare, buka **Workers & Pages**.
+2. Pilih **Create application** atau **Create Worker**.
+3. Beri nama, misalnya `kca-ai-gratis`.
+4. Deploy Worker contohnya dulu bila Cloudflare memintanya.
+
+## Langkah 3 — Tempel kode Worker
+
+1. Buka Worker `kca-ai-gratis`.
+2. Pilih **Edit code**.
+3. Hapus kode contoh.
+4. Salin seluruh isi file `ai-server/cloudflare-worker.js` dari repo Kencana.
+5. Tempel ke editor Worker.
+
+## Langkah 4 — Aktifkan binding AI
+
+Binding ini yang menghubungkan Worker ke Workers AI tanpa API key.
+
+1. Di Worker, buka **Settings**.
+2. Cari **Bindings**.
+3. Pilih **Add binding**.
+4. Pilih **Workers AI**.
+5. Isi nama binding persis: `AI`
+6. Simpan.
+
+Bila memakai Wrangler dari komputer, binding yang sama sudah ada di
+`ai-server/wrangler.toml`.
+
+## Langkah 5 — Deploy
+
+1. Kembali ke editor kode Worker.
+2. Tekan **Deploy**.
+3. Setelah selesai, salin URL publik Worker, bentuknya kira-kira:
+   `https://kca-ai-gratis.namaakun.workers.dev`
+
+## Langkah 6 — Kirim URL Worker ke asisten
+
+Kirim **URL Worker publiknya saja** ke asisten. Asisten akan mengisi
+`ai-config.js`, menguploadnya ke GitHub Kencana, dan mengecek website live.
+
+Jangan kirim:
+
+- password Cloudflare;
+- API token;
+- API key;
+- private key;
+- isi halaman billing.
+
+## Setelah aktif
+
+- Siswa dan admin yang sudah disetujui bisa bertanya umum, misalnya
+  “Jelaskan fotosintesis dengan bahasa sederhana” atau “Beri ide dekorasi
+  kelas yang murah”.
+- Akun yang belum disetujui tidak bisa memakai AI umum.
+- Perintah “Andi bayar uang kas 3000” tetap memakai parser lokal dan kartu
+  konfirmasi admin. AI umum tidak langsung mencatat pembayaran.
+- Jawaban AI bisa dibacakan memakai pengaturan suara Asisten KCA yang sudah ada.
+- Ada tombol hapus chat di panel asisten.
+
+## Kalau AI umum tidak menjawab
+
+1. Cek URL Worker di `ai-config.js` sudah benar.
+2. Cek binding bernama `AI` sudah aktif.
+3. Cek kuota Workers AI hari itu belum habis.
+4. Coba pertanyaan data kelas, misalnya “Saldo kas berapa?” untuk memastikan
+   asisten lokal tetap jalan.

@@ -1474,6 +1474,8 @@ html:not([data-auth="in"]) .assistant-fab,html:not([data-auth="in"]) .assistant-
   color:#fff;background:linear-gradient(145deg,var(--sky),var(--blue))}
 .assistant-top h3{font-size:19px}
 .assistant-top p{color:var(--muted);font-size:12.5px;font-weight:700;margin-top:2px}
+.assistant-clear{flex:none;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface2);color:var(--ink);font:inherit;font-weight:900;cursor:pointer}
+.assistant-thinking{opacity:.78;font-style:italic}
 .assistant-close{margin-left:auto;flex:none;width:48px;height:48px;border:none;border-radius:50%;
   background:var(--surface);box-shadow:var(--shadow-sm);font-size:26px}
 .assistant-quick{display:flex;gap:8px;overflow-x:auto;padding:12px 14px 4px;scrollbar-width:none}
@@ -2415,7 +2417,8 @@ html.assistant-open .assistant-fab{display:none!important}
 <section class="assistant-panel" id="assistantPanel" role="dialog" aria-modal="false" aria-labelledby="assistantTitle" hidden>
   <div class="assistant-top">
     <span class="assistant-avatar" aria-hidden="true">🤖</span>
-    <div><h3 id="assistantTitle">Asisten KCA</h3><p>Dari data kelas website ini</p></div>
+    <div><h3 id="assistantTitle">Asisten KCA</h3><p id="assistantAiStatus">Dari data kelas website ini</p></div>
+    <button type="button" class="assistant-clear" id="assistantClear">Hapus chat</button>
     <button type="button" class="assistant-close" id="assistantClose" aria-label="Tutup Asisten KCA">×</button>
   </div>
   <div class="assistant-quick" aria-label="Pertanyaan cepat">
@@ -2432,6 +2435,8 @@ html.assistant-open .assistant-fab{display:none!important}
     <button type="button" data-assistant-q="Target tabungan gimana?">Target tabungan</button>
     <button type="button" data-assistant-q="Barang kelas apa yang dipinjam?">Barang dipinjam</button>
     <button type="button" data-assistant-q="Voting aktif apa?">Voting aktif</button>
+    <button type="button" data-assistant-q="Jelaskan fotosintesis dengan bahasa sederhana">Jelaskan fotosintesis</button>
+    <button type="button" data-assistant-q="Beri ide dekorasi kelas yang bagus tapi murah">Ide dekorasi murah</button>
   </div>
   <div class="assistant-messages" id="assistantMessages" aria-live="polite"></div>
   <div class="assistant-voice-row">
@@ -2462,7 +2467,7 @@ html.assistant-open .assistant-fab{display:none!important}
   </details>
   <form class="assistant-form" id="assistantForm">
     <button type="button" class="assistant-mic" id="assistantMic" aria-label="Bicara ke Asisten KCA" aria-pressed="false">🎙️</button>
-    <textarea id="assistantInput" rows="1" maxlength="300" placeholder="Tanya Asisten KCA…" aria-label="Tulis pertanyaan untuk Asisten KCA"></textarea>
+    <textarea id="assistantInput" rows="1" maxlength="1200" placeholder="Tanya Asisten KCA…" aria-label="Tulis pertanyaan untuk Asisten KCA"></textarea>
     <button type="submit" class="btn primary assistant-send" id="assistantSend">Kirim</button>
   </form>
 </section>
@@ -2496,6 +2501,7 @@ html.assistant-open .assistant-fab{display:none!important}
 </div>
 
 
+<script src="ai-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
@@ -4658,15 +4664,145 @@ function assistantAddMessage(text,who){
   box.appendChild(div);
   box.scrollTop=box.scrollHeight;
 }
+const assistantChatHistory=[];
+let assistantAiBusy=false;
+function assistantAiEndpoint(){
+  const cfg=window.KCA_AI_CONFIG||{};
+  const endpoint=String(cfg.endpoint||"").trim().replace(/\/+$/,"");
+  return /^https:\/\//.test(endpoint)&&!/ISI_|contoh|example/i.test(endpoint)?endpoint:"";
+}
+function updateAssistantAiStatus(){
+  const el=$("#assistantAiStatus");
+  if(el)el.textContent=assistantAiEndpoint()
+    ?"AI gratis tersambung • data kelas dijawab lokal"
+    :"AI umum belum disambungkan • mode lokal dari data kelas";
+}
+function rememberAssistantChat(role,content){
+  const text=String(content||"").trim().slice(0,1200);
+  if(!text)return;
+  assistantChatHistory.push({role,content:text});
+  while(assistantChatHistory.length>8)assistantChatHistory.shift();
+}
+function isLocalAssistantQuestion(q){
+  const low=String(q||"").toLocaleLowerCase("id-ID");
+  return /^(halo|hai|hei|assalamualaikum|pagi|siang|sore|malam)\b/.test(low)
+    ||/email|nomor\s*(wa|whatsapp|hp|telepon)|log perubahan|riwayat perubahan|akun.*menunggu|password|sandi|kode akses/.test(low)
+    ||/pengingat admin|target tabungan|barang.*dipinjam|inventaris|barang kelas|voting|pemilihan kelas|laporan.*pdf|pdf.*kas/.test(low)
+    ||/saldo|total kas|kas minggu ini|belum bayar|sudah bayar|siapa.*bayar|status kas|kas.*(saya|ku)|riwayat kas|pengeluaran|kas keluar|belanja kelas/.test(low)
+    ||/jadwal|pelajaran|pakaian|seragam|absensi|kehadiran|ranking|peringkat|juara|posisi/.test(low)
+    ||/pemberitahuan|pengumuman|info terbaru|info kelas|acara|kalender|ulang tahun|ultah/.test(low)
+    ||/(struk|memori|album|notifikasi|bunyi|suara pemberitahuan|push).*(cara|gimana|bagaimana|upload|tambah|aktif|nyala)/.test(low)
+    ||/^(cara|gimana|bagaimana|fitur|bisa apa|bantu apa)\b/.test(low);
+}
+function assistantClassContext(){
+  const ctx=assistantContext();
+  const week=assistantWeek(ctx);
+  const balance=(ctx.transactions||[]).reduce((s,t)=>s+(t.type==="masuk"?1:-1)*(Number(t.amount)||0),0);
+  const targets=((ctx.classFeatures||{}).targets||[]).filter(t=>t.status==="aktif").slice(0,3)
+    .map(t=>{const pr=targetProgress(t);return t.name+" "+pr.percent+"%, kurang "+rupiah(pr.remaining);});
+  const polls=((ctx.classFeatures||{}).polls||[]).filter(p=>pollIsOpen(p)).slice(0,3)
+    .map(p=>p.title+" ("+pollCounts(p).total+" suara)");
+  const items=(ctx.classFeatures||{}).inventory||[];
+  const announcements=(ctx.announcements||[]).slice(0,2)
+    .map(a=>String(a.title||"").slice(0,120));
+  const context={
+    tanggal:ctx.today,
+    saldoKas:rupiah(balance),
+    kasMingguIni:"terkumpul "+rupiah(week.total)+", sudah lunas "+week.sudah.length+", cicil "+week.cicil.length+", belum bayar "+week.belum.length,
+    jadwalHariIni:assistantSchedule(ctx,0,false).slice(0,500),
+    jadwalBesok:assistantSchedule(ctx,1,false).slice(0,500),
+    pemberitahuanTerbaru:announcements.join("; ")||"belum ada",
+    targetTabungan:targets.join("; ")||"belum ada target aktif",
+    votingAktif:polls.join("; ")||"tidak ada voting aktif",
+    inventarisRingkasan:items.length+" jenis barang, "+items.filter(i=>i.status==="dipinjam").length+" dipinjam, "+items.filter(i=>i.condition!=="Baik").length+" rusak/hilang"
+  };
+  if(ctx.isAdmin&&typeof smartReminders==="function"){
+    context.pengingatAdmin=smartReminders().slice(0,5).map(r=>r.title).join("; ");
+  }
+  return context;
+}
+function assistantThinking(){
+  const box=$("#assistantMessages");
+  const div=document.createElement("div");
+  div.className="assistant-msg bot assistant-thinking";
+  div.textContent="Asisten lagi mikir…";
+  box.appendChild(div);box.scrollTop=box.scrollHeight;
+  return div;
+}
+async function askGeneralAi(q,fromVoice){
+  const endpoint=assistantAiEndpoint();
+  if(!endpoint){
+    const local=answerAssistant(q);
+    const reply=local+"\n\nAI umum belum disambungkan, jadi sekarang aku masih mode lokal dari data kelas.";
+    rememberAssistantChat("assistant",reply);
+    assistantReply(reply,fromVoice);
+    return;
+  }
+  if(assistantAiBusy){
+    assistantReply("Tunggu jawaban sebelumnya selesai dulu ya.",fromVoice);
+    return;
+  }
+  assistantAiBusy=true;
+  const thinking=assistantThinking();
+  const send=$("#assistantSend");
+  if(send)send.disabled=true;
+  try{
+    if(typeof window.kbIdToken!=="function")throw new Error("login_required");
+    const token=await window.kbIdToken();
+    const controller=("AbortController" in window)?new AbortController():null;
+    const timer=controller?setTimeout(()=>controller.abort(),45000):0;
+    let response;
+    try{
+      response=await fetch(endpoint,{
+        method:"POST",
+        headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},
+        body:JSON.stringify({
+          message:q.slice(0,1200),
+          history:assistantChatHistory.slice(-8),
+          context:assistantClassContext()
+        }),
+        signal:controller?controller.signal:undefined
+      });
+    }finally{if(timer)clearTimeout(timer);}
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok||!data.reply)throw new Error(data.error||("http_"+response.status));
+    const reply=String(data.reply).trim().slice(0,6000);
+    thinking.remove();
+    rememberAssistantChat("assistant",reply);
+    assistantReply(reply,fromVoice);
+  }catch(e){
+    thinking.remove();
+    const code=String(e&&e.message||"");
+    const local=answerAssistant(q);
+    const fallback=/quota|rate_limited|429/.test(code)
+      ?"Kuota AI gratis hari ini lagi habis atau terlalu banyak pertanyaan. Asisten lokal tetap bisa bantu info kelas, dan AI umum aktif lagi setelah kuota reset."
+      :/not_approved|login_required|invalid_token/.test(code)
+        ?"AI umum hanya untuk akun KCA yang sudah disetujui. Asisten lokal tetap bisa bantu info kelas yang boleh kamu lihat."
+        :"AI umum sedang tidak bisa dihubungi. Asisten lokal tetap jalan ya.";
+    const reply=local&&!/fokus membantu info kelas/.test(local)?local+"\n\n"+fallback:fallback;
+    rememberAssistantChat("assistant",reply);
+    assistantReply(reply,fromVoice);
+  }finally{
+    assistantAiBusy=false;
+    if(send)send.disabled=false;
+  }
+}
 function assistantAsk(question,fromVoice){
   const q=String(question||"").trim();
   if(!q)return;
   assistantAddMessage(q,"user");
+  rememberAssistantChat("user",q);
   setTimeout(()=>{
     if(handleAssistantCommand(q,fromVoice))return;
     const advisor=adminAdvisorAnswer(q);
-    if(advisor){assistantReply(advisor,fromVoice);return;}
-    assistantReply(answerAssistant(q),fromVoice);
+    if(advisor){rememberAssistantChat("assistant",advisor);assistantReply(advisor,fromVoice);return;}
+    if(isLocalAssistantQuestion(q)){
+      const reply=answerAssistant(q);
+      rememberAssistantChat("assistant",reply);
+      assistantReply(reply,fromVoice);
+      return;
+    }
+    askGeneralAi(q,fromVoice);
   },120);
 }
 function setAssistantOpen(open){
@@ -4675,6 +4811,7 @@ function setAssistantOpen(open){
     toast("Asisten KCA hanya untuk akun yang sudah disetujui.");return;
   }
   panel.hidden=!open;
+  updateAssistantAiStatus();
   document.documentElement.classList.toggle("assistant-open",open);
   fab.setAttribute("aria-expanded",String(open));
   if(typeof fitAssistantPanel==="function")fitAssistantPanel();
@@ -4692,6 +4829,13 @@ function setAssistantOpen(open){
       setTimeout(()=>$("#assistantInput").focus({preventScroll:true}),60);
   }
 }
+updateAssistantAiStatus();
+$("#assistantClear").addEventListener("click",()=>{
+  assistantChatHistory.length=0;
+  assistantWelcomed=true;
+  $("#assistantMessages").innerHTML="";
+  assistantAddMessage("Chat dibersihkan. Tanya lagi aja, aku siap bantu.","bot");
+});
 $("#assistantFab").addEventListener("click",()=>setAssistantOpen($("#assistantPanel").hidden));
 $("#assistantClose").addEventListener("click",()=>setAssistantOpen(false));
 $$("[data-assistant-q]").forEach(b=>b.addEventListener("click",()=>assistantAsk(b.dataset.assistantQ)));

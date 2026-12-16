@@ -1,0 +1,10 @@
+name = "kca-ai-gratis"
+main = "cloudflare-worker.js"
+compatibility_date = "2026-12-16"
+
+# Binding Workers AI. Di dashboard Cloudflare namanya wajib "AI".
+[ai]
+binding = "AI"
+
+[vars]
+AI_MODEL = "@cf/google/gemma-4-26b-a4b-it"

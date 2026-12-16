@@ -9,6 +9,6 @@
  */
 (function (root) {
   root.KCA_AI_CONFIG = {
-    endpoint: ""
+    endpoint: "https://kca-ai-gratis.kururu20106.workers.dev"
   };
 })(typeof self !== "undefined" ? self : window);

@@ -1516,6 +1516,16 @@ html[data-theme="dark"] .assistant-mic{color:#0c1420}
 .assistant-candidates button{min-height:48px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;
   background:var(--surface2);font-weight:950}
 @media(prefers-reduced-motion:reduce){.assistant-mic.listening{animation:none}}
+.assistant-voice-settings{margin:10px 14px 0;border:1px solid var(--line);border-radius:18px;background:var(--surface2);overflow:hidden}
+.assistant-voice-settings summary{min-height:48px;display:flex;align-items:center;padding:10px 14px;font-weight:950;cursor:pointer}
+.assistant-voice-body{padding:2px 14px 14px;display:grid;gap:11px}
+.assistant-voice-body label{display:grid;gap:6px;font-size:13px;font-weight:900}
+.assistant-voice-body select{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;padding:9px 11px;background:var(--surface);color:var(--ink);font:inherit}
+.assistant-voice-body input[type=range]{width:100%;min-height:40px;accent-color:var(--blue)}
+.assistant-voice-value{float:right;color:var(--muted)}
+.assistant-voice-actions{display:flex;gap:8px;flex-wrap:wrap}
+.assistant-voice-actions .btn{flex:1 1 130px;min-height:50px}
+.assistant-voice-note{margin:0;color:var(--muted);font-size:12.5px;line-height:1.45;font-weight:750}
 </style>
 </head>
 <body>
@@ -2174,6 +2184,28 @@ html[data-theme="dark"] .assistant-mic{color:#0c1420}
     <button type="button" class="assistant-voice-toggle" id="assistantVoiceToggle" aria-pressed="true">🔊 Suara balasan</button>
     <div class="assistant-voice-status" id="assistantVoiceStatus">Ketuk mikrofon untuk bicara. Pengenalan suara mengikuti browser/HP; rekaman tidak disimpan.</div>
   </div>
+  <details class="assistant-voice-settings" id="assistantVoiceSettings">
+    <summary>🎚️ Pengaturan suara asisten</summary>
+    <div class="assistant-voice-body">
+      <label>Pilihan suara
+        <select id="assistantVoiceSelect" aria-label="Pilih suara Asisten KCA"><option value="">Suara Indonesia bawaan</option></select>
+      </label>
+      <label>Kecepatan bicara <span class="assistant-voice-value" id="assistantRateValue">1,0×</span>
+        <input type="range" id="assistantRate" min="0.6" max="1.6" step="0.05" value="1">
+      </label>
+      <label>Nada suara <span class="assistant-voice-value" id="assistantPitchValue">1,0</span>
+        <input type="range" id="assistantPitch" min="0.6" max="1.6" step="0.05" value="1">
+      </label>
+      <label>Volume <span class="assistant-voice-value" id="assistantVolumeValue">100%</span>
+        <input type="range" id="assistantVolume" min="0" max="1" step="0.05" value="1">
+      </label>
+      <div class="assistant-voice-actions">
+        <button type="button" class="btn primary" id="assistantVoiceTest">Tes suara</button>
+        <button type="button" class="btn" id="assistantVoiceReset">Reset bawaan</button>
+      </div>
+      <p class="assistant-voice-note">Suara yang tersedia tergantung HP/browser. Pilihan tersimpan di perangkat ini dan hanya mengubah suara Asisten KCA, bukan suara notifikasi pemberitahuan.</p>
+    </div>
+  </details>
   <div class="assistant-messages" id="assistantMessages" aria-live="polite"></div>
   <form class="assistant-form" id="assistantForm">
     <button type="button" class="assistant-mic" id="assistantMic" aria-label="Bicara ke Asisten KCA" aria-pressed="false">🎙️</button>
@@ -4454,14 +4486,73 @@ function matchKasMember(name,members){
     return{status:"ambiguous",candidates:scored.filter(x=>x.score>=scored[0].score-8).slice(0,5)};
   return{status:"ok",member:scored[0].member,candidates:scored.slice(0,4)};
 }
+const ASSISTANT_VOICE_KEY="kencana_assistant_voice_v1";
+let assistantVoiceSettings={voiceURI:"",voiceName:"",rate:1,pitch:1,volume:1,enabled:true};
+try{
+  const saved=JSON.parse(localStorage.getItem(ASSISTANT_VOICE_KEY)||"null");
+  if(saved&&typeof saved==="object")assistantVoiceSettings={...assistantVoiceSettings,...saved};
+}catch(e){}
+assistantVoiceReply=assistantVoiceSettings.enabled!==false;
+function saveAssistantVoiceSettings(){
+  assistantVoiceSettings.enabled=assistantVoiceReply;
+  try{localStorage.setItem(ASSISTANT_VOICE_KEY,JSON.stringify(assistantVoiceSettings));}catch(e){}
+}
+function friendlyVoiceName(voice,index){
+  const raw=String(voice.name||"Suara").replace(/Microsoft|Google|Apple/gi,"").replace(/\s+/g," ").trim();
+  const lang=/^id/i.test(voice.lang||"")?"Bahasa Indonesia":String(voice.lang||"").replace("_","-");
+  return (raw||("Suara "+(index+1)))+(lang?" • "+lang:"");
+}
+function availableAssistantVoices(){
+  if(!("speechSynthesis" in window))return[];
+  const voices=speechSynthesis.getVoices()||[];
+  return voices.slice().sort((a,b)=>{
+    const ai=/^id/i.test(a.lang||"")?0:1,bi=/^id/i.test(b.lang||"")?0:1;
+    return ai-bi||String(a.name).localeCompare(String(b.name),"id-ID");
+  });
+}
+function selectedAssistantVoice(){
+  const voices=availableAssistantVoices();
+  return voices.find(v=>assistantVoiceSettings.voiceURI&&v.voiceURI===assistantVoiceSettings.voiceURI)
+    ||voices.find(v=>assistantVoiceSettings.voiceName&&v.name===assistantVoiceSettings.voiceName)
+    ||voices.find(v=>/^id/i.test(v.lang||""))||voices[0]||null;
+}
+function refreshAssistantVoiceOptions(){
+  const select=$("#assistantVoiceSelect");if(!select)return;
+  const voices=availableAssistantVoices();
+  const current=assistantVoiceSettings.voiceURI||"";
+  select.innerHTML="";
+  const def=document.createElement("option");def.value="";def.textContent=voices.length?"Suara Indonesia bawaan":"Suara bawaan HP/browser";select.appendChild(def);
+  voices.forEach((voice,i)=>{
+    const opt=document.createElement("option");
+    opt.value=voice.voiceURI||voice.name;opt.textContent=friendlyVoiceName(voice,i);
+    opt.dataset.name=voice.name||"";select.appendChild(opt);
+  });
+  select.value=[...select.options].some(o=>o.value===current)?current:"";
+}
+function syncAssistantVoiceControls(){
+  const rate=$("#assistantRate"),pitch=$("#assistantPitch"),volume=$("#assistantVolume");
+  if(rate)rate.value=assistantVoiceSettings.rate;
+  if(pitch)pitch.value=assistantVoiceSettings.pitch;
+  if(volume)volume.value=assistantVoiceSettings.volume;
+  const rv=$("#assistantRateValue"),pv=$("#assistantPitchValue"),vv=$("#assistantVolumeValue");
+  if(rv)rv.textContent=Number(assistantVoiceSettings.rate).toLocaleString("id-ID",{minimumFractionDigits:1,maximumFractionDigits:2})+"×";
+  if(pv)pv.textContent=Number(assistantVoiceSettings.pitch).toLocaleString("id-ID",{minimumFractionDigits:1,maximumFractionDigits:2});
+  if(vv)vv.textContent=Math.round(Number(assistantVoiceSettings.volume)*100)+"%";
+  const toggle=$("#assistantVoiceToggle");
+  if(toggle){toggle.textContent=assistantVoiceReply?"🔊 Suara balasan":"🔇 Suara mati";toggle.setAttribute("aria-pressed",String(assistantVoiceReply));}
+  refreshAssistantVoiceOptions();
+}
 function assistantSpeak(text){
   if(!assistantVoiceReply||!("speechSynthesis" in window))return;
   try{
     speechSynthesis.cancel();
     const u=new SpeechSynthesisUtterance(String(text).replace(/\n+/g,". ").slice(0,320));
-    u.lang="id-ID";u.rate=1.02;u.pitch=1;
-    const voice=speechSynthesis.getVoices().find(v=>/^id/i.test(v.lang||""));
-    if(voice)u.voice=voice;
+    u.lang="id-ID";
+    u.rate=Math.min(1.6,Math.max(.6,Number(assistantVoiceSettings.rate)||1));
+    u.pitch=Math.min(1.6,Math.max(.6,Number(assistantVoiceSettings.pitch)||1));
+    u.volume=Math.min(1,Math.max(0,Number(assistantVoiceSettings.volume)));
+    const voice=selectedAssistantVoice();
+    if(voice){u.voice=voice;u.lang=voice.lang||"id-ID";}
     speechSynthesis.speak(u);
   }catch(e){}
 }
@@ -4621,12 +4712,39 @@ function startAssistantListening(){
 $("#assistantMic").addEventListener("click",startAssistantListening);
 $("#assistantVoiceToggle").addEventListener("click",()=>{
   assistantVoiceReply=!assistantVoiceReply;
-  const btn=$("#assistantVoiceToggle");
-  btn.textContent=assistantVoiceReply?"🔊 Suara balasan":"🔇 Suara mati";
-  btn.setAttribute("aria-pressed",String(assistantVoiceReply));
+  saveAssistantVoiceSettings();syncAssistantVoiceControls();
   if(!assistantVoiceReply&&"speechSynthesis" in window)speechSynthesis.cancel();
   setVoiceStatus(assistantVoiceReply?"Suara balasan aktif.":"Suara balasan dimatikan.");
 });
+$("#assistantVoiceSelect").addEventListener("change",e=>{
+  const opt=e.target.selectedOptions[0];
+  assistantVoiceSettings.voiceURI=e.target.value;
+  assistantVoiceSettings.voiceName=opt?opt.dataset.name||"":"";
+  saveAssistantVoiceSettings();
+  setVoiceStatus(e.target.value?"Suara asisten diganti. Ketuk Tes suara untuk mendengar.":"Memakai suara Indonesia bawaan.");
+});
+[["#assistantRate","rate"],["#assistantPitch","pitch"],["#assistantVolume","volume"]].forEach(([sel,key])=>{
+  $(sel).addEventListener("input",e=>{
+    assistantVoiceSettings[key]=Number(e.target.value);
+    saveAssistantVoiceSettings();syncAssistantVoiceControls();
+  });
+});
+$("#assistantVoiceTest").addEventListener("click",()=>{
+  if(!("speechSynthesis" in window)){setVoiceStatus("Browser ini belum mendukung suara balasan. Panel tetap bisa dipakai dengan teks.");return;}
+  const wasEnabled=assistantVoiceReply;assistantVoiceReply=true;
+  assistantSpeak("Halo, aku Asisten KCA. Suaranya sudah enak didengar belum?");
+  assistantVoiceReply=wasEnabled;
+  setVoiceStatus("Tes suara diputar dengan pengaturan ini.");
+});
+$("#assistantVoiceReset").addEventListener("click",()=>{
+  assistantVoiceSettings={voiceURI:"",voiceName:"",rate:1,pitch:1,volume:1,enabled:true};
+  assistantVoiceReply=true;saveAssistantVoiceSettings();syncAssistantVoiceControls();
+  setVoiceStatus("Suara asisten kembali ke bawaan.");
+});
+if("speechSynthesis" in window){
+  speechSynthesis.onvoiceschanged=()=>refreshAssistantVoiceOptions();
+}
+syncAssistantVoiceControls();
 
 /* ---------- Penasihat Admin: arahan belanja & prioritas, khusus admin ---------- */
 const ADMIN_SHOP_CATALOG={

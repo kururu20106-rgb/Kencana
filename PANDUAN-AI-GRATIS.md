@@ -13,6 +13,9 @@ bisa memakai Asisten KCA lokal sebelum langkah ini selesai.
   `@cf/google/gemma-3-12b-it` satu kali.
 - Pertanyaan data kelas yang pasti, misalnya saldo kas dan jadwal, tetap
   dijawab lokal oleh website agar akurat dan hemat kuota.
+- Jawaban AI umum secara bawaan singkat (1-4 kalimat atau maksimal 5 poin
+  pendek), tanpa markdown bintang/heading/tabel. Jawaban panjang hanya bila
+  pengguna eksplisit meminta detail/lengkap.
 - Kalau kuota gratis habis, AI umum berhenti sementara sampai reset.
   Asisten lokal tetap jalan.
 - Tetap di paket **Workers Free** dan jangan aktifkan Workers Paid/billing

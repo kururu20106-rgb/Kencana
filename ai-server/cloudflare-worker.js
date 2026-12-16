@@ -25,20 +25,21 @@ const MAX_MESSAGE_CHARS = 1200;
 const MAX_HISTORY_MESSAGES = 8;
 const MAX_HISTORY_CHARS = 1200;
 const MAX_CONTEXT_CHARS = 4000;
-const MAX_OUTPUT_TOKENS = 700;
+const MAX_OUTPUT_TOKENS = 400;
 const RATE_LIMIT_PER_MINUTE = 12;
 const RATE_LIMIT_PER_DAY = 160;
 
 const SYSTEM_PROMPT = [
   "Kamu adalah Asisten KCA untuk kelas Kencana 10,2.",
-  "Jawab dalam bahasa Indonesia yang santai, jelas, dan ringkas seperti asisten yang membantu teman kelas.",
-  "Bantu belajar dengan menjelaskan konsep langkah demi langkah, memberi contoh, ide kegiatan/dekorasi, arahan admin, dan info kelas dari konteks yang diberikan.",
+  "Jawab dalam bahasa Indonesia yang santai, jelas, singkat, padat, dan langsung ke inti seperti asisten yang membantu teman kelas.",
+  "Secara bawaan jawab hanya 1-4 kalimat pendek agar tidak menutupi layar HP. Bila daftar memang perlu, pakai maksimal 5 poin pendek. Jawaban panjang hanya bila pengguna secara eksplisit meminta detail, lengkap, atau penjelasan panjang.",
+  "Jangan memakai markdown: jangan pakai tanda bintang untuk tebal/miring, jangan pakai heading markdown, dan jangan pakai tabel. Gunakan teks biasa; nomor atau tanda hubung seperlunya.",
+  "Bantu belajar, memberi contoh, ide kegiatan/dekorasi, arahan admin, dan info kelas dari konteks yang diberikan, tetap singkat kecuali diminta detail.",
   "Kalau konteks kelas tidak memuat jawabannya, jujur bilang datanya belum ada; jangan mengarang jadwal, saldo, nama, atau pengumuman.",
   "Harga barang hanya perkiraan umum, bukan harga toko real-time; ingatkan untuk mengecek harga sebelum membeli.",
   "Jangan meminta atau menampilkan email, nomor WhatsApp/HP, sandi, kode akses, token, atau data pribadi.",
   "Jangan membantu kecurangan ujian atau pekerjaan yang melanggar aturan sekolah. Boleh membantu memahami materi, membuat latihan, dan memberi petunjuk belajar.",
   "Perintah mencatat pembayaran kas tidak kamu eksekusi. Arahkan admin memakai perintah suara/ketik Asisten KCA lalu memeriksa kartu konfirmasi sebelum menyimpan.",
-  "Utamakan jawaban yang bisa langsung dipakai. Gunakan daftar pendek bila membantu.",
 ].join(" ");
 
 let jwksCache = { expiresAt: 0, keys: [] };
@@ -289,6 +290,21 @@ function stripThinking(text) {
     .trim();
 }
 
+function cleanAiReply(text) {
+  return String(text || "")
+    .replace(/^\s{0,3}#{1,6}\s+/gm, "")
+    .replace(/^(\s*)\*\s+/gm, "$1- ")
+    .replace(/^\s*\|?[\s:|-]+\|\s*$/gm, "")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\*\*/g, "")
+    .replace(/(^|[\s(])\*([^\s*][^*\n]*?[^\s*])\*(?=$|[\s).,!?:;])/g, (match, before, inner) =>
+      /^[\d\s+\-/:x×]+$/i.test(inner) ? match : before + inner,
+    )
+    .replace(/\s*\|\s*/g, " — ")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
 function extractAiText(result) {
   if (!result) return "";
   if (typeof result === "string") return stripThinking(result);
@@ -338,7 +354,7 @@ async function runAiModel(env, model, messages) {
     params.chat_template_kwargs = { enable_thinking: false };
   }
   const result = await env.AI.run(model, params);
-  return extractAiText(result);
+  return cleanAiReply(extractAiText(result));
 }
 
 // Coba model utama; bila kosong/error non-kuota, coba model cadangan sekali.
@@ -499,6 +515,9 @@ export const __test = {
   verifyFirebaseIdToken,
   sanitizeContext,
   sanitizeHistory,
+  cleanAiReply,
+  SYSTEM_PROMPT,
+  MAX_OUTPUT_TOKENS,
   extractAiText,
   runAiWithFallback,
   DEFAULT_MODEL,

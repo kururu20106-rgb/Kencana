@@ -4486,10 +4486,30 @@ function assistantRanking(ctx){
   }).sort((a,b)=>b.score-a.score||b.paid-a.paid||b.att.percent-a.att.percent
     ||a.member.name.localeCompare(b.member.name,"id-ID"));
 }
+function cleanAssistantText(text){
+  /* Ruru minta jawaban singkat tanpa markdown bintang. Bersihkan pembungkus
+     **tebal** dan *miring* sebelum tampil/dibacakan, tetapi jaga perkalian
+     seperti 3 * 4 dan 3*4 agar tidak rusak. */
+  return String(text||"")
+    .replace(/^\s{0,3}#{1,6}\s+/gm,"")
+    .replace(/^(\s*)\*\s+/gm,"$1- ")
+    .replace(/^\s*\|?[\s:|-]+\|\s*$/gm,"")
+    .replace(/\*\*([^*]+)\*\*/g,"$1")
+    .replace(/\*\*/g,"")
+    .replace(/(^|[\s(])\*([^\s*][^*\n]*?[^\s*])\*(?=$|[\s).,!?:;])/g,(match,before,inner)=>
+      /^[\d\s+\-/:x×]+$/i.test(inner)?match:before+inner)
+    .replace(/\s*\|\s*/g," — ")
+    .replace(/\n{3,}/g,"\n\n")
+    .trim();
+}
+function normalizeAssistantQuestion(question){
+  return String(question||"").toLocaleLowerCase("id-ID")
+    .replace(/\bbelom\b/g,"belum").replace(/\bblm\b/g,"belum");
+}
 function answerAssistant(question,ctx){
   ctx=ctx||assistantContext();
   const q=String(question||"").trim();
-  const low=q.toLocaleLowerCase("id-ID");
+  const low=normalizeAssistantQuestion(q);
   if(!ctx.approved||!ctx.account)
     return"Asisten KCA hanya bisa dipakai akun yang sudah disetujui admin utama. Setelah disetujui, kamu bisa tanya kas, jadwal, absensi, ranking, dan info kelas.";
   if(!q)return"Tanya info kelas aja, contoh: “Siapa belum bayar kas?”, “Jadwal besok apa?”, atau “Saldo kas berapa?”";
@@ -4580,9 +4600,15 @@ function answerAssistant(question,ctx){
       +(paid<DUES?", kurang "+rupiah(DUES-paid):"")+"."
       +(history.length?"\nSetoran terakhir:\n"+history.map(t=>"• "+fmtShort(t.date)+" — "+rupiah(t.amount)).join("\n"):"\nBelum ada riwayat setoran.");
   }
-  if(/\bbelum\s+bayar\b|\bsudah\s+bayar\b|\bsiapa\b.*\bbayar\b|\bkas\s+minggu\s+ini\b|\bterkumpul\b|\bkas\b/.test(low)){
+  if(/\bbelum\s+bayar\b|\bsudah\s+bayar\b|\bsiapa\b.*\bbayar\b|\bberapa\b.*\b(belum|sudah)\b.*\bbayar\b|\bkas\s+minggu\s+ini\b|\bterkumpul\b|\bkas\b/.test(low)){
     const week=assistantWeek(ctx);
     if(!(ctx.members||[]).length)return"Daftar anggota belum diisi admin, jadi status kas minggu ini belum bisa dicek.";
+    if(/\bbelum\s+bayar\b/.test(low)&&(/^(berapa|siapa|apakah)\b/.test(low)||/\bberapa\s+(orang|siswa)?\b/.test(low))){
+      if(!week.belum.length)return"Tidak ada yang belum bayar kas minggu ini. Semua anggota yang terdaftar sudah bayar/cicil.";
+      return week.belum.length+" orang belum bayar kas minggu ini:\n"
+        +week.belum.map(r=>"- "+r.member.name).join("\n")
+        +(week.cicil.length?"\nMasih cicil "+week.cicil.length+" orang.":"");
+    }
     if(/\bsudah\s+bayar\b/.test(low)&&!/\bbelum\b/.test(low)){
       const rows=week.sudah.concat(week.cicil);
       return rows.length
@@ -4634,7 +4660,8 @@ function answerAssistant(question,ctx){
     if(!rows.length)return"Belum ada pemberitahuan kelas.";
     return"Pemberitahuan terbaru:\n"+rows.map(a=>"• "+a.title+" ("+fmtShort(a.date)+")\n  "+String(a.body||"").slice(0,240)).join("\n");
   }
-  if(/\bacara(?:nya)?\b|\bkalender(?:nya)?\b|\bulang\s+tahun\b|\bultah(?:nya)?\b/.test(low)){
+  if((/\bacara\s+(terdekat|apa|kapan|kelas\s+terdekat)\b|\bkapan\b.*\bacara\b|\bkalender(?:nya)?\b|\bulang\s+tahun\b|\bultah(?:nya)?\b/.test(low))
+    &&!/\b(ide|cara|buat|bikin|rundown|susunan)\b/.test(low)){
     const upcoming=(ctx.events||[]).filter(e=>e.date>=ctx.today)
       .sort((a,b)=>String(a.date).localeCompare(String(b.date))).slice(0,3);
     const birthdays=(ctx.members||[]).filter(m=>/^\d{4}-\d{2}-\d{2}$/.test(m.birthday||""))
@@ -4678,13 +4705,13 @@ function updateAssistantAiStatus(){
     :"AI umum belum disambungkan • mode lokal dari data kelas";
 }
 function rememberAssistantChat(role,content){
-  const text=String(content||"").trim().slice(0,1200);
+  const text=(role==="assistant"?cleanAssistantText(content):String(content||"").trim()).slice(0,1200);
   if(!text)return;
   assistantChatHistory.push({role,content:text});
   while(assistantChatHistory.length>8)assistantChatHistory.shift();
 }
 function isLocalAssistantQuestion(q){
-  const low=String(q||"").toLocaleLowerCase("id-ID");
+  const low=normalizeAssistantQuestion(q);
   /* Semua pola memakai batas kata: "kasih", "bekas", dan "kelas" tidak boleh
      memicu kas, dan "acara" tidak boleh memicu cara. Kata "kelas" sendiri
      juga bukan pemicu lokal; hanya frasa kelas yang spesifik di bawah. */
@@ -4693,14 +4720,40 @@ function isLocalAssistantQuestion(q){
     ||/^(pagi|siang|sore|malam)[!. ]*$/.test(low)
     ||/\bemail\b|\bnomor\s*(wa|whatsapp|hp|telepon)\b|\blog\s+perubahan\b|\briwayat\s+perubahan\b|\bakun\b.*\bmenunggu\b|\bpassword\b|\bsandi\b|\bkode\s+akses\b/.test(low)
     ||/\bpengingat\s+admin\b|\bingatkan\s+admin\b|\bpengingat\s+pintar\b|\btarget\s+tabungan\b|\btabungan\s+kelas\b|\bbarang\b.*\bdipinjam\b|\binventaris(?:nya)?\b|\bbarang\s+kelas\b|\bvoting(?:nya)?\b|\bpemilihan\s+kelas\b|\blaporan\b.*\bpdf\b|\bpdf\b.*\bkas\b|\bcetak\b.*\bkas\b/.test(low)
-    ||/\bsaldo(?:ku|mu|nya)?\b|\bkas(?:ku|mu|nya)?\b|\bbelum\s+bayar\b|\bsudah\s+bayar\b|\bsiapa\b.*\bbayar\b|\bterkumpul\b|\bpengeluaran(?:nya)?\b|\bbelanja\s+kelas\b/.test(low)
+    ||/\bsaldo(?:ku|mu|nya)?\b|\bkas(?:ku|mu|nya)?\b|\bbelum\s+bayar\b|\bsudah\s+bayar\b|\bsiapa\b.*\bbayar\b|\bberapa\b.*\b(belum|sudah)\b.*\bbayar\b|\bterkumpul\b|\bpengeluaran(?:nya)?\b|\bbelanja\s+kelas\b/.test(low)
     ||/\bjadwal(?:ku|mu|nya)?\b|\bpelajaran(?:nya)?\b|\bpakaian(?:nya)?\b|\bseragam(?:nya)?\b|\babsensi(?:ku|mu|nya)?\b|\bkehadiran(?:ku|mu|nya)?\b|\bpersen\s+hadir\b|\bsiapa\b.*\bhadir\b|\branking(?:ku|mu|nya)?\b|\bperingkat(?:ku|mu|nya)?\b|\bjuara\b|\bposisi(?:ku|mu|nya)?\b/.test(low)
-    ||/\bpemberitahuan(?:nya)?\b|\bpengumuman(?:nya)?\b|\binfo\s+terbaru\b|\binfo\s+kelas\b|\bacara(?:nya)?\b|\bkalender(?:nya)?\b|\bulang\s+tahun\b|\bultah(?:nya)?\b/.test(low)
+    ||/\bpemberitahuan(?:nya)?\b|\bpengumuman(?:nya)?\b|\binfo\s+terbaru\b|\binfo\s+kelas\b|\bacara\s+(terdekat|apa|kapan|kelas\s+terdekat)\b|\bkapan\b.*\bacara\b|\bkalender(?:nya)?\b|\bulang\s+tahun\b|\bultah(?:nya)?\b/.test(low)
     ||/\bstruk(?:nya)?\b/.test(low)
     ||/\b(memori(?:nya)?|album\s+kelas|foto\s+kelas|video\s+kelas)\b.*\b(cara|gimana|bagaimana|upload|tambah)\b|\b(cara|gimana|bagaimana|upload|tambah)\b.*\b(memori(?:nya)?|album\s+kelas|foto\s+kelas|video\s+kelas)\b/.test(low)
     ||/\b(notifikasi(?:nya)?|suara\s+pemberitahuan|bunyi\s+(notifikasi|pemberitahuan)|push\s+notification)\b.*\b(cara|gimana|bagaimana|aktif|nyala|aktifkan|nyalakan)\b|\b(cara|gimana|bagaimana|aktif|nyala|aktifkan|nyalakan)\b.*\b(notifikasi(?:nya)?|suara\s+pemberitahuan|push\s+notification)\b/.test(low)
     ||/\b(kamu|kau|anda)?\s*(bisa|dapat|mampu)\s+(apa|ngapain|bantu\s+apa|membantu\s+apa)\b/.test(low)
     ||/\b(fitur|kegunaan|kemampuan)(mu|\s+kamu)?\b|\bcara\s+(pakai|memakai|menggunakan)\s+(website|asisten|fitur|kca)\b|\bfitur\s+(website|kca|asisten)\b/.test(low);
+}
+function isAssistantInfoQuestion(q){
+  const low=normalizeAssistantQuestion(q);
+  return /^(berapa|siapa|apa|kapan|apakah|gimana|bagaimana|mana|kenapa|mengapa)\b/.test(low);
+}
+function hasExplicitAdvisorIntent(q){
+  const low=normalizeAssistantQuestion(q);
+  return /\bbeli\s+apa\b|\brekomendasi\b|\bdaftar\s+belanja\b|\bbudget\b|\banggaran\b|\bprioritas\s+admin\b|\barahan\s+(admin|belanja|kelas)\b|\blangkah\s+admin\b|\bcek\s+apa\s+dulu\b|\bbarang\b.*\b(murah|bagus)\b/.test(low);
+}
+function routeAssistantQuestion(q){
+  /* Urutan anti-tabrakan:
+     1. Pertanyaan tanya info (berapa/siapa/apa/kapan/apakah...) menang atas
+        parser perintah dan Penasihat Admin, kecuali niat penasihatnya sangat
+        eksplisit dan tidak ada topik data lokal yang kuat.
+     2. Perintah catat hanya bila parser menemukan nama + nominal jelas.
+     3. Penasihat Admin untuk niat belanja/prioritas yang eksplisit.
+     4. Info kelas lokal. 5. Sisanya AI umum. */
+  const low=normalizeAssistantQuestion(q);
+  const info=isAssistantInfoQuestion(q);
+  const strongLocal=/\bbelum\s+bayar\b|\bsudah\s+bayar\b|\bsaldo(?:ku|mu|nya)?\b|\bjadwal(?:ku|mu|nya)?\b|\babsensi(?:ku|mu|nya)?\b|\branking(?:ku|mu|nya)?\b|\bperingkat(?:ku|mu|nya)?\b|\bpengeluaran\s+(terbaru|terakhir|bulan\s+ini)\b|\bpemberitahuan\s+terbaru\b|\btarget\s+tabungan\b|\bvoting\s+aktif\b|\bbarang\b.*\bdipinjam\b/.test(low);
+  if(info&&strongLocal)return"local";
+  if(info&&!hasExplicitAdvisorIntent(q))return isLocalAssistantQuestion(q)?"local":"general";
+  if(parseKasCommand(q))return"command";
+  if(hasExplicitAdvisorIntent(q)||/\bprioritas\b|\bdaftar\s+belanja\b/.test(low))return"advisor";
+  if(isLocalAssistantQuestion(q))return"local";
+  return"general";
 }
 function assistantClassContext(){
   const ctx=assistantContext();
@@ -4790,7 +4843,7 @@ async function askGeneralAi(q,fromVoice){
     }finally{if(timer)clearTimeout(timer);}
     const data=await response.json().catch(()=>({}));
     if(!response.ok||!data.reply)throw new Error(data.error||("http_"+response.status));
-    const reply=String(data.reply).trim().slice(0,6000);
+    const reply=cleanAssistantText(data.reply).slice(0,6000);
     thinking.remove();
     rememberAssistantChat("assistant",reply);
     assistantReply(reply,fromVoice);
@@ -4830,10 +4883,13 @@ function assistantAsk(question,fromVoice){
   assistantAddMessage(q,"user");
   rememberAssistantChat("user",q);
   setTimeout(()=>{
-    if(handleAssistantCommand(q,fromVoice))return;
-    const advisor=adminAdvisorAnswer(q);
-    if(advisor){rememberAssistantChat("assistant",advisor);assistantReply(advisor,fromVoice);return;}
-    if(isLocalAssistantQuestion(q)){
+    const route=routeAssistantQuestion(q);
+    if(route==="command"&&handleAssistantCommand(q,fromVoice))return;
+    if(route==="advisor"){
+      const advisor=adminAdvisorAnswer(q);
+      if(advisor){rememberAssistantChat("assistant",advisor);assistantReply(advisor,fromVoice);return;}
+    }
+    if(route==="local"){
       const reply=answerAssistant(q);
       rememberAssistantChat("assistant",reply);
       assistantReply(reply,fromVoice);
@@ -4945,9 +5001,13 @@ function indonesianWordAmount(text){
 function parseKasCommand(question,ctx){
   ctx=ctx||assistantContext();
   const raw=String(question||"").trim();
-  const low=raw.toLocaleLowerCase("id-ID");
-  if(!/\b(bayar|membayar|setor|menyetor|catat|catatkan)\b.*\b(kas|iuran)\b|\b(kas|iuran)\b.*\b(bayar|membayar|setor|menyetor)\b/.test(low))return null;
-  if(/\bsiapa\b|\bbelum\b|\bsudah\s+bayar\s+kas\s+minggu\b|\bstatus\b/.test(low)&&!/\bcatat\b|\bcatatkan\b/.test(low))return null;
+  const low=normalizeAssistantQuestion(raw);
+  if(!/\b(bayar|membayar|setor|menyetor|catat|catatkan|tandai)\b.*\b(kas|iuran)\b|\b(kas|iuran)\b.*\b(bayar|membayar|setor|menyetor)\b/.test(low))return null;
+  /* Pertanyaan jumlah/daftar/status bukan perintah catat, termasuk ejaan
+     "belom". Contoh ketabrak: "Berapa orang yang belom bayar kas". */
+  if(/^(berapa|siapa|apakah|apa|gimana|bagaimana)\b/.test(low))return null;
+  if(/\bbelum\s+bayar\b|\bsiapa\b|\bstatus\b|\bsudah\s+bayar\s+kas\s+minggu\b/.test(low)
+    &&!/\b(catat|catatkan|tandai)\b/.test(low))return null;
   let date=ctx.today,dateText="";
   const months={januari:1,jan:1,februari:2,feb:2,maret:3,mar:3,april:4,apr:4,mei:5,juni:6,jun:6,
     juli:7,jul:7,agustus:8,agu:8,ags:8,september:9,sep:9,sept:9,oktober:10,okt:10,
@@ -4976,9 +5036,12 @@ function parseKasCommand(question,ctx){
   let name=low;
   [dateText,amountText].filter(Boolean).forEach(x=>{name=name.replace(x," ");});
   name=name
-    .replace(/\b(tolong|catat|catatkan|masukkan|input|hari ini|kemarin|besok|tanggal|sudah|telah|bayar|membayar|setor|uang|kas|iuran|rupiah|rp)\b/g," ")
+    .replace(/\b(tolong|catat|catatkan|tandai|masukkan|input|pembayaran|hari ini|kemarin|besok|tanggal|sudah|telah|bayar|membayar|setor|menyetor|uang|kas|iuran|rupiah|rp)\b/g," ")
     .replace(/[^\p{L}\s.'-]/gu," ")
     .replace(/\s+/g," ").trim();
+  /* Parser hanya jalan bila niat mencatat jelas: ada nominal dan nama.
+     Tanpa nominal, biar dijawab lokal/ditanya biasa, bukan ketabrak parser. */
+  if(!amount||amount<=0||!name)return null;
   return{name,amount,date,raw};
 }
 function editDistance(a,b){
@@ -5073,7 +5136,7 @@ function assistantSpeak(text){
   if(!assistantVoiceReply||!("speechSynthesis" in window))return;
   try{
     speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(String(text).replace(/\n+/g,". ").slice(0,320));
+    const u=new SpeechSynthesisUtterance(cleanAssistantText(text).replace(/\n+/g,". ").slice(0,320));
     u.lang="id-ID";
     u.rate=Math.min(1.6,Math.max(.6,Number(assistantVoiceSettings.rate)||1));
     u.pitch=Math.min(1.6,Math.max(.6,Number(assistantVoiceSettings.pitch)||1));
@@ -5084,8 +5147,9 @@ function assistantSpeak(text){
   }catch(e){}
 }
 function assistantReply(text,speak){
-  assistantAddMessage(text,"bot");
-  if(speak)assistantSpeak(text);
+  const clean=cleanAssistantText(text);
+  assistantAddMessage(clean,"bot");
+  if(speak)assistantSpeak(clean);
 }
 function showKasConfirmation(cmd,member){
   pendingKasPayment={memberId:member.id,memberName:member.name,amount:cmd.amount,date:cmd.date};
@@ -5417,7 +5481,7 @@ function adminAdvisorAnswer(question,ctx){
   return text;
 }
 
-window.__kbAiTest={parseReceiptText,answerAssistant,isLocalAssistantQuestion,assistantAiErrorCode,receiptDuplicate,parseKasCommand,matchKasMember,indonesianWordAmount,parseAdminBudget,buildShoppingList,adminAdvisorAnswer};
+window.__kbAiTest={parseReceiptText,answerAssistant,isLocalAssistantQuestion,assistantAiErrorCode,receiptDuplicate,parseKasCommand,matchKasMember,indonesianWordAmount,parseAdminBudget,buildShoppingList,adminAdvisorAnswer,cleanAssistantText,normalizeAssistantQuestion,handleAssistantCommand,isAssistantInfoQuestion,hasExplicitAdvisorIntent,routeAssistantQuestion};
 
 /* ---------- rekap bulanan ---------- */
 function renderRecap(){

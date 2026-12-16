@@ -1615,11 +1615,30 @@ html.assistant-open .assistant-fab{display:none!important}
   border-radius:18px;padding:13px 14px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm)}
 .smart-reminder .ico{flex:none;width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:var(--info-bg);font-size:21px}
 .smart-reminder b{display:block}.smart-reminder small{display:block;color:var(--muted);font-weight:700;margin-top:2px;line-height:1.35}
-.feature-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
-.feature-tabs::-webkit-scrollbar{display:none}
-.feature-tabs button{flex:none;min-height:50px;padding:9px 16px;border:1px solid var(--line);border-radius:999px;
-  background:var(--surface);color:var(--ink);font-weight:950;box-shadow:var(--shadow-sm)}
-.feature-section{scroll-margin-top:96px;scroll-margin-bottom:calc(var(--nav-h) + 90px)}
+#page-fitur{padding-bottom:calc(var(--nav-h) + 110px)}
+.feature-intro{margin:4px 0 16px;color:var(--muted);font-weight:750;line-height:1.5}
+.feature-menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 20px}
+.feature-menu-card{min-height:150px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;
+  border:1.5px solid var(--line);border-radius:24px;padding:15px;background:linear-gradient(150deg,var(--surface2),var(--surface));
+  color:var(--ink);box-shadow:var(--shadow-sm);touch-action:manipulation;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.feature-menu-card:active{transform:scale(.985)}
+.feature-menu-card.active{border-color:var(--blue);box-shadow:0 14px 30px rgba(20,90,200,.16),inset 0 0 0 1px var(--blue)}
+.feature-menu-card .feature-menu-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:16px;
+  background:var(--info-bg);font-size:22px;line-height:1}
+.feature-menu-card b{font-size:16px;line-height:1.25}
+.feature-menu-card small{color:var(--muted);font-size:13.5px;font-weight:750;line-height:1.4}
+.feature-menu-card .feature-menu-status{margin-top:auto;padding:5px 10px;border-radius:999px;background:var(--info-bg);
+  color:var(--ink);font-size:12.5px;font-weight:950;line-height:1.3}
+.feature-menu-card.wide{grid-column:1/-1;min-height:132px}
+.feature-section{scroll-margin-top:96px;scroll-margin-bottom:calc(var(--nav-h) + 110px)}
+.feature-section[hidden]{display:none!important}
+.feature-panel{animation:featurePanelIn .32s ease both}
+@keyframes featurePanelIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.feature-create-btn{width:100%;min-height:60px;margin:2px 0 16px;font-size:16px;touch-action:manipulation}
+.feature-form-wrap[hidden]{display:none!important}
+.poll-extra-option[hidden]{display:none!important}
+.poll-add-option{width:100%;min-height:56px;touch-action:manipulation}
+@media(prefers-reduced-motion:reduce){.feature-panel{animation:none}.feature-menu-card{transition:none}}
 .feature-form{position:relative;z-index:2;scroll-margin-bottom:calc(var(--nav-h) + 96px)}
 .feature-form .btn.primary{width:100%;min-height:60px;font-size:16px;pointer-events:auto!important;touch-action:manipulation}
 .feature-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
@@ -2096,23 +2115,41 @@ html.assistant-open .assistant-fab{display:none!important}
 
     <!-- FITUR KELAS -->
     <section class="page" id="page-fitur" aria-label="Fitur kelas">
-      <div class="section-head"><h2 class="split-title">Fitur Kelas</h2><p>Target tabungan, inventaris barang, voting, laporan PDF, dan pengingat pintar dalam satu tempat.</p></div>
-      <div class="feature-tabs" aria-label="Pilih fitur kelas">
-        <button type="button" data-feature-anchor="targetSection">🎯 Target</button>
-        <button type="button" data-feature-anchor="inventorySection">📦 Inventaris</button>
-        <button type="button" data-feature-anchor="votingSection">🗳️ Voting</button>
-        <button type="button" data-feature-anchor="pdfSection">🧾 Laporan PDF</button>
-        <button type="button" data-feature-anchor="smartSection">🔔 Pengingat</button>
+      <div class="section-head"><h2 class="split-title">Fitur Kelas</h2></div>
+      <p class="feature-intro">Pilih satu fitur dulu. Isinya dibuka satu-satu biar lega dan nggak bikin pusing.</p>
+      <div class="feature-menu" role="tablist" aria-label="Pilih fitur kelas">
+        <button type="button" class="feature-menu-card" role="tab" aria-selected="false" data-feature-open="targetSection">
+          <span class="feature-menu-icon" aria-hidden="true">🎯</span><b>Target Tabungan</b>
+          <small>Tujuan nabung kelas dan progressnya.</small><span class="feature-menu-status" id="featureStatusTarget">Memuat…</span>
+        </button>
+        <button type="button" class="feature-menu-card" role="tab" aria-selected="false" data-feature-open="inventorySection">
+          <span class="feature-menu-icon" aria-hidden="true">📦</span><b>Inventaris</b>
+          <small>Barang kelas, kondisi, dan pinjamnya.</small><span class="feature-menu-status" id="featureStatusInventory">Memuat…</span>
+        </button>
+        <button type="button" class="feature-menu-card" role="tab" aria-selected="false" data-feature-open="votingSection">
+          <span class="feature-menu-icon" aria-hidden="true">🗳️</span><b>Voting</b>
+          <small>Pilih suara kelas, satu akun satu suara.</small><span class="feature-menu-status" id="featureStatusVoting">Memuat…</span>
+        </button>
+        <button type="button" class="feature-menu-card" role="tab" aria-selected="false" data-feature-open="pdfSection">
+          <span class="feature-menu-icon" aria-hidden="true">🧾</span><b>Laporan PDF</b>
+          <small>Laporan kas bulanan siap simpan.</small><span class="feature-menu-status" id="featureStatusPdf">Khusus admin</span>
+        </button>
+        <button type="button" class="feature-menu-card wide hidden" id="featureSmartCard" role="tab" aria-selected="false" data-feature-open="smartSection">
+          <span class="feature-menu-icon" aria-hidden="true">🔔</span><b>Pengingat Admin</b>
+          <small>Hal penting kelas yang perlu dicek admin.</small><span class="feature-menu-status" id="featureStatusSmart">Khusus admin</span>
+        </button>
       </div>
 
-      <div class="feature-section" id="smartSection">
+      <div class="feature-section feature-panel" id="smartSection" hidden>
         <div class="section-head"><h2 class="split-title">Pengingat Pintar</h2><p id="smartReminderHint">Khusus admin, berdasarkan data kelas terbaru.</p></div>
         <div id="smartReminderPanel"></div>
       </div>
 
-      <div class="feature-section" id="targetSection">
+      <div class="feature-section feature-panel" id="targetSection" hidden>
         <div class="section-head"><h2 class="split-title">Target Tabungan Kelas</h2><p>Progress dihitung dari dana yang dialokasikan admin, atau saldo kas saat ini bila alokasi belum diisi.</p></div>
         <div id="targetAdminTools" class="hidden">
+          <button type="button" class="btn primary feature-create-btn" id="targetCreateBtn" aria-expanded="false">＋ Buat target tabungan</button>
+          <div class="feature-form-wrap" id="targetFormWrap" hidden>
           <form class="card grid feature-form" id="targetForm" novalidate>
             <h3 id="targetFormTitle">Buat target tabungan</h3>
             <div class="field"><label for="targetName">Nama tujuan</label><input id="targetName" type="text" maxlength="80" placeholder="Contoh: Beli kipas kelas"></div>
@@ -2129,14 +2166,17 @@ html.assistant-open .assistant-fab{display:none!important}
             <button type="button" class="btn primary" id="targetSaveBtn">Simpan Target</button>
             <button type="button" class="btn hidden" id="targetCancelBtn">Batal ubah target</button>
           </form>
+          </div>
         </div>
         <div class="list" id="targetList" style="margin-top:16px"></div>
       </div>
 
-      <div class="feature-section" id="inventorySection">
+      <div class="feature-section feature-panel" id="inventorySection" hidden>
         <div class="section-head"><h2 class="split-title">Inventaris Barang Kelas</h2><p>Barang milik kelas, kondisinya, lokasi, dan status pinjamnya.</p></div>
         <div class="grid stats" id="inventoryStats"></div>
         <div id="inventoryAdminTools" class="hidden" style="margin-top:16px">
+          <button type="button" class="btn primary feature-create-btn" id="inventoryCreateBtn" aria-expanded="false">＋ Tambah barang kelas</button>
+          <div class="feature-form-wrap" id="inventoryFormWrap" hidden>
           <form class="card grid feature-form" id="inventoryForm" novalidate>
             <h3 id="inventoryFormTitle">Tambah barang kelas</h3>
             <div class="grid two">
@@ -2162,6 +2202,7 @@ html.assistant-open .assistant-fab{display:none!important}
             <button type="button" class="btn primary" id="inventorySaveBtn">Simpan Barang</button>
             <button type="button" class="btn hidden" id="inventoryCancelBtn">Batal ubah barang</button>
           </form>
+          </div>
         </div>
         <div class="inventory-tools" style="margin-top:16px">
           <input id="inventorySearch" type="search" placeholder="🔎 Cari barang atau lokasi" aria-label="Cari inventaris">
@@ -2171,9 +2212,11 @@ html.assistant-open .assistant-fab{display:none!important}
         <div class="list" id="inventoryList"></div>
       </div>
 
-      <div class="feature-section" id="votingSection">
+      <div class="feature-section feature-panel" id="votingSection" hidden>
         <div class="section-head"><h2 class="split-title">Voting Kelas</h2><p>Satu akun satu suara. Pilihanmu bisa diganti selama voting masih buka.</p></div>
         <div id="pollAdminTools" class="hidden">
+          <button type="button" class="btn primary feature-create-btn" id="pollCreateBtn" aria-expanded="false">＋ Buat voting</button>
+          <div class="feature-form-wrap" id="pollFormWrap" hidden>
           <form class="card grid feature-form" id="pollForm" novalidate>
             <h3>Buat voting baru</h3>
             <div class="field"><label for="pollTitle">Judul voting</label><input id="pollTitle" type="text" maxlength="90" placeholder="Contoh: Pilih tema dekorasi kelas"></div>
@@ -2181,11 +2224,12 @@ html.assistant-open .assistant-fab{display:none!important}
             <div class="grid two">
               <div class="field"><label for="pollOption1">Pilihan 1</label><input id="pollOption1" type="text" maxlength="70"></div>
               <div class="field"><label for="pollOption2">Pilihan 2</label><input id="pollOption2" type="text" maxlength="70"></div>
-              <div class="field"><label for="pollOption3">Pilihan 3 (opsional)</label><input id="pollOption3" type="text" maxlength="70"></div>
-              <div class="field"><label for="pollOption4">Pilihan 4 (opsional)</label><input id="pollOption4" type="text" maxlength="70"></div>
-              <div class="field"><label for="pollOption5">Pilihan 5 (opsional)</label><input id="pollOption5" type="text" maxlength="70"></div>
-              <div class="field"><label for="pollOption6">Pilihan 6 (opsional)</label><input id="pollOption6" type="text" maxlength="70"></div>
+              <div class="field poll-extra-option" id="pollOptionWrap3" hidden><label for="pollOption3">Pilihan 3 (opsional)</label><input id="pollOption3" type="text" maxlength="70"></div>
+              <div class="field poll-extra-option" id="pollOptionWrap4" hidden><label for="pollOption4">Pilihan 4 (opsional)</label><input id="pollOption4" type="text" maxlength="70"></div>
+              <div class="field poll-extra-option" id="pollOptionWrap5" hidden><label for="pollOption5">Pilihan 5 (opsional)</label><input id="pollOption5" type="text" maxlength="70"></div>
+              <div class="field poll-extra-option" id="pollOptionWrap6" hidden><label for="pollOption6">Pilihan 6 (opsional)</label><input id="pollOption6" type="text" maxlength="70"></div>
             </div>
+            <button type="button" class="btn poll-add-option" id="pollAddOptionBtn">＋ Tambah pilihan</button>
             <div class="grid two">
               <div class="field"><label for="pollCloseDate">Tanggal tutup (opsional)</label><input id="pollCloseDate" type="date"></div>
               <div class="field"><label for="pollShowResults">Hasil voting</label><select id="pollShowResults"><option value="langsung">Tampilkan langsung</option><option value="setelah-tutup">Tampilkan setelah tutup</option></select></div>
@@ -2193,11 +2237,12 @@ html.assistant-open .assistant-fab{display:none!important}
             <div class="feedback" id="pollFeedback" role="alert"></div>
             <button type="button" class="btn primary" id="pollSaveBtn">Simpan Voting</button>
           </form>
+          </div>
         </div>
         <div class="list" id="pollList" style="margin-top:16px"></div>
       </div>
 
-      <div class="feature-section" id="pdfSection">
+      <div class="feature-section feature-panel" id="pdfSection" hidden>
         <div class="section-head"><h2 class="split-title">Laporan Kas PDF</h2><p>Khusus admin. Laporan bulanan siap dicetak atau disimpan sebagai PDF.</p></div>
         <div class="card grid feature-form">
           <div class="field"><label for="pdfMonth">Bulan laporan</label><input id="pdfMonth" type="month"></div>
@@ -6685,14 +6730,14 @@ function renderTargets(){
       +'</div>'+(isAdmin()?'<div class="feature-actions"><button type="button" class="btn small" data-target-edit="'+esc(t.id)+'">Ubah</button>'
         +'<button type="button" class="btn small" data-target-toggle="'+esc(t.id)+'">'+(t.status==="selesai"?"Aktifkan":"Selesaikan")+'</button>'
         +'<button type="button" class="btn small danger" data-target-delete="'+esc(t.id)+'">Hapus</button></div>':"")+'</article>';
-  }).join(""):'<div class="empty">'+(isAdmin()?"Belum ada target tabungan. Buat target pertama di form atas.":"Admin belum membuat target tabungan kelas.")+'</div>';
+  }).join(""):'<div class="empty">'+(isAdmin()?"Belum ada target tabungan. Ketuk Buat target tabungan untuk mulai.":"Admin belum membuat target tabungan kelas.")+'</div>';
 }
 function resetTargetForm(){
   editingTargetId="";
   ["targetName","targetAmount","targetAllocated","targetDate","targetNote"].forEach(id=>$("#"+id).value="");
   $("#targetStatus").value="aktif";$("#targetFormTitle").textContent="Buat target tabungan";
   $("#targetSaveBtn").textContent="Simpan Target";$("#targetCancelBtn").classList.add("hidden");
-  feedback($("#targetFeedback"),"");
+  feedback($("#targetFeedback"),"");setFeatureFormOpen("target",false);
 }
 function saveTargetFromForm(){
   if(featureSaving)return;
@@ -6749,7 +6794,7 @@ function renderInventory(){
           :'<button type="button" class="btn small" data-inventory-borrow="'+esc(i.id)+'">Pinjamkan</button>')
         +'<button type="button" class="btn small danger" data-inventory-delete="'+esc(i.id)+'">Hapus</button></div>':"")
       +'</article>';
-  }).join(""):'<div class="empty">'+(classFeatures.inventory.length?"Tidak ada barang yang cocok dengan pencarian/filter.":isAdmin()?"Belum ada barang kelas. Tambah barang pertama di form atas.":"Admin belum mencatat inventaris barang kelas.")+'</div>';
+  }).join(""):'<div class="empty">'+(classFeatures.inventory.length?"Tidak ada barang yang cocok dengan pencarian/filter.":isAdmin()?"Belum ada barang kelas. Ketuk Tambah barang kelas untuk mulai.":"Admin belum mencatat inventaris barang kelas.")+'</div>';
 }
 function resetInventoryForm(){
   editingInventoryId="";inventoryPhotoData="";
@@ -6759,7 +6804,7 @@ function resetInventoryForm(){
   const img=$("#inventoryPreview");img.removeAttribute("src");img.classList.remove("show");
   $("#inventoryFormTitle").textContent="Tambah barang kelas";
   $("#inventorySaveBtn").textContent="Simpan Barang";$("#inventoryCancelBtn").classList.add("hidden");
-  feedback($("#inventoryFeedback"),"");
+  feedback($("#inventoryFeedback"),"");setFeatureFormOpen("inventory",false);
 }
 function fillInventoryForm(item,borrowMode){
   editingInventoryId=item.id;inventoryPhotoData=item.photo||"";
@@ -6776,6 +6821,7 @@ function fillInventoryForm(item,borrowMode){
   $("#inventoryFormTitle").textContent=borrowMode?"Pinjamkan "+item.name:"Ubah barang kelas";
   $("#inventorySaveBtn").textContent=borrowMode?"Simpan Peminjaman":"Simpan Perubahan Barang";
   $("#inventoryCancelBtn").classList.remove("hidden");
+  setFeatureFormOpen("inventory",true);
   $("#inventoryForm").scrollIntoView({behavior:reducedMotion.matches?"auto":"smooth",block:"start"});
   setTimeout(()=>$(borrowMode?"#inventoryBorrower":"#inventoryName").focus(),350);
 }
@@ -6833,7 +6879,7 @@ function renderPolls(){
                  :'<button type="button" class="btn small" data-poll-open="'+esc(p.id)+'">Buka lagi</button>')
           +'<button type="button" class="btn small danger" data-poll-delete="'+esc(p.id)+'">Hapus</button></div>':"")
         +'</article>';
-    }).join(""):'<div class="empty">'+(isAdmin()?"Belum ada voting. Buat voting pertama di form atas.":"Admin belum membuat voting kelas.")+'</div>');
+    }).join(""):'<div class="empty">'+(isAdmin()?"Belum ada voting. Ketuk Buat voting untuk mulai.":"Admin belum membuat voting kelas.")+'</div>');
 }
 function savePollFromForm(){
   if(featureSaving)return;
@@ -6854,7 +6900,7 @@ function savePollFromForm(){
   const ok=saveClassFeatures();
   featureSaving=false;btn.disabled=false;btn.textContent="Simpan Voting";
   if(!ok){feedback(fb,"Penyimpanan browser penuh. Voting belum tersimpan.","error");return;}
-  $("#pollForm").reset();feedback(fb,"");renderClassFeatures();toast("Voting kelas tersimpan dan dibuka.");
+  $("#pollForm").reset();resetPollOptionFields();setFeatureFormOpen("poll",false);feedback(fb,"");renderClassFeatures();toast("Voting kelas tersimpan dan dibuka.");
 }
 function monthLabel(month){
   return new Date(month+"-01T00:00:00").toLocaleDateString("id-ID",{month:"long",year:"numeric"});
@@ -6907,9 +6953,63 @@ function makeKasPdf(month,fb){
   if(fb)feedback(fb,"Pratinjau cetak dibuka. Pilih Simpan sebagai PDF.","ok");
   setTimeout(()=>{window.print();setTimeout(()=>{document.title=oldTitle;},800);},80);
 }
+let activeFeaturePanel="";
+let pollOptionCount=2;
+function setFeatureFormOpen(kind,open){
+  const map={target:["#targetFormWrap","#targetCreateBtn","＋ Buat target tabungan","Tutup form target"],
+    inventory:["#inventoryFormWrap","#inventoryCreateBtn","＋ Tambah barang kelas","Tutup form barang"],
+    poll:["#pollFormWrap","#pollCreateBtn","＋ Buat voting","Tutup form voting"]};
+  const cfg=map[kind];if(!cfg)return;
+  const wrap=$(cfg[0]),btn=$(cfg[1]);
+  if(wrap)wrap.hidden=!open;
+  if(btn){btn.setAttribute("aria-expanded",open?"true":"false");btn.textContent=open?cfg[3]:cfg[2];}
+}
+function resetPollOptionFields(){
+  pollOptionCount=2;
+  [3,4,5,6].forEach(i=>{const w=$("#pollOptionWrap"+i);if(w)w.hidden=true;});
+  const btn=$("#pollAddOptionBtn");if(btn)btn.classList.remove("hidden");
+}
+function openFeaturePanel(id,scroll){
+  const panels=["targetSection","inventorySection","votingSection","pdfSection","smartSection"];
+  if(!panels.includes(id))id="targetSection";
+  if(id==="smartSection"&&!isAdmin())id="targetSection";
+  activeFeaturePanel=id;
+  panels.forEach(panelId=>{
+    const el=document.getElementById(panelId);
+    if(el)el.hidden=panelId!==id;
+  });
+  document.querySelectorAll("[data-feature-open]").forEach(btn=>{
+    const on=btn.dataset.featureOpen===id;
+    btn.classList.toggle("active",on);
+    btn.setAttribute("aria-selected",on?"true":"false");
+  });
+  if(id==="votingSection")loadVotingVotes(false);
+  if(scroll){
+    const el=document.getElementById(id);
+    if(el)setTimeout(()=>el.scrollIntoView({behavior:reducedMotion.matches?"auto":"smooth",block:"start"}),60);
+  }
+}
+function renderFeatureMenuStatus(){
+  const set=(id,text)=>{const el=$(id);if(el)el.textContent=text;};
+  const activeTargets=classFeatures.targets.filter(t=>t.status==="aktif");
+  set("#featureStatusTarget",activeTargets.length?activeTargets.length+" target aktif":"Belum ada target aktif");
+  const borrowed=classFeatures.inventory.filter(i=>i.status==="dipinjam").length;
+  set("#featureStatusInventory",classFeatures.inventory.length+" barang · "+borrowed+" dipinjam");
+  const openPolls=classFeatures.polls.filter(pollIsOpen).length;
+  set("#featureStatusVoting",openPolls?openPolls+" voting sedang buka":"Belum ada voting buka");
+  set("#featureStatusPdf",isAdmin()?"Siap dibuat":"Khusus admin");
+  const smartCard=$("#featureSmartCard");
+  if(smartCard)smartCard.classList.toggle("hidden",!isAdmin());
+  if(isAdmin()){
+    const count=smartReminders().length;
+    set("#featureStatusSmart",count?count+" hal perlu dicek":"Semua aman");
+  }
+  if(!activeFeaturePanel||(activeFeaturePanel==="smartSection"&&!isAdmin()))openFeaturePanel("targetSection",false);
+  else openFeaturePanel(activeFeaturePanel,false);
+}
 function renderClassFeatures(){
   if(!$("#page-fitur"))return;
-  renderFeatureHome();renderTargets();renderInventory();renderPolls();
+  renderFeatureHome();renderTargets();renderInventory();renderPolls();renderFeatureMenuStatus();
   const smart=$("#smartReminderPanel");
   if(smart)smart.innerHTML=isAdmin()?smartReminderHTML(false)
     :'<div class="card"><b>Pengingat pintar khusus admin.</b><p class="muted" style="font-weight:700;margin-top:5px">Siswa tetap bisa melihat target, inventaris, dan voting di bawah.</p></div>';
@@ -6922,11 +7022,27 @@ function renderClassFeatures(){
 }
 function openFeatureAnchor(anchor){
   showPage("fitur");
-  setTimeout(()=>{
-    const el=anchor&&document.getElementById(anchor);
-    if(el)el.scrollIntoView({behavior:reducedMotion.matches?"auto":"smooth",block:"start"});
-  },90);
+  openFeaturePanel(anchor||"targetSection",true);
 }
+document.querySelectorAll("[data-feature-open]").forEach(btn=>{
+  btn.addEventListener("click",()=>openFeaturePanel(btn.dataset.featureOpen,true));
+});
+[["target","#targetCreateBtn","#targetFormWrap"],["inventory","#inventoryCreateBtn","#inventoryFormWrap"],["poll","#pollCreateBtn","#pollFormWrap"]].forEach(([kind,btnId,wrapId])=>{
+  const btn=$(btnId);if(!btn)return;
+  btn.addEventListener("click",()=>{
+    const wrap=$(wrapId),open=wrap?wrap.hidden:true;
+    setFeatureFormOpen(kind,open);
+    if(open&&wrap)setTimeout(()=>wrap.scrollIntoView({behavior:reducedMotion.matches?"auto":"smooth",block:"start"}),60);
+  });
+});
+$("#pollAddOptionBtn").addEventListener("click",()=>{
+  if(pollOptionCount>=6)return;
+  pollOptionCount+=1;
+  const wrap=$("#pollOptionWrap"+pollOptionCount);
+  if(wrap)wrap.hidden=false;
+  const input=$("#pollOption"+pollOptionCount);if(input)input.focus();
+  if(pollOptionCount>=6)$("#pollAddOptionBtn").classList.add("hidden");
+});
 $("#targetSaveBtn").addEventListener("click",saveTargetFromForm);
 $("#targetForm").addEventListener("submit",e=>{e.preventDefault();saveTargetFromForm();});
 $("#targetCancelBtn").addEventListener("click",resetTargetForm);
@@ -6939,6 +7055,7 @@ $("#targetList").addEventListener("click",e=>{
     $("#targetAllocated").value=t.allocated||"";$("#targetDate").value=t.date;$("#targetNote").value=t.note;
     $("#targetStatus").value=t.status;$("#targetFormTitle").textContent="Ubah target tabungan";
     $("#targetSaveBtn").textContent="Simpan Perubahan Target";$("#targetCancelBtn").classList.remove("hidden");
+    setFeatureFormOpen("target",true);
     $("#targetForm").scrollIntoView({behavior:reducedMotion.matches?"auto":"smooth",block:"start"});
   }
   if(toggle){
@@ -7045,7 +7162,8 @@ document.addEventListener("click",e=>{
   if(reminder.dataset.reminderPage==="fitur")openFeatureAnchor(reminder.dataset.reminderAnchor);
   else showPage(reminder.dataset.reminderPage);
 });
-window.__kbClassFeatures={targetProgress,smartReminders,pollCounts,pollIsOpen,buildKasPdfReport,loadVotingVotes,
+window.__kbClassFeatures={targetProgress,smartReminders,pollCounts,pollIsOpen,buildKasPdfReport,loadVotingVotes,openFeaturePanel,setFeatureFormOpen,resetPollOptionFields,
+  get activeFeaturePanel(){return activeFeaturePanel;},get pollOptionCount(){return pollOptionCount;},
   get classFeatures(){return classFeatures;},get votingVotes(){return votingVotes;}};
 
 function renderAll(){

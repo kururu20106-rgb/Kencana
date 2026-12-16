@@ -1425,6 +1425,97 @@ html[data-theme="dark"] .notif-opening-grid button.on{color:#0c1420}
   .notif-card.show .notif-bell{animation:none}
 }
 
+
+/* ===== AI Struk Pengeluaran + Asisten KCA ===== */
+.receipt-card{position:relative;z-index:2;scroll-margin-bottom:calc(var(--nav-h) + 96px)}
+.receipt-head{display:flex;gap:14px;align-items:flex-start}
+.receipt-ico{flex:none;width:54px;height:54px;border-radius:19px;display:grid;place-items:center;font-size:27px;
+  background:linear-gradient(145deg,var(--sky),var(--blue));color:#fff;box-shadow:var(--shadow-sm)}
+.receipt-head h3{font-size:21px}
+.receipt-head p{color:var(--muted);font-weight:650;font-size:14px;margin-top:4px;line-height:1.45}
+.receipt-preview{display:none;width:100%;max-height:420px;object-fit:contain;border-radius:20px;
+  background:var(--surface);border:1px solid var(--line)}
+.receipt-preview.show{display:block}
+.receipt-actions{display:flex;flex-wrap:wrap;gap:10px}
+.receipt-actions .btn{flex:1 1 150px;min-height:56px}
+#receiptSaveBtn{position:relative;z-index:3;width:100%;min-height:64px;font-size:17px;
+  pointer-events:auto!important;touch-action:manipulation}
+.receipt-ocr-text{width:100%;min-height:92px;max-height:190px;overflow:auto;white-space:pre-wrap;
+  overflow-wrap:anywhere;padding:13px 15px;border-radius:16px;background:var(--surface);
+  border:1px solid var(--line);font-size:13px;line-height:1.5;color:var(--muted)}
+.expense-thumb{flex:none;width:54px;height:54px;border:none;border-radius:16px;overflow:hidden;padding:0;
+  background:var(--info-bg);box-shadow:var(--shadow-sm)}
+.expense-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.expense-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.receipt-lightbox{position:fixed;inset:0;z-index:170;display:grid;place-items:center;padding:18px;
+  background:rgba(8,22,42,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.receipt-lightbox[hidden]{display:none!important}
+.receipt-light-card{width:min(680px,100%);max-height:calc(100dvh - 36px);overflow:auto;border-radius:28px;
+  background:var(--surface2);border:1px solid var(--line);box-shadow:var(--shadow);padding:16px}
+.receipt-light-card img{display:block;width:100%;max-height:calc(100dvh - 190px);object-fit:contain;border-radius:20px;background:#fff}
+.receipt-light-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.receipt-light-close{flex:none;width:52px;height:52px;border:none;border-radius:50%;font-size:28px;
+  background:var(--surface);box-shadow:var(--shadow-sm)}
+.assistant-fab{position:fixed;right:14px;bottom:calc(var(--nav-h) + 14px);z-index:90;
+  min-width:62px;height:62px;padding:0 17px;border:none;border-radius:999px;color:#fff;
+  background:linear-gradient(145deg,var(--sky),var(--blue));box-shadow:0 12px 28px color-mix(in srgb,var(--blue) 42%,transparent),inset 0 1px 0 rgba(255,255,255,.55);
+  display:flex;align-items:center;justify-content:center;gap:7px;font-weight:950;font-size:15px}
+html[data-theme="dark"] .assistant-fab{color:#0c1420}
+.assistant-fab:active{transform:scale(.96)}
+html:not([data-auth="in"]) .assistant-fab,html:not([data-auth="in"]) .assistant-panel{display:none!important}
+.assistant-panel{position:fixed;right:12px;bottom:calc(var(--nav-h) + 86px);z-index:120;
+  width:min(430px,calc(100vw - 24px));height:min(650px,calc(100dvh - var(--nav-h) - 104px));
+  min-height:420px;display:flex;flex-direction:column;overflow:hidden;border-radius:30px;
+  background:linear-gradient(155deg,var(--surface2),var(--surface));border:1px solid var(--line);
+  box-shadow:0 24px 60px rgba(8,35,75,.28)}
+.assistant-panel[hidden]{display:none!important}
+.assistant-top{display:flex;align-items:center;gap:12px;padding:15px 16px;border-bottom:1px solid var(--line)}
+.assistant-avatar{flex:none;width:48px;height:48px;border-radius:17px;display:grid;place-items:center;font-size:25px;
+  color:#fff;background:linear-gradient(145deg,var(--sky),var(--blue))}
+.assistant-top h3{font-size:19px}
+.assistant-top p{color:var(--muted);font-size:12.5px;font-weight:700;margin-top:2px}
+.assistant-close{margin-left:auto;flex:none;width:48px;height:48px;border:none;border-radius:50%;
+  background:var(--surface);box-shadow:var(--shadow-sm);font-size:26px}
+.assistant-quick{display:flex;gap:8px;overflow-x:auto;padding:12px 14px 4px;scrollbar-width:none}
+.assistant-quick::-webkit-scrollbar{display:none}
+.assistant-quick button{flex:none;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;
+  background:var(--info-bg);color:var(--blue-deep);font-weight:900;font-size:13px}
+.assistant-messages{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;overscroll-behavior:contain}
+.assistant-msg{max-width:92%;padding:12px 14px;border-radius:20px;line-height:1.5;font-weight:650;
+  white-space:pre-wrap;overflow-wrap:anywhere}
+.assistant-msg.bot{align-self:flex-start;background:var(--surface2);border:1px solid var(--line);border-bottom-left-radius:7px}
+.assistant-msg.user{align-self:flex-end;color:#fff;background:linear-gradient(145deg,var(--sky),var(--blue));border-bottom-right-radius:7px}
+html[data-theme="dark"] .assistant-msg.user{color:#0c1420}
+.assistant-form{display:flex;gap:9px;padding:12px;border-top:1px solid var(--line);background:var(--surface)}
+.assistant-form textarea{flex:1;min-width:0;min-height:56px;max-height:110px;resize:none;padding:13px 14px;
+  border:1px solid var(--line);border-radius:18px;background:var(--surface2);box-shadow:var(--inset)}
+.assistant-send{flex:none;min-width:76px;min-height:56px;border-radius:18px}
+@media(max-width:520px){
+  .assistant-panel{right:8px;left:8px;width:auto;bottom:calc(var(--nav-h) + 82px);
+    height:min(650px,calc(100dvh - var(--nav-h) - 96px))}
+  .assistant-fab{right:10px}
+  .expense-actions{width:100%;justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){.assistant-fab:active{transform:none}}
+
+.assistant-voice-row{display:flex;align-items:center;gap:9px;padding:10px 14px 0}
+.assistant-voice-toggle{min-height:46px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;
+  background:var(--surface);box-shadow:var(--shadow-sm);font-weight:950}
+.assistant-voice-status{flex:1;min-width:0;color:var(--muted);font-size:12.5px;font-weight:800;line-height:1.35}
+.assistant-mic{flex:none;width:58px;min-height:58px;border:none;border-radius:19px;font-size:25px;color:#fff;
+  background:linear-gradient(145deg,var(--sky),var(--blue));box-shadow:var(--shadow-sm)}
+html[data-theme="dark"] .assistant-mic{color:#0c1420}
+.assistant-mic.listening{background:linear-gradient(145deg,#ff8a7a,#d64545);color:#fff;animation:assistantMicPulse 1.1s ease-in-out infinite}
+@keyframes assistantMicPulse{50%{transform:scale(1.07)}}
+.assistant-confirm{align-self:stretch;padding:15px;border-radius:22px;background:var(--info-bg);
+  border:1px solid var(--line);line-height:1.5}
+.assistant-confirm h4{margin:0 0 8px;font-size:17px}
+.assistant-confirm-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.assistant-confirm-actions .btn{flex:1 1 140px;min-height:56px}
+.assistant-candidates{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.assistant-candidates button{min-height:48px;padding:9px 14px;border:1px solid var(--line);border-radius:999px;
+  background:var(--surface2);font-weight:950}
+@media(prefers-reduced-motion:reduce){.assistant-mic.listening{animation:none}}
 </style>
 </head>
 <body>
@@ -1653,7 +1744,56 @@ html[data-theme="dark"] .notif-opening-grid button.on{color:#0c1420}
         <div class="progress"><i id="kasWeekProgress" style="width:0%"></i></div>
         <div class="list" id="kasWeekList" style="margin-top:14px"></div>
       </div>
+      <div class="section-head"><h2 class="split-title">Laporan Pengeluaran</h2><p>Pengeluaran kas terbaru. Ketuk foto struk untuk melihatnya lebih besar.</p></div>
+      <div class="list" id="expenseList"></div>
       <div id="kasAdminTools">
+        <div class="section-head"><h2 class="split-title">AI Struk Pengeluaran</h2><p>Khusus admin. Foto struk dibaca di HP admin, lalu hasilnya diperiksa sebelum disimpan.</p></div>
+        <form class="card grid receipt-card" id="receiptForm" novalidate>
+          <div class="receipt-head">
+            <span class="receipt-ico" aria-hidden="true">🧾</span>
+            <div><h3 id="receiptFormTitle">Baca struk pengeluaran</h3>
+            <p>AI membaca total, tanggal, dan nama toko dari foto. Nominal tetap wajib dicek admin karena hasil OCR bisa salah.</p></div>
+          </div>
+          <div class="field"><label for="receiptPhoto">Foto struk pengeluaran</label>
+            <input id="receiptPhoto" type="file" accept="image/*" capture="environment">
+            <small class="muted" style="font-weight:700">Foto diproses di perangkat ini dan disimpan terkompresi sebagai bukti pengeluaran.</small></div>
+          <img class="receipt-preview" id="receiptPreview" alt="Pratinjau foto struk pengeluaran">
+          <div class="progress hidden" id="receiptProgressWrap" role="progressbar" aria-label="Progres membaca struk"><i id="receiptProgressBar" style="width:0%"></i></div>
+          <p class="muted" id="receiptStatus" role="status" style="font-weight:800">Pilih atau potret struk untuk mulai membaca.</p>
+          <div class="receipt-actions">
+            <button type="button" class="btn" id="receiptReadBtn">🤖 Baca struk</button>
+            <button type="button" class="btn hidden" id="receiptCancelOcrBtn">Batalkan bacaan</button>
+            <button type="button" class="btn" id="receiptResetBtn">Upload ulang / kosongkan</button>
+          </div>
+          <div class="grid two">
+            <div class="field"><label for="receiptName">Nama pengeluaran / toko</label>
+              <input id="receiptName" type="text" maxlength="80" placeholder="Contoh: Toko Alat Tulis / beli spidol"></div>
+            <div class="field"><label for="receiptDate">Tanggal pengeluaran</label>
+              <input id="receiptDate" type="date"></div>
+          </div>
+          <div class="grid two">
+            <div class="field"><label for="receiptCategory">Kategori</label>
+              <select id="receiptCategory">
+                <option value="Alat tulis">Alat tulis</option>
+                <option value="Dekorasi">Dekorasi</option>
+                <option value="Konsumsi">Konsumsi</option>
+                <option value="Kebersihan">Kebersihan</option>
+                <option value="Acara">Acara</option>
+                <option value="Lainnya">Lainnya</option>
+              </select></div>
+            <div class="field"><label for="receiptAmount">Total pengeluaran (Rp)</label>
+              <input id="receiptAmount" type="text" inputmode="numeric" placeholder="Contoh: 25000"></div>
+          </div>
+          <div class="field"><label for="receiptNote">Catatan / ringkasan item</label>
+            <textarea id="receiptNote" maxlength="500" placeholder="Contoh: 2 spidol, 1 penghapus"></textarea></div>
+          <details>
+            <summary style="font-weight:950;cursor:pointer">Lihat teks hasil bacaan AI</summary>
+            <div class="receipt-ocr-text" id="receiptOcrText" style="margin-top:10px">Belum ada hasil bacaan.</div>
+          </details>
+          <div class="feedback" id="receiptFeedback" role="alert"></div>
+          <button type="button" class="btn primary" id="receiptSaveBtn">Simpan Pengeluaran</button>
+          <button type="button" class="btn hidden" id="receiptCancelEditBtn">Batal ubah pengeluaran</button>
+        </form>
         <div class="section-head"><h2 class="split-title">Pengingat Kas WhatsApp</h2><p>Yang belum atau kurang bayar minggu ini. Nomor WA diisi di menu Anggota.</p></div>
         <div class="card grid">
           <div class="list" id="kasReminderList"></div>
@@ -1694,6 +1834,8 @@ html[data-theme="dark"] .notif-opening-grid button.on{color:#0c1420}
         <div class="progress"><i id="recapTargetProgress" style="width:0%"></i></div>
         <div class="list" id="recapKasList" style="margin-top:14px"></div>
       </div>
+      <div class="section-head"><h2 class="split-title">Pengeluaran Bulan Ini</h2><p>Struk dan kas keluar pada bulan yang dipilih.</p></div>
+      <div class="list" id="recapExpenseList"></div>
       <div class="section-head"><h2 class="split-title">Rekap Absensi</h2><p id="recapAttLabel">—</p></div>
       <div class="grid stats" id="recapAttStats"></div>
       <div class="list" id="recapAttList" style="margin-top:16px"></div>
@@ -2005,6 +2147,49 @@ html[data-theme="dark"] .notif-opening-grid button.on{color:#0c1420}
       <button type="button" class="btn primary" id="memCommentSend">Kirim</button>
     </div>
   </div>
+</div>
+
+
+<button type="button" class="assistant-fab" id="assistantFab" aria-haspopup="dialog" aria-expanded="false" aria-controls="assistantPanel">
+  <span aria-hidden="true">🤖</span><span>Asisten</span>
+</button>
+<section class="assistant-panel" id="assistantPanel" role="dialog" aria-modal="false" aria-labelledby="assistantTitle" hidden>
+  <div class="assistant-top">
+    <span class="assistant-avatar" aria-hidden="true">🤖</span>
+    <div><h3 id="assistantTitle">Asisten KCA</h3><p>Menjawab dari data kelas di website ini</p></div>
+    <button type="button" class="assistant-close" id="assistantClose" aria-label="Tutup Asisten KCA">×</button>
+  </div>
+  <div class="assistant-quick" aria-label="Pertanyaan cepat">
+    <button type="button" data-assistant-q="Siapa belum bayar kas minggu ini?">Siapa belum bayar kas?</button>
+    <button type="button" data-assistant-q="Saldo kas berapa?">Saldo kas berapa?</button>
+    <button type="button" data-assistant-q="Jadwal besok apa?">Jadwal besok apa?</button>
+    <button type="button" data-assistant-q="Absensiku berapa persen?">Absensiku berapa persen?</button>
+    <button type="button" data-assistant-q="Pengeluaran kas terbaru apa?">Pengeluaran terbaru</button>
+    <button type="button" data-assistant-q="Pemberitahuan terbaru apa?">Info terbaru</button>
+    <button type="button" class="hidden" data-admin-q="Beli apa yang murah?">Beli apa yang murah?</button>
+    <button type="button" class="hidden" data-admin-q="Buat daftar belanja 50 ribu">Daftar belanja 50 ribu</button>
+    <button type="button" class="hidden" data-admin-q="Prioritas admin minggu ini apa?">Prioritas admin</button>
+  </div>
+  <div class="assistant-voice-row">
+    <button type="button" class="assistant-voice-toggle" id="assistantVoiceToggle" aria-pressed="true">🔊 Suara balasan</button>
+    <div class="assistant-voice-status" id="assistantVoiceStatus">Ketuk mikrofon untuk bicara. Pengenalan suara mengikuti browser/HP; rekaman tidak disimpan.</div>
+  </div>
+  <div class="assistant-messages" id="assistantMessages" aria-live="polite"></div>
+  <form class="assistant-form" id="assistantForm">
+    <button type="button" class="assistant-mic" id="assistantMic" aria-label="Bicara ke Asisten KCA" aria-pressed="false">🎙️</button>
+    <textarea id="assistantInput" rows="2" maxlength="300" placeholder="Tanya atau perintah: Andi bayar kas 3000" aria-label="Tulis pertanyaan untuk Asisten KCA"></textarea>
+    <button type="submit" class="btn primary assistant-send" id="assistantSend">Kirim</button>
+  </form>
+</section>
+<div class="receipt-lightbox" id="receiptLightbox" role="dialog" aria-modal="true" aria-labelledby="receiptLightTitle" hidden>
+  <figure class="receipt-light-card" style="margin:0">
+    <div class="receipt-light-top">
+      <div><div class="stat-label">Bukti pengeluaran</div><h3 id="receiptLightTitle">Struk pengeluaran</h3>
+      <p class="muted" id="receiptLightMeta" style="font-weight:700;font-size:13px"></p></div>
+      <button type="button" class="receipt-light-close" id="receiptLightClose" aria-label="Tutup foto struk">×</button>
+    </div>
+    <img id="receiptLightImg" alt="Foto struk pengeluaran">
+  </figure>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -3420,6 +3605,7 @@ function renderKas(){
     +statCard("Total masuk",rupiah(masuk),"semua waktu")
     +statCard("Total keluar",rupiah(keluar),"semua waktu")
     +statCard("Minggu ini",rupiah(week.total),week.sudah+" sudah · "+week.cicil+" cicil · "+week.belum+" belum");
+  if(typeof renderExpenses==="function")renderExpenses();
   const list=$("#txList");
   if(!transactions.length){list.innerHTML='<div class="empty">Belum ada transaksi kas.</div>';return;}
   list.innerHTML=[...transactions]
@@ -3427,12 +3613,18 @@ function renderKas(){
     .map(t=>{
       const m=t.memberId?memberById(t.memberId):null;
       const title=t.type==="masuk"?(m?m.name:(t.label||"Kas masuk")):(t.label||"Kas keluar");
-      return '<div class="list-item"><span class="rank-num" aria-hidden="true">'+(t.type==="masuk"?"↓":"↑")+"</span>"
+      const detail=[fmtShort(t.date),t.category||"",t.note||""].filter(Boolean).join(" · ");
+      return '<div class="list-item">'
+        +(t.receiptPhoto?'<button type="button" class="expense-thumb" data-view-receipt="'+esc(t.id)+'" aria-label="Lihat foto struk '+esc(title)+'"><img alt="" src="'+t.receiptPhoto+'"></button>'
+          :'<span class="rank-num" aria-hidden="true">'+(t.type==="masuk"?"↓":"↑")+"</span>")
         +'<div class="grow"><div class="name">'+esc(title)+'</div>'
-        +'<div class="sub">'+fmtShort(t.date)+(t.note?" · "+esc(t.note):"")+"</div></div>"
+        +'<div class="sub">'+esc(detail)+"</div></div>"
         +'<span class="chip '+(t.type==="masuk"?"good":"bad")+'">'+(t.type==="masuk"?"+":"−")+rupiah(t.amount)+"</span>"
+        +'<span class="expense-actions">'
+        +(t.receiptPhoto?'<button type="button" class="btn small" data-view-receipt="'+esc(t.id)+'">Lihat struk</button>':"")
+        +(isAdmin()&&t.source==="ai-struk"?'<button type="button" class="btn small" data-edit-receipt="'+esc(t.id)+'">Ubah</button>':"")
         +(isAdmin()?'<button type="button" class="btn small danger" data-delete-tx="'+t.id+'">Hapus</button>':"")
-        +"</div>";
+        +"</span></div>";
     }).join("");
 }
 $("#txType").addEventListener("change",()=>{
@@ -3470,6 +3662,1118 @@ $("#txList").addEventListener("click",e=>{
   saveTransactions();renderAll();toast("Transaksi dihapus.");
 });
 
+
+/* ---------- AI struk pengeluaran (khusus admin) ---------- */
+const RECEIPT_CATEGORIES=["Alat tulis","Dekorasi","Konsumsi","Kebersihan","Acara","Lainnya"];
+let receiptPhotoData="",receiptPhotoHash="",receiptOcrRaw="",editingReceiptId=null;
+let receiptWorker=null,receiptOcrBusy=false,receiptSaveBusy=false,receiptOcrRun=0;
+function receiptCleanLine(s){return String(s||"").replace(/\s+/g," ").trim();}
+function receiptAmountFromToken(token){
+  let s=String(token||"").replace(/rp\.?/gi,"").replace(/\s/g,"");
+  if(!s)return 0;
+  if(/^\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?$/.test(s))s=s.replace(/[.,]\d{2}$/,"").replace(/[.,]/g,"");
+  else if(/^\d+[.,]\d{2}$/.test(s))s=s.split(/[.,]/)[0];
+  else s=s.replace(/[^\d]/g,"");
+  const n=parseInt(s,10);
+  return Number.isFinite(n)?n:0;
+}
+function receiptAmountsInLine(line){
+  const out=[];
+  const re=/(?:rp\.?\s*)?\d{1,3}(?:[.,]\d{3})+(?:[.,]\d{2})?|(?:rp\.?\s*)?\d{4,}(?:[.,]\d{2})?|rp\.?\s*\d+/gi;
+  let m;
+  while((m=re.exec(line))!==null){
+    const n=receiptAmountFromToken(m[0]);
+    if(n>=100&&n<=100000000)out.push(n);
+  }
+  return out;
+}
+function parseReceiptText(raw){
+  const text=String(raw||"").replace(/\r/g,"\n");
+  const lines=text.split("\n").map(receiptCleanLine).filter(Boolean);
+  let best=null;
+  lines.forEach((line,i)=>{
+    const low=line.toLocaleLowerCase("id-ID");
+    let score=0;
+    if(/grand\s*total|total\s*(belanja|bayar|pembayaran|tagihan)|jumlah\s*(bayar|pembayaran|tagihan)/.test(low))score=120;
+    else if(/\btotal\b/.test(low))score=105;
+    else if(/\bjumlah\b/.test(low))score=88;
+    else if(/\b(bayar|tunai|cash|debit|qris|transfer)\b/.test(low))score=68;
+    else if(/sub\s*total|subtotal/.test(low))score=28;
+    if(/kembali|kembalian|change|diskon|discount|hemat|ppn|pajak|tax|poin|point/.test(low))score=-100;
+    let amounts=receiptAmountsInLine(line);
+    let sourceLine=i;
+    if(score>0&&!amounts.length&&lines[i+1]){
+      amounts=receiptAmountsInLine(lines[i+1]);sourceLine=i+1;
+    }
+    amounts.forEach(amount=>{
+      const cand={amount,score:score+(sourceLine===i?0:-4),line:sourceLine};
+      if(!best||cand.score>best.score||(cand.score===best.score&&cand.line>=best.line))best=cand;
+    });
+  });
+  if(!best||best.score<=0){
+    let fallback=null;
+    lines.forEach((line,i)=>{
+      const low=line.toLocaleLowerCase("id-ID");
+      if(/kembali|kembalian|change|diskon|discount|hemat|ppn|pajak|tax|tunai|cash/.test(low))return;
+      receiptAmountsInLine(line).forEach(amount=>{
+        if(!fallback||amount>fallback.amount)fallback={amount,score:1,line:i};
+      });
+    });
+    best=fallback;
+  }
+  const months={januari:1,jan:1,februari:2,feb:2,maret:3,mar:3,april:4,apr:4,mei:5,juni:6,jun:6,
+    juli:7,jul:7,agustus:8,agu:8,ags:8,september:9,sep:9,sept:9,oktober:10,okt:10,
+    november:11,nov:11,desember:12,des:12};
+  let date="";
+  const validDate=(y,m,d)=>{
+    y=Number(y);m=Number(m);d=Number(d);if(y<100)y+=2000;
+    const dt=new Date(y,m-1,d);
+    return dt.getFullYear()===y&&dt.getMonth()===m-1&&dt.getDate()===d
+      ?y+"-"+pad2(m)+"-"+pad2(d):"";
+  };
+  for(const line of lines){
+    let m=line.match(/\b(20\d{2})[-/](\d{1,2})[-/](\d{1,2})\b/);
+    if(m){date=validDate(m[1],m[2],m[3]);if(date)break;}
+    m=line.match(/\b(\d{1,2})[-/](\d{1,2})[-/](\d{2,4})\b/);
+    if(m){date=validDate(m[3],m[2],m[1]);if(date)break;}
+    m=line.toLocaleLowerCase("id-ID").match(/\b(\d{1,2})\s+(januari|jan|februari|feb|maret|mar|april|apr|mei|juni|jun|juli|jul|agustus|agu|ags|september|sep|sept|oktober|okt|november|nov|desember|des)\s+(20\d{2})\b/);
+    if(m){date=validDate(m[3],months[m[2]],m[1]);if(date)break;}
+  }
+  let store="";
+  for(const line of lines.slice(0,8)){
+    const low=line.toLocaleLowerCase("id-ID");
+    if(line.length<3||line.length>70)continue;
+    if(/struk|receipt|nota|invoice|kasir|tanggal|tgl|telp|telepon|hp\.?|jalan|jl\.|npwp|terima kasih/.test(low))continue;
+    if(!/[a-z]/i.test(line))continue;
+    if(receiptAmountsInLine(line).length&&line.replace(/[^\d]/g,"").length>5)continue;
+    store=line.replace(/^[#*\-=\s]+|[#*\-=\s]+$/g,"");break;
+  }
+  const itemLines=lines.filter(line=>{
+    const low=line.toLocaleLowerCase("id-ID");
+    return /[a-z]/i.test(line)&&receiptAmountsInLine(line).length
+      &&!/total|jumlah|bayar|tunai|cash|kembali|diskon|ppn|pajak|subtotal|qris|debit|transfer/.test(low);
+  }).slice(0,8);
+  const allLow=text.toLocaleLowerCase("id-ID");
+  let category="Lainnya";
+  if(/spidol|pulpen|pensil|penghapus|kertas|buku|penggaris|lem|gunting|alat tulis|stationery/.test(allLow))category="Alat tulis";
+  else if(/balon|pita|hias|dekorasi|banner|spanduk|karton|origami/.test(allLow))category="Dekorasi";
+  else if(/makanan|minuman|snack|roti|nasi|air mineral|konsumsi|kue|permen/.test(allLow))category="Konsumsi";
+  else if(/sabun|tisu|tissue|sapu|pel|pewangi|kebersihan|sampah|deterjen/.test(allLow))category="Kebersihan";
+  else if(/lomba|acara|hadiah|piala|sertifikat|panggung/.test(allLow))category="Acara";
+  return{amount:best?best.amount:0,date,store,category,
+    summary:itemLines.join("\n").slice(0,500),text:text.trim().slice(0,4000)};
+}
+function receiptHashString(s){
+  let h1=0x811c9dc5,h2=0x01000193;
+  for(let i=0;i<s.length;i++){
+    const c=s.charCodeAt(i);
+    h1=Math.imul(h1^c,16777619);h2=Math.imul(h2+c+i,2246822519);
+  }
+  return "fnv-"+(h1>>>0).toString(16).padStart(8,"0")+(h2>>>0).toString(16).padStart(8,"0")+"-"+s.length;
+}
+async function receiptHashData(data){
+  if(window.crypto&&crypto.subtle&&window.TextEncoder){
+    try{
+      const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(data));
+      return "sha256-"+bytesToHex(digest);
+    }catch(e){}
+  }
+  return receiptHashString(data);
+}
+function loadReceiptImage(file){
+  return new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(file),img=new Image();
+    img.onload=()=>{URL.revokeObjectURL(url);resolve(img);};
+    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error("Foto tidak bisa dibaca."));};
+    img.src=url;
+  });
+}
+function receiptCanvas(img,maxSide,enhance){
+  const scale=Math.min(1,maxSide/Math.max(img.naturalWidth||img.width,img.naturalHeight||img.height));
+  const canvas=document.createElement("canvas");
+  canvas.width=Math.max(1,Math.round((img.naturalWidth||img.width)*scale));
+  canvas.height=Math.max(1,Math.round((img.naturalHeight||img.height)*scale));
+  const ctx=canvas.getContext("2d",{willReadFrequently:enhance});
+  ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.drawImage(img,0,0,canvas.width,canvas.height);
+  if(enhance){
+    const data=ctx.getImageData(0,0,canvas.width,canvas.height),px=data.data;
+    for(let i=0;i<px.length;i+=4){
+      let g=0.299*px[i]+0.587*px[i+1]+0.114*px[i+2];
+      g=Math.max(0,Math.min(255,(g-128)*1.28+128));
+      px[i]=px[i+1]=px[i+2]=g;
+    }
+    ctx.putImageData(data,0,0);
+  }
+  return canvas;
+}
+function compressReceiptPhoto(img){
+  let side=1100,quality=0.82,data="";
+  for(let attempt=0;attempt<10;attempt++){
+    data=receiptCanvas(img,side,false).toDataURL("image/jpeg",quality);
+    if(data.length<=190000)break;
+    if(quality>0.48)quality-=0.09;
+    else side=Math.round(side*0.82);
+  }
+  if(data.length>260000)throw new Error("Foto struk masih terlalu besar setelah dikompresi. Potret lebih dekat atau pakai foto yang lebih kecil.");
+  return data;
+}
+function setReceiptProgress(pct,status){
+  const wrap=$("#receiptProgressWrap"),bar=$("#receiptProgressBar");
+  if(!wrap||!bar)return;
+  wrap.classList.toggle("hidden",pct===null);
+  if(pct!==null)bar.style.width=Math.max(0,Math.min(100,pct))+"%";
+  if(status)$("#receiptStatus").textContent=status;
+}
+function loadTesseract(){
+  if(window.Tesseract)return Promise.resolve(window.Tesseract);
+  return new Promise((resolve,reject)=>{
+    const script=document.createElement("script");
+    script.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+    script.async=true;
+    script.onload=()=>window.Tesseract?resolve(window.Tesseract):reject(new Error("Mesin OCR belum termuat."));
+    script.onerror=()=>reject(new Error("Mesin OCR belum bisa diunduh. Cek internet lalu coba lagi, atau isi form manual."));
+    document.head.appendChild(script);
+  });
+}
+async function runReceiptOcr(file,img){
+  if(!isAdmin())return;
+  const run=++receiptOcrRun;
+  receiptOcrBusy=true;
+  $("#receiptReadBtn").disabled=true;
+  $("#receiptCancelOcrBtn").classList.remove("hidden");
+  feedback($("#receiptFeedback"),"");
+  setReceiptProgress(3,"Menyiapkan AI pembaca struk di HP ini…");
+  let worker=null;
+  try{
+    const Tesseract=await loadTesseract();
+    if(run!==receiptOcrRun)return;
+    const logger=m=>{
+      if(run!==receiptOcrRun)return;
+      const p=Math.round((Number(m.progress)||0)*100);
+      const labels={"loading tesseract core":"Memuat mesin OCR…","initializing tesseract":"Menyiapkan OCR…",
+        "loading language traineddata":"Mengunduh bahasa Indonesia…","initializing api":"Menyiapkan pembacaan…",
+        "recognizing text":"Membaca tulisan struk…"};
+      setReceiptProgress(Math.max(5,p),labels[m.status]||"Membaca struk… "+p+"%");
+    };
+    try{worker=await Tesseract.createWorker("ind+eng",1,{logger});}
+    catch(e){worker=await Tesseract.createWorker("eng",1,{logger});}
+    receiptWorker=worker;
+    if(run!==receiptOcrRun){await worker.terminate();return;}
+    const canvas=receiptCanvas(img,1800,true);
+    const result=await worker.recognize(canvas);
+    if(run!==receiptOcrRun)return;
+    const parsed=parseReceiptText(result&&result.data?result.data.text:"");
+    receiptOcrRaw=parsed.text;
+    $("#receiptOcrText").textContent=parsed.text||"Tidak ada tulisan yang terbaca.";
+    if(parsed.store)$("#receiptName").value=parsed.store;
+    if(parsed.date)$("#receiptDate").value=parsed.date;
+    if(parsed.amount)$("#receiptAmount").value=String(parsed.amount);
+    $("#receiptCategory").value=parsed.category;
+    if(parsed.summary&&!$("#receiptNote").value.trim())$("#receiptNote").value=parsed.summary;
+    setReceiptProgress(100,parsed.amount
+      ?"Struk terbaca. Cek nama, tanggal, kategori, dan nominalnya sebelum simpan."
+      :"Struk selesai dibaca, tetapi totalnya belum ketemu. Isi nominal manual dari foto.");
+    feedback($("#receiptFeedback"),parsed.amount
+      ?"Hasil AI: total "+rupiah(parsed.amount)+". Periksa lagi, OCR bisa salah baca."
+      :"Total belum terbaca. Kamu tetap bisa isi form manual lalu simpan.","ok");
+  }catch(e){
+    if(run===receiptOcrRun){
+      setReceiptProgress(null,"AI belum bisa membaca struk ini. Isi form manual dari foto, lalu simpan.");
+      feedback($("#receiptFeedback"),(e&&e.message)||"OCR gagal. Isi manual saja, foto tetap bisa disimpan.","error");
+    }
+  }finally{
+    if(worker){try{await worker.terminate();}catch(e){}}
+    if(receiptWorker===worker)receiptWorker=null;
+    if(run===receiptOcrRun){
+      receiptOcrBusy=false;
+      $("#receiptReadBtn").disabled=false;
+      $("#receiptCancelOcrBtn").classList.add("hidden");
+      setTimeout(()=>{if(!receiptOcrBusy)setReceiptProgress(null);},900);
+    }
+  }
+}
+
+let receiptCurrentFile=null,receiptCurrentImg=null;
+function resetReceiptForm(keepFeedback){
+  receiptOcrRun++;receiptCurrentFile=null;receiptCurrentImg=null;
+  receiptPhotoData="";receiptPhotoHash="";receiptOcrRaw="";editingReceiptId=null;
+  const form=$("#receiptForm");if(form)form.reset();
+  $("#receiptDate").value=todayISO();
+  $("#receiptCategory").value="Lainnya";
+  $("#receiptPreview").classList.remove("show");
+  $("#receiptPreview").removeAttribute("src");
+  $("#receiptOcrText").textContent="Belum ada hasil bacaan.";
+  $("#receiptFormTitle").textContent="Baca struk pengeluaran";
+  $("#receiptSaveBtn").textContent="Simpan Pengeluaran";
+  $("#receiptCancelEditBtn").classList.add("hidden");
+  setReceiptProgress(null,"Pilih atau potret struk untuk mulai membaca.");
+  if(!keepFeedback)feedback($("#receiptFeedback"),"");
+}
+async function handleReceiptFile(file){
+  if(!isAdmin())return;
+  if(!file)return;
+  if(!/^image\//.test(file.type||"")){
+    feedback($("#receiptFeedback"),"File itu bukan foto. Pilih foto struk ya.","error");return;
+  }
+  if(file.size>15*1024*1024){
+    feedback($("#receiptFeedback"),"Foto terlalu besar. Pakai foto di bawah 15 MB.","error");return;
+  }
+  try{
+    const img=await loadReceiptImage(file);
+    receiptCurrentFile=file;receiptCurrentImg=img;
+    receiptPhotoData=compressReceiptPhoto(img);
+    receiptPhotoHash=await receiptHashData(receiptPhotoData);
+    const preview=$("#receiptPreview");
+    preview.src=receiptPhotoData;preview.classList.add("show");
+    setReceiptProgress(2,"Foto siap. AI mulai membaca struk…");
+    await runReceiptOcr(file,img);
+  }catch(e){
+    feedback($("#receiptFeedback"),(e&&e.message)||"Foto struk tidak bisa diproses.","error");
+    setReceiptProgress(null,"Foto belum bisa diproses. Coba foto lain.");
+  }
+}
+$("#receiptPhoto").addEventListener("change",e=>{
+  const file=e.target.files&&e.target.files[0];
+  handleReceiptFile(file);
+});
+$("#receiptReadBtn").addEventListener("click",()=>{
+  if(!isAdmin())return;
+  if(receiptCurrentFile&&receiptCurrentImg)runReceiptOcr(receiptCurrentFile,receiptCurrentImg);
+  else{$("#receiptPhoto").click();}
+});
+$("#receiptCancelOcrBtn").addEventListener("click",async()=>{
+  receiptOcrRun++;receiptOcrBusy=false;
+  if(receiptWorker){try{await receiptWorker.terminate();}catch(e){}receiptWorker=null;}
+  $("#receiptReadBtn").disabled=false;
+  $("#receiptCancelOcrBtn").classList.add("hidden");
+  setReceiptProgress(null,"Bacaan dibatalkan. Isi form manual atau baca ulang.");
+});
+$("#receiptResetBtn").addEventListener("click",()=>{
+  if(!isAdmin())return;
+  resetReceiptForm();
+  $("#receiptPhoto").click();
+});
+$("#receiptCancelEditBtn").addEventListener("click",()=>resetReceiptForm());
+function receiptDuplicate(name,date,amount,hash,excludeId){
+  return transactions.find(t=>t.type==="keluar"&&t.id!==excludeId&&(
+    (hash&&t.receiptHash&&t.receiptHash===hash)||
+    (t.date===date&&Number(t.amount)===amount&&
+      normalizeName(t.label||"")===normalizeName(name))
+  ))||null;
+}
+function saveReceiptExpense(){
+  if(receiptSaveBusy)return;
+  const fb=$("#receiptFeedback");
+  if(!isAdmin()){
+    feedback(fb,"Hanya admin yang bisa menyimpan pengeluaran.","error");return;
+  }
+  const name=$("#receiptName").value.trim().replace(/\s+/g," ");
+  const date=$("#receiptDate").value;
+  const category=$("#receiptCategory").value;
+  const amount=parseInt(String($("#receiptAmount").value).replace(/[^\d]/g,""),10);
+  const note=$("#receiptNote").value.trim();
+  if(name.length<2){feedback(fb,"Isi nama pengeluaran atau nama tokonya dulu.","error");$("#receiptName").focus();return;}
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||Number.isNaN(new Date(date+"T00:00:00").getTime())){
+    feedback(fb,"Tanggal pengeluarannya belum benar.","error");$("#receiptDate").focus();return;
+  }
+  if(!RECEIPT_CATEGORIES.includes(category)){
+    feedback(fb,"Pilih kategori pengeluaran dulu.","error");$("#receiptCategory").focus();return;
+  }
+  if(!amount||amount<=0){
+    feedback(fb,"Isi total pengeluaran yang benar, contoh 25000.","error");$("#receiptAmount").focus();return;
+  }
+  if(!receiptPhotoData){
+    feedback(fb,"Pilih foto struknya dulu supaya ada bukti pengeluaran.","error");$("#receiptPhoto").focus();return;
+  }
+  const dupe=receiptDuplicate(name,date,amount,receiptPhotoHash,editingReceiptId);
+  if(dupe&&!confirm("Pengeluaran ini terlihat sama dengan yang sudah tersimpan: "+dupe.label+" · "+rupiah(dupe.amount)+" · "+fmtShort(dupe.date)+". Tetap simpan lagi?")){
+    feedback(fb,"Penyimpanan dibatalkan supaya tidak dobel.","error");return;
+  }
+  receiptSaveBusy=true;
+  const btn=$("#receiptSaveBtn");btn.disabled=true;btn.textContent="Menyimpan…";
+  const before=transactions.slice();
+  const data={type:"keluar",memberId:null,label:name,amount,date,
+    note:note,category,receiptPhoto:receiptPhotoData,receiptHash:receiptPhotoHash,
+    receiptOcrText:receiptOcrRaw.slice(0,4000),source:"ai-struk"};
+  let savedTx=null;
+  if(editingReceiptId){
+    const old=transactions.find(t=>t.id===editingReceiptId);
+    if(!old){
+      receiptSaveBusy=false;btn.disabled=false;btn.textContent="Simpan Pengeluaran";
+      feedback(fb,"Pengeluaran yang diubah sudah tidak ditemukan.","error");return;
+    }
+    Object.assign(old,data);savedTx=old;
+  }else{
+    savedTx=Object.assign({id:uid()},data);
+    transactions.push(savedTx);
+  }
+  if(!saveTransactions()){
+    transactions=before;
+    receiptSaveBusy=false;btn.disabled=false;btn.textContent=editingReceiptId?"Simpan Perubahan":"Simpan Pengeluaran";
+    feedback(fb,"Penyimpanan penuh, pengeluaran belum tersimpan. Hapus data lama atau pakai foto lebih kecil.","error");
+    return;
+  }
+  const wasEdit=Boolean(editingReceiptId);
+  resetReceiptForm(true);
+  feedback(fb,(wasEdit?"Perubahan pengeluaran tersimpan: ":"Pengeluaran tersimpan: ")+name+" −"+rupiah(amount)+". Saldo sekarang "+rupiah(totalBalance())+".","ok");
+  toast("Pengeluaran "+rupiah(amount)+" tersimpan.");
+  renderAll();
+  receiptSaveBusy=false;
+  btn.disabled=false;btn.textContent="Simpan Pengeluaran";
+}
+$("#receiptSaveBtn").addEventListener("click",saveReceiptExpense);
+$("#receiptForm").addEventListener("submit",e=>{e.preventDefault();saveReceiptExpense();});
+function expenseItemHTML(t){
+  const photo=t.receiptPhoto
+    ?'<button type="button" class="expense-thumb" data-view-receipt="'+esc(t.id)+'" aria-label="Lihat foto struk '+esc(t.label||"pengeluaran")+'"><img alt="" src="'+t.receiptPhoto+'"></button>'
+    :'<span class="rank-num" aria-hidden="true">↑</span>';
+  const detail=[fmtShort(t.date),t.category||"",t.note||""].filter(Boolean).join(" · ");
+  return '<div class="list-item">'+photo
+    +'<div class="grow"><div class="name">'+esc(t.label||"Kas keluar")+'</div>'
+    +'<div class="sub">'+esc(detail)+'</div></div>'
+    +'<span class="chip bad">−'+rupiah(t.amount)+'</span>'
+    +'<span class="expense-actions">'
+    +(t.receiptPhoto?'<button type="button" class="btn small" data-view-receipt="'+esc(t.id)+'">Lihat struk</button>':"")
+    +(isAdmin()&&t.source==="ai-struk"?'<button type="button" class="btn small" data-edit-receipt="'+esc(t.id)+'">Ubah</button>':"")
+    +'</span></div>';
+}
+function renderExpenses(){
+  const box=$("#expenseList");if(!box)return;
+  const rows=transactions.filter(t=>t.type==="keluar")
+    .sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.id).localeCompare(String(a.id)));
+  box.innerHTML=rows.length?rows.slice(0,30).map(expenseItemHTML).join("")
+    :'<div class="empty">Belum ada pengeluaran kas.</div>';
+}
+function openReceiptPhoto(id){
+  const t=transactions.find(x=>x.id===id&&x.receiptPhoto);
+  if(!t)return;
+  $("#receiptLightImg").src=t.receiptPhoto;
+  $("#receiptLightTitle").textContent=t.label||"Struk pengeluaran";
+  $("#receiptLightMeta").textContent=[fmtShort(t.date),t.category||"",rupiah(t.amount)].filter(Boolean).join(" · ");
+  $("#receiptLightbox").hidden=false;
+  $("#receiptLightClose").focus({preventScroll:true});
+}
+function closeReceiptPhoto(){
+  $("#receiptLightbox").hidden=true;
+  $("#receiptLightImg").removeAttribute("src");
+}
+document.addEventListener("click",e=>{
+  const view=e.target.closest("[data-view-receipt]");
+  if(view){openReceiptPhoto(view.dataset.viewReceipt);return;}
+  const edit=e.target.closest("[data-edit-receipt]");
+  if(edit&&isAdmin()){
+    const t=transactions.find(x=>x.id===edit.dataset.editReceipt);
+    if(!t)return;
+    editingReceiptId=t.id;
+    receiptPhotoData=t.receiptPhoto||"";receiptPhotoHash=t.receiptHash||"";
+    receiptOcrRaw=t.receiptOcrText||"";receiptCurrentFile=null;receiptCurrentImg=null;
+    $("#receiptName").value=t.label||"";
+    $("#receiptDate").value=t.date||todayISO();
+    $("#receiptCategory").value=RECEIPT_CATEGORIES.includes(t.category)?t.category:"Lainnya";
+    $("#receiptAmount").value=String(t.amount||"");
+    $("#receiptNote").value=t.note||"";
+    $("#receiptOcrText").textContent=receiptOcrRaw||"Tidak ada teks OCR tersimpan.";
+    const preview=$("#receiptPreview");
+    if(receiptPhotoData){preview.src=receiptPhotoData;preview.classList.add("show");}
+    $("#receiptFormTitle").textContent="Ubah pengeluaran struk";
+    $("#receiptSaveBtn").textContent="Simpan Perubahan";
+    $("#receiptCancelEditBtn").classList.remove("hidden");
+    setReceiptProgress(null,"Mengubah pengeluaran. Foto lama tetap dipakai kecuali kamu upload foto baru.");
+    feedback($("#receiptFeedback"),"");
+    showPage("kas");
+    setTimeout(()=>$("#receiptForm").scrollIntoView({behavior:reducedMotion.matches?"auto":"smooth",block:"start"}),80);
+  }
+});
+$("#receiptLightClose").addEventListener("click",closeReceiptPhoto);
+$("#receiptLightbox").addEventListener("click",e=>{if(e.target===e.currentTarget)closeReceiptPhoto();});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&!$("#receiptLightbox").hidden)closeReceiptPhoto();
+});
+$("#receiptDate").value=todayISO();
+
+/* ---------- Asisten KCA: jawaban dari data kelas, tanpa API luar ---------- */
+function assistantContext(){
+  const me=ownMember();
+  return{isAdmin:isAdmin(),account:currentAccount,members,transactions,attendance,
+    schedule,announcements,events,ownMemberId:me?me.id:null,today:todayISO(),
+    approved:Boolean(currentAccount&&document.documentElement.dataset.auth==="in")};
+}
+function assistantPaidMap(ctx,from,to){
+  const map={};
+  (ctx.transactions||[]).forEach(t=>{
+    if(t.type!=="masuk"||!t.memberId)return;
+    if(from&&t.date<from)return;
+    if(to&&t.date>to)return;
+    map[t.memberId]=(map[t.memberId]||0)+(Number(t.amount)||0);
+  });
+  return map;
+}
+function assistantWeek(ctx){
+  const start=mondayOf(ctx.today),end=addDays(start,6);
+  const paid=assistantPaidMap(ctx,start,end);
+  const rows=(ctx.members||[]).map(m=>({member:m,paid:paid[m.id]||0}));
+  return{start,end,rows,total:rows.reduce((s,r)=>s+r.paid,0),
+    sudah:rows.filter(r=>r.paid>=DUES),cicil:rows.filter(r=>r.paid>0&&r.paid<DUES),
+    belum:rows.filter(r=>r.paid<=0)};
+}
+function assistantAttendance(ctx,memberId,month){
+  const counts={H:0,I:0,S:0,A:0};let days=0;
+  Object.keys(ctx.attendance||{}).forEach(date=>{
+    if(month&&!date.startsWith(month))return;
+    const wd=new Date(date+"T00:00:00").getDay();
+    if(wd<1||wd>5)return;
+    const rec=ctx.attendance[date]||{};
+    if(!Object.keys(rec).some(k=>counts[rec[k]]!==undefined))return;
+    days++;
+    if(counts[rec[memberId]]!==undefined)counts[rec[memberId]]++;
+  });
+  return{counts,days,percent:days?counts.H/days*100:0};
+}
+function assistantSchedule(ctx,offset,wantClothing){
+  const dateISO=addDays(ctx.today,offset);
+  const d=new Date(dateISO+"T00:00:00");
+  const day=WEEKDAYS.find(x=>x.jsDay===d.getDay())||WEEKEND.find(x=>x.jsDay===d.getDay());
+  const when=offset===0?"Hari ini":offset===1?"Besok":fmtDate(dateISO);
+  if(!day||WEEKEND.includes(day))return when+" ("+fmtDate(dateISO)+") libur, jadi tidak ada jadwal pakaian dan pelajaran.";
+  const data=(ctx.schedule||{})[day.key]||{clothing:"",count:3,lessons:[]};
+  if(wantClothing)return when+" "+day.label+", pakaian: "+(String(data.clothing||"").trim()||"belum diisi admin")+".";
+  const lessons=(data.lessons||[]).slice(0,data.count||3)
+    .map((l,i)=>(i+1)+". "+(String(l.name||"").trim()||"Belum diisi")+(l.time?" ("+l.time+")":""));
+  return when+" "+day.label+" pelajarannya:\n"+(lessons.length?lessons.join("\n"):"Belum diisi admin.")
+    +"\nPakaian: "+(String(data.clothing||"").trim()||"belum diisi admin")+".";
+}
+function assistantRanking(ctx){
+  const month=ctx.today.slice(0,7);
+  const paid=assistantPaidMap(ctx,month+"-01",month+"-31");
+  const maxPaid=Math.max(0,...(ctx.members||[]).map(m=>paid[m.id]||0));
+  return(ctx.members||[]).map(m=>{
+    const att=assistantAttendance(ctx,m.id,month);
+    const score=(maxPaid?(paid[m.id]||0)/maxPaid*50:0)+att.percent/2;
+    return{member:m,paid:paid[m.id]||0,att,score};
+  }).sort((a,b)=>b.score-a.score||b.paid-a.paid||b.att.percent-a.att.percent
+    ||a.member.name.localeCompare(b.member.name,"id-ID"));
+}
+function answerAssistant(question,ctx){
+  ctx=ctx||assistantContext();
+  const q=String(question||"").trim();
+  const low=q.toLocaleLowerCase("id-ID");
+  if(!ctx.approved||!ctx.account)
+    return"Asisten KCA hanya bisa dipakai akun yang sudah disetujui admin utama. Setelah disetujui, kamu bisa tanya kas, jadwal, absensi, ranking, dan info kelas.";
+  if(!q)return"Tanya info kelas aja, contoh: “Siapa belum bayar kas?”, “Jadwal besok apa?”, atau “Saldo kas berapa?”";
+  if(/email|nomor\s*(wa|whatsapp|hp|telepon)|log perubahan|riwayat perubahan|akun.*menunggu|password|sandi|kode akses/.test(low))
+    return"Maaf, itu data pribadi/rahasia, jadi tidak aku tampilkan di Asisten KCA. Aku bisa bantu info kelas yang memang tampil di website, seperti kas, jadwal, absensi, ranking, dan pemberitahuan.";
+  if(/^(halo|hai|hei|assalamualaikum|pagi|siang|sore|malam)\b/.test(low))
+    return"Halo! Aku Asisten KCA. Tanya aja soal kas, jadwal, absensi, ranking, pengeluaran, acara, atau pemberitahuan terbaru.";
+  if(/struk|pengeluaran.*(cara|upload|foto)|cara.*pengeluaran/.test(low)&&!/terbaru|terakhir|bulan ini|total/.test(low)){
+    return ctx.isAdmin
+      ?"Untuk struk pengeluaran: buka Uang Kas → AI Struk Pengeluaran → pilih/potret foto struk. AI membaca total, tanggal, dan toko di HP admin. Cek hasilnya, pilih kategori, lalu tekan Simpan Pengeluaran. Saldo dan laporan langsung berkurang/tercatat."
+      :"Fitur upload struk pengeluaran khusus admin. Kamu bisa melihat hasilnya di Uang Kas → Laporan Pengeluaran, termasuk foto struknya.";
+  }
+  if(/memori|album|foto kelas|video kelas/.test(low)&&/cara|gimana|bagaimana|upload|tambah/.test(low))
+    return"Memori Kelas ada di menu Memori. Admin bisa menambah foto, banyak foto, atau video pendek maksimal 30 detik/6 MB. Siswa yang disetujui bisa melihat, memberi hati, dan berkomentar.";
+  if(/notifikasi|bunyi|suara pemberitahuan|push/.test(low)&&/cara|gimana|bagaimana|aktif|nyala/.test(low))
+    return"Buka Pengaturan → Notifikasi Suara Pemberitahuan. Di sana bisa aktif/nonaktif, pilih Bunyi saja atau Bunyi + suara AI, atur volume, dan Tes suara. Untuk notifikasi saat aplikasi tertutup, tekan Aktifkan notifikasi bila tombolnya tersedia.";
+  if(/pengeluaran|kas keluar|belanja kelas/.test(low)){
+    const rows=(ctx.transactions||[]).filter(t=>t.type==="keluar")
+      .sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.id).localeCompare(String(a.id)));
+    const month=ctx.today.slice(0,7);
+    const totalMonth=rows.filter(t=>String(t.date).startsWith(month))
+      .reduce((s,t)=>s+(Number(t.amount)||0),0);
+    if(!rows.length)return"Belum ada pengeluaran kas yang tercatat. Total pengeluaran bulan ini "+rupiah(0)+".";
+    return"Pengeluaran terbaru:\n"+rows.slice(0,5).map(t=>
+      "• "+fmtShort(t.date)+" — "+(t.label||"Kas keluar")+" −"+rupiah(t.amount)
+      +(t.category?" ("+t.category+")":"")).join("\n")
+      +"\nTotal pengeluaran bulan ini: "+rupiah(totalMonth)+".";
+  }
+  if(/saldo|total kas|kas.*berapa|uang kas.*berapa/.test(low)&&!/minggu ini|terkumpul/.test(low)){
+    const balance=(ctx.transactions||[]).reduce((s,t)=>s+(t.type==="masuk"?1:-1)*(Number(t.amount)||0),0);
+    const week=assistantWeek(ctx);
+    return"Saldo kas sekarang "+rupiah(balance)+". Minggu ini terkumpul "+rupiah(week.total)
+      +" dari target "+rupiah(CLASS_SIZE*DUES)+".";
+  }
+  if(/kas.*(saya|ku)|status kas|aku.*bayar|saya.*bayar|riwayat kas/.test(low)){
+    if(ctx.isAdmin&&!ctx.ownMemberId)
+      return"Kamu masuk sebagai admin, jadi tidak ada status kas pribadi. Tanya “Siapa belum bayar kas minggu ini?” untuk ringkasan kelas.";
+    const me=(ctx.members||[]).find(m=>m.id===ctx.ownMemberId);
+    if(!me)return"Nama absensimu belum terhubung, jadi status kas pribadimu belum bisa aku cek. Minta admin utama menghubungkannya.";
+    const week=assistantWeek(ctx),row=week.rows.find(r=>r.member.id===me.id),paid=row?row.paid:0;
+    const history=(ctx.transactions||[]).filter(t=>t.type==="masuk"&&t.memberId===me.id)
+      .sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,5);
+    return"Kamu "+(paid>=DUES?"sudah bayar":paid>0?"baru cicil":"belum bayar")
+      +" kas minggu ini: "+rupiah(paid)+" dari "+rupiah(DUES)
+      +(paid<DUES?", kurang "+rupiah(DUES-paid):"")+"."
+      +(history.length?"\nSetoran terakhir:\n"+history.map(t=>"• "+fmtShort(t.date)+" — "+rupiah(t.amount)).join("\n"):"\nBelum ada riwayat setoran.");
+  }
+  if(/belum bayar|sudah bayar|siapa.*bayar|kas minggu ini|terkumpul/.test(low)){
+    const week=assistantWeek(ctx);
+    if(!(ctx.members||[]).length)return"Daftar anggota belum diisi admin, jadi status kas minggu ini belum bisa dicek.";
+    if(/sudah bayar/.test(low)&&!/belum/.test(low)){
+      const rows=week.sudah.concat(week.cicil);
+      return rows.length
+        ?"Yang sudah bayar/cicil minggu ini ("+rows.length+" siswa):\n"
+          +rows.map(r=>"• "+r.member.name+" — "+rupiah(r.paid)+(r.paid>=DUES?"":" (cicil)")).join("\n")
+          +"\nTotal terkumpul "+rupiah(week.total)+"."
+        :"Belum ada yang bayar kas minggu ini. Total terkumpul "+rupiah(week.total)+".";
+    }
+    return"Kas minggu ini terkumpul "+rupiah(week.total)+" dari target "+rupiah(CLASS_SIZE*DUES)
+      +". Sudah lunas "+week.sudah.length+", cicil "+week.cicil.length+", belum bayar "+week.belum.length+"."
+      +(week.belum.length?"\nBelum bayar:\n"+week.belum.map(r=>"• "+r.member.name).join("\n"):"\nSemua anggota yang terdaftar sudah bayar.")
+      +(week.cicil.length?"\nMasih cicil:\n"+week.cicil.map(r=>"• "+r.member.name+" — "+rupiah(r.paid)+", kurang "+rupiah(DUES-r.paid)).join("\n"):"");
+  }
+  if(/jadwal|pelajaran|pakaian|seragam|besok/.test(low)){
+    const offset=/besok/.test(low)?1:0;
+    return assistantSchedule(ctx,offset,/pakaian|seragam|pakai apa/.test(low));
+  }
+  if(/absensi|kehadiran|hadir/.test(low)){
+    const month=ctx.today.slice(0,7);
+    if(ctx.isAdmin&&/kelas|semua|hari ini/.test(low)&&!/absensiku|kehadiranku/.test(low)){
+      const day=(ctx.attendance||{})[ctx.today]||{};
+      const counts={H:0,I:0,S:0,A:0};
+      (ctx.members||[]).forEach(m=>{if(counts[day[m.id]]!==undefined)counts[day[m.id]]++;});
+      const marked=counts.H+counts.I+counts.S+counts.A;
+      return"Absensi kelas hari ini: Hadir "+counts.H+", Izin "+counts.I+", Sakit "+counts.S+", Alpa "+counts.A
+        +(marked?" ("+Math.round(counts.H/marked*100)+"% hadir dari yang ditandai).":". Absensi hari ini belum ditandai.");
+    }
+    const me=(ctx.members||[]).find(m=>m.id===ctx.ownMemberId);
+    if(!me)return ctx.isAdmin
+      ?"Kamu masuk sebagai admin. Tanya “Absensi kelas hari ini?” untuk ringkasan kelas."
+      :"Nama absensimu belum terhubung, jadi persen kehadiranmu belum bisa aku cek.";
+    const att=assistantAttendance(ctx,me.id,month);
+    return"Kehadiranmu bulan ini "+Math.round(att.percent)+"%: Hadir "+att.counts.H
+      +", Izin "+att.counts.I+", Sakit "+att.counts.S+", Alpa "+att.counts.A
+      +" dari "+att.days+" hari sekolah yang tercatat.";
+  }
+  if(/ranking|peringkat|juara|posisi/.test(low)){
+    const rows=assistantRanking(ctx);
+    if(!rows.length)return"Ranking belum bisa dihitung karena daftar anggota belum diisi.";
+    let text="Ranking bulan ini:\n"+rows.slice(0,5).map((r,i)=>
+      (i+1)+". "+r.member.name+" — skor "+r.score.toFixed(1)+", kas "+rupiah(r.paid)
+      +", hadir "+Math.round(r.att.percent)+"%").join("\n");
+    const pos=rows.findIndex(r=>r.member.id===ctx.ownMemberId);
+    if(pos>=0)text+="\nPosisimu sekarang peringkat "+(pos+1)+" dari "+rows.length+" siswa.";
+    return text;
+  }
+  if(/pemberitahuan|pengumuman|info terbaru|info kelas/.test(low)){
+    const rows=(ctx.announcements||[]).slice(0,3);
+    if(!rows.length)return"Belum ada pemberitahuan kelas.";
+    return"Pemberitahuan terbaru:\n"+rows.map(a=>"• "+a.title+" ("+fmtShort(a.date)+")\n  "+String(a.body||"").slice(0,240)).join("\n");
+  }
+  if(/acara|kalender|ulang tahun|ultah/.test(low)){
+    const upcoming=(ctx.events||[]).filter(e=>e.date>=ctx.today)
+      .sort((a,b)=>String(a.date).localeCompare(String(b.date))).slice(0,3);
+    const birthdays=(ctx.members||[]).filter(m=>/^\d{4}-\d{2}-\d{2}$/.test(m.birthday||""))
+      .map(m=>{
+        const md=m.birthday.slice(5);let year=Number(ctx.today.slice(0,4));
+        let next=year+"-"+md;if(next<ctx.today)next=(year+1)+"-"+md;
+        return{name:m.name,next};
+      }).sort((a,b)=>a.next.localeCompare(b.next)).slice(0,3);
+    if(!upcoming.length&&!birthdays.length)return"Belum ada acara atau ulang tahun terdekat yang tercatat.";
+    let text="";
+    if(upcoming.length)text+="Acara terdekat:\n"+upcoming.map(e=>"• "+fmtShort(e.date)
+      +(e.time?" "+e.time:"")+" — "+e.title+(e.place?" di "+e.place:"")).join("\n");
+    if(birthdays.length)text+=(text?"\n":"")+"Ulang tahun terdekat:\n"
+      +birthdays.map(b=>"• "+fmtShort(b.next)+" — "+b.name).join("\n");
+    return text;
+  }
+  if(/cara|gimana|bagaimana|fitur|bisa apa|bantu apa/.test(low))
+    return"Aku bisa bantu cek kas minggu ini, status kasmu, saldo, pengeluaran, jadwal hari ini/besok, pakaian, absensi, ranking, pemberitahuan, acara, dan ulang tahun. Coba tanya salah satunya ya.";
+  return"Maaf, aku Asisten KCA yang fokus membantu info kelas dari website ini, bukan AI umum. Coba tanya: “Siapa belum bayar kas?”, “Jadwal besok apa?”, “Absensiku berapa persen?”, atau “Saldo kas berapa?”";
+}
+let assistantWelcomed=false;
+function assistantAddMessage(text,who){
+  const box=$("#assistantMessages");
+  const div=document.createElement("div");
+  div.className="assistant-msg "+(who==="user"?"user":"bot");
+  div.textContent=text;
+  box.appendChild(div);
+  box.scrollTop=box.scrollHeight;
+}
+function assistantAsk(question,fromVoice){
+  const q=String(question||"").trim();
+  if(!q)return;
+  assistantAddMessage(q,"user");
+  setTimeout(()=>{
+    if(handleAssistantCommand(q,fromVoice))return;
+    const advisor=adminAdvisorAnswer(q);
+    if(advisor){assistantReply(advisor,fromVoice);return;}
+    assistantReply(answerAssistant(q),fromVoice);
+  },120);
+}
+function setAssistantOpen(open){
+  const panel=$("#assistantPanel"),fab=$("#assistantFab");
+  if(open&&document.documentElement.dataset.auth!=="in"){
+    toast("Asisten KCA hanya untuk akun yang sudah disetujui.");return;
+  }
+  panel.hidden=!open;
+  fab.setAttribute("aria-expanded",String(open));
+  $$("[data-admin-q]").forEach(b=>b.classList.toggle("hidden",!isAdmin()));
+  if(!open){
+    if(typeof stopAssistantListening==="function")stopAssistantListening();
+    if("speechSynthesis" in window)speechSynthesis.cancel();
+  }
+  if(open){
+    if(!assistantWelcomed){
+      assistantWelcomed=true;
+      assistantAddMessage("Halo! Aku Asisten KCA. Tanya soal kas, jadwal, absensi, ranking, pengeluaran, atau info kelas ya.","bot");
+    }
+    setTimeout(()=>$("#assistantInput").focus({preventScroll:true}),60);
+  }
+}
+$("#assistantFab").addEventListener("click",()=>setAssistantOpen($("#assistantPanel").hidden));
+$("#assistantClose").addEventListener("click",()=>setAssistantOpen(false));
+$$("[data-assistant-q]").forEach(b=>b.addEventListener("click",()=>assistantAsk(b.dataset.assistantQ)));
+$$("[data-admin-q]").forEach(b=>b.addEventListener("click",()=>assistantAsk(b.dataset.adminQ)));
+$("#assistantForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const input=$("#assistantInput"),q=input.value.trim();
+  if(!q)return;
+  input.value="";
+  assistantAsk(q);
+});
+$("#assistantInput").addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&!e.shiftKey){
+    e.preventDefault();$("#assistantForm").requestSubmit();
+  }
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&!$("#assistantPanel").hidden)setAssistantOpen(false);
+});
+if(window.visualViewport){
+  const fitAssistant=()=>{
+    const panel=$("#assistantPanel");
+    if(panel.hidden)return;
+    const vv=window.visualViewport;
+    const keyboard=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);
+    panel.style.bottom="calc(var(--nav-h) + "+(86+keyboard)+"px)";
+    panel.style.height="min(650px, calc(100dvh - var(--nav-h) - "+(104+keyboard)+"px))";
+  };
+  window.visualViewport.addEventListener("resize",fitAssistant);
+  window.visualViewport.addEventListener("scroll",fitAssistant);
+  $("#assistantFab").addEventListener("click",()=>setTimeout(fitAssistant,80));
+}
+
+/* ---------- Voice chat + perintah catat kas khusus admin ---------- */
+let assistantVoiceReply=true,assistantRecognition=null,assistantListening=false;
+let pendingKasPayment=null,assistantPaymentSaveBusy=false;
+function indonesianWordAmount(text){
+  const units={nol:0,satu:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,delapan:8,sembilan:9,
+    sepuluh:10,sebelas:11};
+  const words=String(text||"").toLocaleLowerCase("id-ID").replace(/[^a-z\s]/g," ").split(/\s+/).filter(Boolean);
+  let best=0;
+  for(let i=0;i<words.length;i++){
+    if(!["ribu","juta"].includes(words[i]))continue;
+    const mult=words[i]==="juta"?1000000:1000;
+    let value=0,current=0,seen=false;
+    for(let j=Math.max(0,i-5);j<i;j++){
+      const w=words[j];
+      if(units[w]!==undefined){current+=units[w];seen=true;}
+      else if(w==="belas"){current+=10;seen=true;}
+      else if(w==="puluh"){current=(current||1)*10;seen=true;}
+      else if(w==="ratus"){current=(current||1)*100;seen=true;}
+      else if(w==="seratus"){current+=100;seen=true;}
+      else if(w==="seribu"){current+=1;seen=true;}
+    }
+    if(!seen&&i>0&&words[i-1]==="se")value=mult;
+    else value=current*mult;
+    if(words[i+1]==="ribu"&&mult===1000000)value*=1000;
+    if(value>best)best=value;
+  }
+  if(!best&&/\bseribu\b/.test(words.join(" ")))best=1000;
+  if(!best&&/\bsejuta\b/.test(words.join(" ")))best=1000000;
+  return best;
+}
+function parseKasCommand(question,ctx){
+  ctx=ctx||assistantContext();
+  const raw=String(question||"").trim();
+  const low=raw.toLocaleLowerCase("id-ID");
+  if(!/(bayar|setor|catat).*(kas|iuran)|(kas|iuran).*(bayar|setor)/.test(low))return null;
+  if(/siapa|belum|sudah bayar kas minggu|status/.test(low)&&!/catat/.test(low))return null;
+  let date=ctx.today,dateText="";
+  const months={januari:1,jan:1,februari:2,feb:2,maret:3,mar:3,april:4,apr:4,mei:5,juni:6,jun:6,
+    juli:7,jul:7,agustus:8,agu:8,ags:8,september:9,sep:9,sept:9,oktober:10,okt:10,
+    november:11,nov:11,desember:12,des:12};
+  let m=low.match(/(?:tanggal\s*)?(\d{1,2})\s+(januari|jan|februari|feb|maret|mar|april|apr|mei|juni|jun|juli|jul|agustus|agu|ags|september|sep|sept|oktober|okt|november|nov|desember|des)\s+(20\d{2})/);
+  if(m){date=m[3]+"-"+pad2(months[m[2]])+"-"+pad2(Number(m[1]));dateText=m[0];}
+  else{
+    m=low.match(/(?:tanggal\s*)?(\d{1,2})[-/](\d{1,2})[-/](20\d{2})/);
+    if(m){date=m[3]+"-"+pad2(Number(m[2]))+"-"+pad2(Number(m[1]));dateText=m[0];}
+    else if(/\bkemarin\b/.test(low)){date=addDays(ctx.today,-1);dateText="kemarin";}
+    else if(/\bbesok\b/.test(low)){date=addDays(ctx.today,1);dateText="besok";}
+    else if(/\bhari ini\b/.test(low))dateText="hari ini";
+  }
+  let amountText="",amount=0;
+  const withoutDate=dateText?low.replace(dateText," "):low;
+  m=withoutDate.match(/rp\.?\s*(\d{1,3}(?:[.,]\d{3})+|\d+)/);
+  if(!m)m=withoutDate.match(/\b(\d{1,3}(?:[.,]\d{3})+|\d{3,})\b/);
+  if(m){amount=receiptAmountFromToken(m[1]);amountText=m[0];}
+  if(!amount){
+    amount=indonesianWordAmount(withoutDate);
+    if(amount){
+      const wm=withoutDate.match(/((?:satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|sebelas|belas|puluh|ratus|seratus|se)\s+){0,5}(ribu|juta)/);
+      amountText=wm?wm[0]:"";
+    }
+  }
+  let name=low;
+  [dateText,amountText].filter(Boolean).forEach(x=>{name=name.replace(x," ");});
+  name=name
+    .replace(/\b(tolong|catat|catatkan|masukkan|input|hari ini|kemarin|besok|tanggal|sudah|telah|bayar|membayar|setor|uang|kas|iuran|rupiah|rp)\b/g," ")
+    .replace(/[^\p{L}\s.'-]/gu," ")
+    .replace(/\s+/g," ").trim();
+  return{name,amount,date,raw};
+}
+function editDistance(a,b){
+  a=normalizeName(a);b=normalizeName(b);
+  const dp=Array.from({length:a.length+1},(_,i)=>[i]);
+  for(let j=1;j<=b.length;j++)dp[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)
+    dp[i][j]=Math.min(dp[i-1][j]+1,dp[i][j-1]+1,dp[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return dp[a.length][b.length];
+}
+function matchKasMember(name,members){
+  const q=normalizeName(name);
+  if(!q)return{status:"missing",candidates:[]};
+  const scored=(members||[]).map(member=>{
+    const n=normalizeName(member.name);
+    let score=0;
+    if(n===q)score=100;
+    else if(n.startsWith(q)||q.startsWith(n))score=88;
+    else if(n.includes(q)||q.includes(n))score=80;
+    else{
+      const qt=q.split(" "),nt=n.split(" ");
+      const tokenHits=qt.filter(t=>nt.some(x=>x===t||x.startsWith(t)||t.startsWith(x))).length;
+      score=tokenHits?45+tokenHits*15:0;
+      const dist=editDistance(q,n);
+      const sim=Math.round((1-dist/Math.max(q.length,n.length,1))*75);
+      score=Math.max(score,sim);
+    }
+    return{member,score};
+  }).sort((a,b)=>b.score-a.score||a.member.name.localeCompare(b.member.name,"id-ID"));
+  if(!scored.length||scored[0].score<55)return{status:"missing",candidates:scored.slice(0,4)};
+  if(scored[1]&&scored[0].score<100&&scored[0].score-scored[1].score<=8)
+    return{status:"ambiguous",candidates:scored.filter(x=>x.score>=scored[0].score-8).slice(0,5)};
+  return{status:"ok",member:scored[0].member,candidates:scored.slice(0,4)};
+}
+function assistantSpeak(text){
+  if(!assistantVoiceReply||!("speechSynthesis" in window))return;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(String(text).replace(/\n+/g,". ").slice(0,320));
+    u.lang="id-ID";u.rate=1.02;u.pitch=1;
+    const voice=speechSynthesis.getVoices().find(v=>/^id/i.test(v.lang||""));
+    if(voice)u.voice=voice;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function assistantReply(text,speak){
+  assistantAddMessage(text,"bot");
+  if(speak)assistantSpeak(text);
+}
+function showKasConfirmation(cmd,member){
+  pendingKasPayment={memberId:member.id,memberName:member.name,amount:cmd.amount,date:cmd.date};
+  const box=$("#assistantMessages");
+  const card=document.createElement("div");
+  card.className="assistant-confirm";
+  const weekStart=mondayOf(cmd.date),weekEnd=addDays(weekStart,6);
+  card.innerHTML="<h4>Konfirmasi pembayaran kas</h4>"
+    +"<div>Siswa: <b>"+esc(member.name)+"</b></div>"
+    +"<div>Nominal: <b>"+rupiah(cmd.amount)+"</b></div>"
+    +"<div>Tanggal: <b>"+esc(fmtDate(cmd.date))+"</b></div>"
+    +"<div>Minggu kas: "+esc(fmtShort(weekStart))+" — "+esc(fmtShort(weekEnd))+"</div>"
+    +'<div class="assistant-confirm-actions">'
+    +'<button type="button" class="btn primary" data-kas-confirm>Simpan pembayaran</button>'
+    +'<button type="button" class="btn" data-kas-cancel>Batal</button></div>';
+  box.appendChild(card);box.scrollTop=box.scrollHeight;
+  card.querySelector("[data-kas-confirm]").addEventListener("click",()=>saveAssistantKasPayment(card));
+  card.querySelector("[data-kas-cancel]").addEventListener("click",()=>{
+    pendingKasPayment=null;card.remove();
+    assistantReply("Oke, pembayaran dibatalkan. Belum ada yang tercatat.",true);
+  });
+  assistantSpeak("Konfirmasi dulu ya. "+member.name+" bayar "+rupiah(cmd.amount)+" tanggal "+fmtDate(cmd.date)+".");
+}
+function showKasCandidates(cmd,candidates){
+  const box=$("#assistantMessages");
+  const card=document.createElement("div");
+  card.className="assistant-confirm";
+  card.innerHTML="<h4>Nama siswanya yang mana?</h4>"
+    +"<div>Aku dengar “"+esc(cmd.name||"belum jelas")+"”. Pilih nama yang benar supaya tidak salah catat.</div>"
+    +'<div class="assistant-candidates">'
+    +candidates.map(x=>'<button type="button" data-kas-candidate="'+esc(x.member.id)+'">'+esc(x.member.name)+"</button>").join("")
+    +"</div>";
+  box.appendChild(card);box.scrollTop=box.scrollHeight;
+  card.querySelectorAll("[data-kas-candidate]").forEach(btn=>btn.addEventListener("click",()=>{
+    const member=memberById(btn.dataset.kasCandidate);
+    card.remove();
+    if(member)showKasConfirmation(cmd,member);
+  }));
+}
+function saveAssistantKasPayment(card){
+  if(assistantPaymentSaveBusy||!pendingKasPayment)return;
+  if(!isAdmin()){
+    assistantReply("Hanya admin yang bisa mencatat pembayaran kas.",true);return;
+  }
+  const p=pendingKasPayment,member=memberById(p.memberId);
+  if(!member||!p.amount||p.amount<=0){
+    assistantReply("Data pembayaran belum lengkap, jadi belum aku simpan.",true);return;
+  }
+  assistantPaymentSaveBusy=true;
+  const btn=card?card.querySelector("[data-kas-confirm]"):null;
+  if(btn){btn.disabled=true;btn.textContent="Menyimpan…";}
+  const before=transactions.slice();
+  transactions.push({id:uid(),type:"masuk",memberId:member.id,label:member.name,
+    amount:p.amount,date:p.date,note:"Dicatat lewat Asisten KCA"});
+  if(!saveTransactions()){
+    transactions=before;assistantPaymentSaveBusy=false;
+    if(btn){btn.disabled=false;btn.textContent="Simpan pembayaran";}
+    assistantReply("Penyimpanan penuh, pembayaran belum tercatat. Coba lagi setelah data lama dibersihkan.",true);
+    return;
+  }
+  pendingKasPayment=null;
+  if(card)card.remove();
+  renderAll();
+  assistantPaymentSaveBusy=false;
+  assistantReply("Siap, pembayaran "+member.name+" "+rupiah(p.amount)
+    +" tanggal "+fmtDate(p.date)+" sudah tercatat. Saldo kas sekarang "+rupiah(totalBalance())+".",true);
+}
+function handleAssistantCommand(question,fromVoice){
+  const cmd=parseKasCommand(question);
+  if(!cmd)return false;
+  if(!isAdmin()){
+    assistantReply("Maaf, mencatat pembayaran kas hanya bisa dilakukan admin. Kamu bisa tanya status kasmu atau siapa yang belum bayar.",fromVoice);
+    return true;
+  }
+  if(!cmd.amount||cmd.amount<=0){
+    assistantReply("Nominalnya belum jelas. Coba ucapkan misalnya: “Andi bayar uang kas tiga ribu hari ini.”",fromVoice);
+    return true;
+  }
+  if(!cmd.name){
+    assistantReply("Nama siswanya belum jelas. Coba ucapkan nama lengkapnya, misalnya: “Andi bayar uang kas 3000.”",fromVoice);
+    return true;
+  }
+  const match=matchKasMember(cmd.name,members);
+  if(match.status==="ok")showKasConfirmation(cmd,match.member);
+  else if(match.candidates.length){
+    assistantReply(match.status==="ambiguous"
+      ?"Ada nama yang mirip. Pilih yang benar ya, aku tidak mau menebak."
+      :"Nama itu belum ketemu persis. Ini nama terdekat dari daftar anggota:",fromVoice);
+    showKasCandidates(cmd,match.candidates);
+  }else{
+    assistantReply("Nama “"+cmd.name+"” tidak ditemukan di daftar anggota. Cek ejaannya atau isi anggota dulu di menu Anggota.",fromVoice);
+  }
+  return true;
+}
+function setVoiceStatus(text){const el=$("#assistantVoiceStatus");if(el)el.textContent=text;}
+function stopAssistantListening(){
+  assistantListening=false;
+  const btn=$("#assistantMic");
+  if(btn){btn.classList.remove("listening");btn.setAttribute("aria-pressed","false");}
+  if(assistantRecognition){try{assistantRecognition.stop();}catch(e){}}
+}
+function startAssistantListening(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){
+    setVoiceStatus("Browser ini belum mendukung perintah suara. Ketik perintahnya saja, misalnya: Andi bayar uang kas 3000.");
+    assistantReply("Browser ini belum mendukung mikrofon untuk Asisten KCA. Kamu tetap bisa ketik perintah atau pertanyaan di kotak bawah.",false);
+    return;
+  }
+  if(assistantListening){stopAssistantListening();setVoiceStatus("Mendengarkan dihentikan.");return;}
+  try{
+    const rec=new SR();
+    assistantRecognition=rec;
+    rec.lang="id-ID";rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
+    rec.onstart=()=>{
+      assistantListening=true;
+      const btn=$("#assistantMic");
+      btn.classList.add("listening");btn.setAttribute("aria-pressed","true");
+      setVoiceStatus("Mendengarkan… ucapkan pertanyaan atau perintah kas.");
+    };
+    rec.onresult=e=>{
+      let interim="",final="";
+      for(let i=e.resultIndex;i<e.results.length;i++){
+        const text=e.results[i][0].transcript;
+        if(e.results[i].isFinal)final+=text;else interim+=text;
+      }
+      const heard=(final||interim).trim();
+      if(heard)$("#assistantInput").value=heard;
+      setVoiceStatus(final?"Terdengar: “"+final.trim()+"”":"Mendengarkan: "+interim);
+      if(final.trim()){
+        $("#assistantInput").value="";
+        assistantAsk(final.trim(),true);
+      }
+    };
+    rec.onerror=e=>{
+      const code=e&&e.error;
+      setVoiceStatus(code==="not-allowed"||code==="service-not-allowed"
+        ?"Izin mikrofon belum diberikan. Izinkan mikrofon untuk website ini di pengaturan browser, atau ketik manual."
+        :code==="no-speech"?"Suara belum terdengar. Coba dekatkan HP dan ucapkan lagi."
+        :"Pengenalan suara gagal. Kamu tetap bisa ketik manual.");
+    };
+    rec.onend=()=>{
+      assistantListening=false;assistantRecognition=null;
+      const btn=$("#assistantMic");
+      if(btn){btn.classList.remove("listening");btn.setAttribute("aria-pressed","false");}
+    };
+    rec.start();
+  }catch(e){
+    setVoiceStatus("Mikrofon belum bisa dimulai. Cek izin mikrofon browser atau ketik manual.");
+  }
+}
+$("#assistantMic").addEventListener("click",startAssistantListening);
+$("#assistantVoiceToggle").addEventListener("click",()=>{
+  assistantVoiceReply=!assistantVoiceReply;
+  const btn=$("#assistantVoiceToggle");
+  btn.textContent=assistantVoiceReply?"🔊 Suara balasan":"🔇 Suara mati";
+  btn.setAttribute("aria-pressed",String(assistantVoiceReply));
+  if(!assistantVoiceReply&&"speechSynthesis" in window)speechSynthesis.cancel();
+  setVoiceStatus(assistantVoiceReply?"Suara balasan aktif.":"Suara balasan dimatikan.");
+});
+
+/* ---------- Penasihat Admin: arahan belanja & prioritas, khusus admin ---------- */
+const ADMIN_SHOP_CATALOG={
+  "alat tulis":[
+    {name:"Spidol whiteboard",price:8000,max:6,reason:"paling sering dipakai"},
+    {name:"Refill tinta spidol",price:15000,max:2,reason:"lebih hemat daripada beli spidol baru"},
+    {name:"Penghapus papan",price:10000,max:2,reason:"awet dan kepakai tiap hari"},
+    {name:"Pulpen paket isi 12",price:15000,max:2,reason:"cadangan untuk kelas"},
+    {name:"Lem kertas",price:6000,max:3,reason:"serbaguna untuk tugas/dekorasi"},
+    {name:"Kertas HVS 1 rim",price:45000,max:1,reason:"untuk print dan tugas kelas"}
+  ],
+  kebersihan:[
+    {name:"Tisu wajah/kering",price:12000,max:4,reason:"kebutuhan harian"},
+    {name:"Sabun cuci tangan refill",price:15000,max:2,reason:"refill lebih hemat"},
+    {name:"Lap microfiber",price:10000,max:3,reason:"bisa dicuci dan dipakai ulang"},
+    {name:"Kantong sampah roll",price:12000,max:2,reason:"menjaga kelas tetap bersih"},
+    {name:"Pewangi ruangan",price:18000,max:1,reason:"dipakai seperlunya saja"},
+    {name:"Sapu lantai",price:25000,max:1,reason:"perlengkapan kelas jangka panjang"}
+  ],
+  dekorasi:[
+    {name:"Kertas origami warna",price:12000,max:3,reason:"murah dan fleksibel"},
+    {name:"Karton warna",price:5000,max:6,reason:"untuk hiasan dinding"},
+    {name:"Double tape",price:8000,max:3,reason:"menempel tanpa merusak dinding"},
+    {name:"Pita warna",price:8000,max:2,reason:"aksen dekorasi murah"},
+    {name:"Balon paket",price:15000,max:2,reason:"untuk acara, jangan berlebihan"},
+    {name:"Print banner kecil",price:20000,max:1,reason:"sekali buat bisa dipakai ulang"}
+  ],
+  konsumsi:[
+    {name:"Air mineral gelas 1 dus",price:35000,max:2,reason:"praktis untuk acara"},
+    {name:"Snack paket hemat",price:20000,max:4,reason:"pilih paket, bukan satuan mahal"},
+    {name:"Permen/toples kecil",price:10000,max:2,reason:"pelengkap acara"},
+    {name:"Gelas kertas paket",price:15000,max:2,reason:"cadangan acara"},
+    {name:"Tisu makan",price:8000,max:2,reason:"kebutuhan acara"}
+  ],
+  hadiah:[
+    {name:"Print sertifikat",price:5000,max:6,reason:"penghargaan murah tapi berkesan"},
+    {name:"Stiker bintang/pujian",price:10000,max:2,reason:"motivasi siswa"},
+    {name:"Set alat tulis sederhana",price:15000,max:4,reason:"hadiah yang kepakai"},
+    {name:"Medali plastik",price:10000,max:3,reason:"untuk juara 1-3"}
+  ],
+  darurat:[
+    {name:"Plester luka",price:10000,max:2,reason:"pertolongan kecil di kelas"},
+    {name:"Tisu basah",price:12000,max:2,reason:"serbaguna"},
+    {name:"Minyak kayu putih kecil",price:15000,max:1,reason:"cadangan darurat ringan"},
+    {name:"Masker paket kecil",price:15000,max:1,reason:"cadangan bila ada yang sakit"}
+  ],
+  umum:[
+    {name:"Spidol whiteboard",price:8000,max:4,reason:"kebutuhan pokok kelas"},
+    {name:"Penghapus papan",price:10000,max:1,reason:"awet"},
+    {name:"Tisu kering",price:12000,max:2,reason:"kebutuhan harian"},
+    {name:"Sabun cuci tangan refill",price:15000,max:1,reason:"refill hemat"},
+    {name:"Kantong sampah roll",price:12000,max:1,reason:"kebersihan kelas"},
+    {name:"Lem kertas",price:6000,max:2,reason:"serbaguna"},
+    {name:"Kertas origami warna",price:12000,max:1,reason:"dekorasi murah"}
+  ]
+};
+function parseAdminBudget(question,ctx){
+  const low=String(question||"").toLocaleLowerCase("id-ID");
+  let budget=0;
+  let m=low.match(/(?:budget|anggaran|dana|modal|punya|ada)\s*(?:rp\.?\s*)?(\d{1,3}(?:[.,]\d{3})+|\d+)\s*(ribu|rb|juta|jt)?/);
+  if(!m)m=low.match(/(\d{1,3}(?:[.,]\d{3})+|\d+)\s*(ribu|rb|juta|jt)\b/);
+  if(m){
+    budget=receiptAmountFromToken(m[1]);
+    if(/ribu|rb/.test(m[2]||"")&&budget<1000)budget*=1000;
+    if(/juta|jt/.test(m[2]||"")&&budget<1000)budget*=1000000;
+  }
+  if(!budget)budget=indonesianWordAmount(low);
+  let goal="umum";
+  if(/kebersihan|bersih|sapu|tisu|sabun|sampah/.test(low))goal="kebersihan";
+  else if(/dekorasi|hias|balon|banner|kelas.*cantik/.test(low))goal="dekorasi";
+  else if(/konsumsi|makan|minum|snack|acara.*makan/.test(low))goal="konsumsi";
+  else if(/hadiah|ranking|juara|reward|sertifikat/.test(low))goal="hadiah";
+  else if(/darurat|p3k|sakit|plester/.test(low))goal="darurat";
+  else if(/alat tulis|spidol|pulpen|kertas|stationery/.test(low))goal="alat tulis";
+  return{budget,goal};
+}
+function buildShoppingList(budget,goal){
+  const catalog=ADMIN_SHOP_CATALOG[goal]||ADMIN_SHOP_CATALOG.umum;
+  let remaining=Math.max(0,Math.floor(Number(budget)||0));
+  const items=[];
+  catalog.forEach(item=>{
+    let qty=0;
+    while(qty<item.max&&remaining>=item.price){
+      qty++;remaining-=item.price;
+      if(items.length>=5&&qty>=1)break;
+    }
+    if(qty)items.push({name:item.name,qty,price:item.price,total:qty*item.price,reason:item.reason});
+  });
+  return{items,total:items.reduce((s,x)=>s+x.total,0),remaining};
+}
+function adminAdvisorAnswer(question,ctx){
+  ctx=ctx||assistantContext();
+  const low=String(question||"").toLocaleLowerCase("id-ID");
+  const isAdvisor=/beli apa|rekomendasi|daftar belanja|budget|anggaran|prioritas|pengeluaran.*(bagus|prioritas)|barang.*(murah|bagus)|arahan|langkah admin|kerja admin|cek apa dulu/.test(low);
+  if(!isAdvisor)return null;
+  if(!ctx.isAdmin)
+    return"Mode Penasihat Admin khusus admin, jadi arahan belanja dan pengelolaan kas tidak aku tampilkan ke siswa. Kamu bisa tanya status kas, jadwal, absensi, ranking, atau info kelas.";
+  const balance=(ctx.transactions||[]).reduce((s,t)=>s+(t.type==="masuk"?1:-1)*(Number(t.amount)||0),0);
+  const week=assistantWeek(ctx);
+  const month=ctx.today.slice(0,7);
+  const expenseMonth=(ctx.transactions||[]).filter(t=>t.type==="keluar"&&String(t.date).startsWith(month))
+    .reduce((s,t)=>s+(Number(t.amount)||0),0);
+  if(/prioritas|langkah admin|kerja admin|cek apa dulu|minggu ini apa|bulan ini apa/.test(low)&&!/beli|belanja|budget/.test(low)){
+    const day=(ctx.attendance||{})[ctx.today]||{};
+    const marked=(ctx.members||[]).filter(m=>["H","I","S","A"].includes(day[m.id])).length;
+    return"Prioritas admin sekarang:\n"
+      +"1. Kas minggu ini: "+week.belum.length+" belum bayar, "+week.cicil.length+" cicil. Ingatkan yang belum lewat menu Uang Kas.\n"
+      +"2. Absensi hari ini: "+marked+" dari "+(ctx.members||[]).length+" siswa sudah ditandai.\n"
+      +"3. Saldo kas "+rupiah(balance)+"; pengeluaran bulan ini "+rupiah(expenseMonth)+". Sisakan cadangan 20–30%.\n"
+      +"4. Catat pengeluaran pakai AI Struk Pengeluaran supaya ada bukti foto.\n"
+      +"5. Cek pemberitahuan terbaru dan buat info baru bila ada pengumuman penting.";
+  }
+  if(/cara|langkah/.test(low)&&/kas belum|cek kas/.test(low))
+    return"Cek kas belum bayar: buka Uang Kas → lihat Minggu Ini → yang statusnya Belum bayar/cicil. Untuk pengingat, pakai Pengingat Kas WhatsApp di halaman yang sama.";
+  if(/cara|langkah/.test(low)&&/pemberitahuan|pengumuman/.test(low))
+    return"Buat pemberitahuan: buka menu Pemberitahuan → isi judul dan isi → Simpan. Siswa yang disetujui akan melihatnya, dan suara notifikasi berbunyi bila mereka mengaktifkannya.";
+  if(/cara|langkah/.test(low)&&/absensi/.test(low))
+    return"Cek absensi: buka Absensi → pilih tanggal → tandai H/I/S/A tiap siswa. Persen hadir dan ranking ikut terupdate.";
+  const parsed=parseAdminBudget(question,ctx);
+  let budget=parsed.budget;
+  const reserve=Math.max(0,Math.round(balance*0.25));
+  const safeBudget=Math.max(0,balance-reserve);
+  if(!budget){
+    if(balance<=0)
+      return"Saldo kas sekarang "+rupiah(balance)+", jadi belum aman belanja dulu. Prioritasnya kumpulkan kas minggu ini ("+week.belum.length+" belum bayar, "+week.cicil.length+" cicil), baru belanja kebutuhan pokok. Harga barang nanti aku beri sebagai perkiraan, bukan harga toko real-time.";
+    budget=safeBudget;
+  }
+  if(budget<=0)
+    return"Saldo kas "+rupiah(balance)+" masih terlalu kecil untuk belanja aman setelah cadangan. Tahan dulu, kumpulkan kas, lalu prioritaskan spidol/penghapus/tisu.";
+  const list=buildShoppingList(budget,parsed.goal);
+  if(!list.items.length)
+    return"Budget "+rupiah(budget)+" belum cukup untuk rekomendasi yang aman. Tambah budget sedikit atau beli satu kebutuhan paling pokok saja. Harga ini perkiraan umum, cek toko sebelum beli.";
+  let text="Rekomendasi "+parsed.goal+" dengan budget "+rupiah(budget)+":\n"
+    +list.items.map(x=>"• "+x.name+" ×"+x.qty+" — perkiraan "+rupiah(x.price)+"/pcs = "+rupiah(x.total)+" ("+x.reason+")").join("\n")
+    +"\nPerkiraan total: "+rupiah(list.total)+". Sisa budget: "+rupiah(list.remaining)+".";
+  if(parsed.budget&&parsed.budget>balance)
+    text+="\n⚠️ Budget itu melewati saldo kas "+rupiah(balance)+", jadi jangan dibeli semua sebelum kas cukup.";
+  else if(parsed.budget&&parsed.budget>safeBudget&&balance>0)
+    text+="\n⚠️ Budget itu memakai cadangan kas. Saldo "+rupiah(balance)+", cadangan aman 25% sekitar "+rupiah(reserve)+".";
+  else if(balance>0)
+    text+="\nSaldo kas "+rupiah(balance)+"; usahakan sisakan cadangan 20–30% ("+rupiah(reserve)+").";
+  text+="\nHarga di atas perkiraan umum, bukan harga toko real-time. Cek harga toko/marketplace sebelum beli, pilih refill/paket hemat dan barang awet.";
+  return text;
+}
+
+window.__kbAiTest={parseReceiptText,answerAssistant,receiptDuplicate,parseKasCommand,matchKasMember,indonesianWordAmount,parseAdminBudget,buildShoppingList,adminAdvisorAnswer};
+
 /* ---------- rekap bulanan ---------- */
 function renderRecap(){
   const month=$("#recapMonth").value||todayISO().slice(0,7);
@@ -3493,6 +4797,11 @@ function renderRecap(){
   $("#recapTargetChip").textContent=rupiah(masuk)+" / "+rupiah(target);
   $("#recapTargetProgress").style.width=Math.min(100,target?masuk/target*100:0)+"%";
   $("#recapKasList").innerHTML=weekRowsHTML(rows,duePerStudent);
+  const recapExpenses=inMonth.filter(t=>t.type==="keluar")
+    .sort((a,b)=>String(b.date).localeCompare(String(a.date))||String(b.id).localeCompare(String(a.id)));
+  $("#recapExpenseList").innerHTML=recapExpenses.length&&typeof expenseItemHTML==="function"
+    ?recapExpenses.map(expenseItemHTML).join("")
+    :'<div class="empty">Belum ada pengeluaran pada bulan ini.</div>';
   const dates=Object.keys(attendance).filter(d=>d.startsWith(month)).sort();
   const totals={H:0,I:0,S:0,A:0};
   dates.forEach(d=>{const a=attendanceOn(d);["H","I","S","A"].forEach(s=>totals[s]+=a.counts[s]);});

@@ -17,7 +17,7 @@ const FALLBACK_MODEL = "@cf/google/gemma-3-12b-it";
 const FIREBASE_PROJECT_ID = "kencana-7b568";
 const FIREBASE_DB_URL =
   "https://kencana-7b568-default-rtdb.asia-southeast1.firebasedatabase.app";
-const MAIN_ADMIN_EMAIL = "kururu20106@gmail.com";
+const MAIN_ADMIN_EMAIL = "dexliteruru@gmail.com";
 const JWKS_URL =
   "https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com";
 

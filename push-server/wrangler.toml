@@ -1,0 +1,13 @@
+name = "kca-10-2-push"
+main = "cloudflare-worker.js"
+compatibility_date = "2026-12-15"
+workers_dev = true
+
+[vars]
+FIREBASE_PROJECT_ID = "kencana-7b568"
+FIREBASE_DATABASE_URL = "https://kencana-7b568-default-rtdb.asia-southeast1.firebasedatabase.app"
+ADMIN_EMAIL = "dexliteruru@gmail.com"
+ALLOWED_ORIGIN = "https://kururu20106-rgb.github.io"
+
+# Secret TIDAK ditulis di sini. Pasang lewat dashboard Cloudflare
+# (Variables and Secrets -> Secret) atau: npx wrangler secret put FIREBASE_SERVICE_ACCOUNT_JSON

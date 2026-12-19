@@ -3,16 +3,16 @@
     ".read": false,
     ".write": false,
     "akun_biru": {
-      ".read": "auth != null && auth.token.email_verified == true && auth.token.email == 'kururu20106@gmail.com'",
+      ".read": "auth != null && auth.token.email_verified == true && auth.token.email == 'dexliteruru@gmail.com'",
       "$uid": {
-        ".read": "auth != null && (auth.uid === $uid || (auth.token.email_verified == true && auth.token.email == 'kururu20106@gmail.com'))",
-        ".write": "auth != null && ((auth.token.email_verified == true && auth.token.email == 'kururu20106@gmail.com') || (auth.uid === $uid && !data.exists() && newData.child('status').val() === 'menunggu' && newData.child('peran').val() === 'Siswa' && newData.child('email').val() === auth.token.email))",
+        ".read": "auth != null && (auth.uid === $uid || (auth.token.email_verified == true && auth.token.email == 'dexliteruru@gmail.com'))",
+        ".write": "auth != null && ((auth.token.email_verified == true && auth.token.email == 'dexliteruru@gmail.com') || (auth.uid === $uid && !data.exists() && newData.child('status').val() === 'menunggu' && newData.child('peran').val() === 'Siswa' && newData.child('email').val() === auth.token.email))",
         ".validate": "newData.hasChildren(['email', 'nama', 'peran']) && (newData.child('peran').val() === 'Siswa' || newData.child('peran').val() === 'Admin') && (!newData.hasChild('status') || newData.child('status').val() === 'menunggu' || newData.child('status').val() === 'disetujui' || newData.child('status').val() === 'ditolak')"
       }
     },
     "kencana_biru": {
-      ".read": "auth != null && ((auth.token.email_verified == true && auth.token.email == 'kururu20106@gmail.com') || (root.child('akun_biru/' + auth.uid).exists() && (!root.child('akun_biru/' + auth.uid + '/status').exists() || root.child('akun_biru/' + auth.uid + '/status').val() === 'disetujui')))",
-      ".write": "auth != null && ((auth.token.email_verified == true && auth.token.email == 'kururu20106@gmail.com') || (root.child('akun_biru/' + auth.uid + '/peran').val() === 'Admin' && (!root.child('akun_biru/' + auth.uid + '/status').exists() || root.child('akun_biru/' + auth.uid + '/status').val() === 'disetujui')))",
+      ".read": "auth != null && ((auth.token.email_verified == true && auth.token.email == 'dexliteruru@gmail.com') || (root.child('akun_biru/' + auth.uid).exists() && (!root.child('akun_biru/' + auth.uid + '/status').exists() || root.child('akun_biru/' + auth.uid + '/status').val() === 'disetujui')))",
+      ".write": "auth != null && ((auth.token.email_verified == true && auth.token.email == 'dexliteruru@gmail.com') || (root.child('akun_biru/' + auth.uid + '/peran').val() === 'Admin' && (!root.child('akun_biru/' + auth.uid + '/status').exists() || root.child('akun_biru/' + auth.uid + '/status').val() === 'disetujui')))",
       "kencana_biru_anggota": {
         ".validate": "newData.hasChildren(['v', 't']) && newData.child('v').isString() && newData.child('t').isNumber()"
       },
@@ -36,27 +36,27 @@
       }
     },
     "sosial_memori": {
-      ".read": "auth != null && ((auth.token.email_verified == true && auth.token.email == 'kururu20106@gmail.com') || (root.child('akun_biru/' + auth.uid).exists() && (!root.child('akun_biru/' + auth.uid + '/status').exists() || root.child('akun_biru/' + auth.uid + '/status').val() === 'disetujui')))",
+      ".read": "auth != null && ((auth.token.email_verified == true && auth.token.email == 'dexliteruru@gmail.com') || (root.child('akun_biru/' + auth.uid).exists() && (!root.child('akun_biru/' + auth.uid + '/status').exists() || root.child('akun_biru/' + auth.uid + '/status').val() === 'disetujui')))",
       "$memId": {
-        ".write": "auth != null && auth.token.email_verified == true && auth.token.email == 'kururu20106@gmail.com'",
+        ".write": "auth != null && auth.token.email_verified == true && auth.token.email == 'dexliteruru@gmail.com'",
         "hati": {
           "$uid": {
-            ".write": "auth != null && ((auth.token.email_verified == true && auth.token.email == 'kururu20106@gmail.com') || (root.child('akun_biru/' + auth.uid).exists() && (!root.child('akun_biru/' + auth.uid + '/status').exists() || root.child('akun_biru/' + auth.uid + '/status').val() === 'disetujui'))) && auth.uid === $uid",
+            ".write": "auth != null && ((auth.token.email_verified == true && auth.token.email == 'dexliteruru@gmail.com') || (root.child('akun_biru/' + auth.uid).exists() && (!root.child('akun_biru/' + auth.uid + '/status').exists() || root.child('akun_biru/' + auth.uid + '/status').val() === 'disetujui'))) && auth.uid === $uid",
             ".validate": "newData.hasChildren(['nama', 't']) && newData.child('nama').isString() && newData.child('nama').val().length > 0 && newData.child('nama').val().length <= 80 && newData.child('t').isNumber()"
           }
         },
         "komentar": {
           "$cid": {
-            ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == 'kururu20106@gmail.com') || (auth != null && ((auth.token.email_verified == true && auth.token.email == 'kururu20106@gmail.com') || (root.child('akun_biru/' + auth.uid).exists() && (!root.child('akun_biru/' + auth.uid + '/status').exists() || root.child('akun_biru/' + auth.uid + '/status').val() === 'disetujui'))) && ((!data.exists() && newData.child('uid').val() === auth.uid) || (data.exists() && data.child('uid').val() === auth.uid && (!newData.exists() || newData.child('uid').val() === auth.uid))))",
+            ".write": "(auth != null && auth.token.email_verified == true && auth.token.email == 'dexliteruru@gmail.com') || (auth != null && ((auth.token.email_verified == true && auth.token.email == 'dexliteruru@gmail.com') || (root.child('akun_biru/' + auth.uid).exists() && (!root.child('akun_biru/' + auth.uid + '/status').exists() || root.child('akun_biru/' + auth.uid + '/status').val() === 'disetujui'))) && ((!data.exists() && newData.child('uid').val() === auth.uid) || (data.exists() && data.child('uid').val() === auth.uid && (!newData.exists() || newData.child('uid').val() === auth.uid))))",
             ".validate": "newData.hasChildren(['uid', 'nama', 'teks', 't']) && newData.child('uid').isString() && newData.child('nama').isString() && newData.child('nama').val().length > 0 && newData.child('nama').val().length <= 80 && newData.child('teks').isString() && newData.child('teks').val().length > 0 && newData.child('teks').val().length <= 300 && newData.child('t').isNumber()"
           }
         }
       }
     },
     "push_tokens": {
-      ".read": "auth != null && (auth.token.email_verified == true && auth.token.email == 'kururu20106@gmail.com')",
+      ".read": "auth != null && (auth.token.email_verified == true && auth.token.email == 'dexliteruru@gmail.com')",
       "$uid": {
-        ".read": "auth != null && (auth.uid === $uid || (auth.token.email_verified == true && auth.token.email == 'kururu20106@gmail.com'))",
+        ".read": "auth != null && (auth.uid === $uid || (auth.token.email_verified == true && auth.token.email == 'dexliteruru@gmail.com'))",
         "$device": {
           ".write": "auth != null && auth.uid === $uid && (root.child('akun_biru/' + auth.uid).exists() && (!root.child('akun_biru/' + auth.uid + '/status').exists() || root.child('akun_biru/' + auth.uid + '/status').val() === 'disetujui'))",
           ".validate": "newData.hasChildren(['token','t','aktif']) && newData.child('token').isString() && newData.child('token').val().length > 20 && newData.child('token').val().length <= 4096 && newData.child('t').isNumber() && newData.child('aktif').isBoolean() && (!newData.hasChild('platform') || newData.child('platform').isString())"
@@ -64,12 +64,12 @@
       }
     },
     "voting_kelas": {
-      ".read": "auth != null && ((auth.token.email_verified == true && auth.token.email == 'kururu20106@gmail.com') || (root.child('akun_biru/' + auth.uid).exists() && (!root.child('akun_biru/' + auth.uid + '/status').exists() || root.child('akun_biru/' + auth.uid + '/status').val() === 'disetujui')))",
+      ".read": "auth != null && ((auth.token.email_verified == true && auth.token.email == 'dexliteruru@gmail.com') || (root.child('akun_biru/' + auth.uid).exists() && (!root.child('akun_biru/' + auth.uid + '/status').exists() || root.child('akun_biru/' + auth.uid + '/status').val() === 'disetujui')))",
       "$pollId": {
-        ".write": "auth != null && ((auth.token.email_verified == true && auth.token.email == 'kururu20106@gmail.com') || (root.child('akun_biru/' + auth.uid + '/peran').val() === 'Admin' && (!root.child('akun_biru/' + auth.uid + '/status').exists() || root.child('akun_biru/' + auth.uid + '/status').val() === 'disetujui')))",
+        ".write": "auth != null && ((auth.token.email_verified == true && auth.token.email == 'dexliteruru@gmail.com') || (root.child('akun_biru/' + auth.uid + '/peran').val() === 'Admin' && (!root.child('akun_biru/' + auth.uid + '/status').exists() || root.child('akun_biru/' + auth.uid + '/status').val() === 'disetujui')))",
         "suara": {
           "$uid": {
-            ".write": "(auth != null && ((auth.token.email_verified == true && auth.token.email == 'kururu20106@gmail.com') || (root.child('akun_biru/' + auth.uid + '/peran').val() === 'Admin' && (!root.child('akun_biru/' + auth.uid + '/status').exists() || root.child('akun_biru/' + auth.uid + '/status').val() === 'disetujui')))) || ((auth != null && ((auth.token.email_verified == true && auth.token.email == 'kururu20106@gmail.com') || (root.child('akun_biru/' + auth.uid).exists() && (!root.child('akun_biru/' + auth.uid + '/status').exists() || root.child('akun_biru/' + auth.uid + '/status').val() === 'disetujui')))) && auth.uid === $uid)",
+            ".write": "(auth != null && ((auth.token.email_verified == true && auth.token.email == 'dexliteruru@gmail.com') || (root.child('akun_biru/' + auth.uid + '/peran').val() === 'Admin' && (!root.child('akun_biru/' + auth.uid + '/status').exists() || root.child('akun_biru/' + auth.uid + '/status').val() === 'disetujui')))) || ((auth != null && ((auth.token.email_verified == true && auth.token.email == 'dexliteruru@gmail.com') || (root.child('akun_biru/' + auth.uid).exists() && (!root.child('akun_biru/' + auth.uid + '/status').exists() || root.child('akun_biru/' + auth.uid + '/status').val() === 'disetujui')))) && auth.uid === $uid)",
             ".validate": "!newData.exists() || (newData.hasChildren(['pilihan','t']) && newData.child('pilihan').isNumber() && newData.child('pilihan').val() >= 0 && newData.child('pilihan').val() <= 5 && newData.child('t').isNumber())"
           }
         },

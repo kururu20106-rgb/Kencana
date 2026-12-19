@@ -1,12 +1,12 @@
 /* Service worker KCA 10,2: cache PWA + push pemberitahuan.
    Scope-nya folder GitHub Pages ini (./), jadi tetap benar di subpath
-   https://kururu20106-rgb.github.io/Kencana/
+   https://ruru-dxl.github.io/Kencana/
    Permintaan ke Firebase/Google tidak disentuh cache. */
 importScripts("push-config.js");
 importScripts("https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js");
 importScripts("https://www.gstatic.com/firebasejs/10.12.5/firebase-messaging-compat.js");
 
-const CACHE = "kca-10-2-v2";
+const CACHE = "kca-10-2-v3";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (e) => {
   e.waitUntil(

@@ -2257,6 +2257,11 @@ html.assistant-open .assistant-fab{display:none!important}
     <section class="page" id="page-pengaturan" aria-label="Pengaturan">
       <div class="section-head"><h2 class="split-title">Pengaturan</h2><p id="settingsWho">—</p></div>
       <div class="row" style="margin-bottom:14px"><button type="button" class="btn small" id="tutorialReplayBtn">Lihat tutorial lagi</button></div>
+      <div class="card grid" id="installCard">
+        <h3>📲 Instal Aplikasi</h3>
+        <p class="sub muted" style="font-size:13px;font-weight:700" id="installInfo">Pasang KCA 10,2 di layar utama HP biar bisa dibuka seperti aplikasi biasa, tanpa buka Chrome dulu.</p>
+        <button type="button" class="btn primary" id="installBtn">📲 Instal aplikasi KCA 10,2</button>
+      </div>
       <div class="card grid">
         <h3>Tampilan</h3>
         <div class="row" style="flex-wrap:wrap">
@@ -8979,6 +8984,26 @@ window.__kbPush={registerToken:registerToken,deleteDeviceToken:deleteDeviceToken
 </script>
 <script>
 if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(function(){});});}
+</script>
+<script>
+(function(){
+  var deferred=null;
+  var btn=document.getElementById("installBtn");
+  var info=document.getElementById("installInfo");
+  if(!btn) return;
+  var standalone=(window.matchMedia&&window.matchMedia("(display-mode: standalone)").matches)||window.navigator.standalone===true;
+  if(standalone){ btn.classList.add("hidden"); if(info) info.textContent="Aplikasi KCA 10,2 sudah terinstal di perangkat ini. ✅"; return; }
+  window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); deferred=e; });
+  window.addEventListener("appinstalled",function(){ deferred=null; btn.classList.add("hidden"); if(info) info.textContent="Aplikasi KCA 10,2 sudah terinstal di perangkat ini. ✅"; });
+  btn.addEventListener("click",function(){
+    if(deferred){
+      deferred.prompt();
+      deferred.userChoice.then(function(){ deferred=null; });
+    }else{
+      alert("Tombol instal dari Chrome belum muncul.\n\nCoba pakai aplikasi ini sebentar, muat ulang halamannya, lalu ketuk tombol ini lagi.\n\nAtau lewat menu Chrome (⋮) cari \u201cInstal aplikasi\u201d / \u201cTambahkan ke layar utama\u201d.");
+    }
+  });
+})();
 </script>
 </body>
 </html>

@@ -7,11 +7,11 @@
     vapidKey: "ISI_VAPID_PUBLIC_KEY",
     workerUrl: "ISI_URL_CLOUDFLARE_WORKER",
     firebase: {
-      apiKey: "AIzaSyCjE66lGZ3cBOQDv5Ap7HS_GZicdbSHb_k",
-      authDomain: "kencana-7b568.firebaseapp.com",
-      projectId: "kencana-7b568",
-      messagingSenderId: "ISI_MESSAGING_SENDER_ID",
-      appId: "ISI_APP_ID"
+      apiKey: "AIzaSyAmSPYVBF4Lx5sdoLiJgMywE3NlsH3UBHk",
+      authDomain: "kencana-dxl.firebaseapp.com",
+      projectId: "kencana-dxl",
+      messagingSenderId: "254357931663",
+      appId: "1:254357931663:web:d6fd0ec4bcca96f57d52fa"
     }
   };
 })(typeof self !== "undefined" ? self : window);
